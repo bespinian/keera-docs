@@ -1,3 +1,7 @@
+---
+html_title: "Filters: remove secrets from LLM requests - Keera Gateway"
+---
+
 # Filters
 
 A filter reads the text of a request before the gateway sends it on. It can
@@ -29,8 +33,8 @@ How to choose:
 - Use **gate** when a request should not go at all, such as an attempt to
   export a customer list.
 
-A rewrite filter cannot stop a request. To redact some requests and stop
-others, put a gate before the rewrite filter.
+To redact some requests and stop others, put a gate before the rewrite
+filter.
 
 A common setup: one pattern filter for the whole organisation, a rewrite
 filter on projects that work with client names, and a gate on the project that

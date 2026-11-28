@@ -226,9 +226,9 @@ def main():
             if line.strip() == "Commands:":
                 in_list = True
                 continue
-            match = re.match(r"^  ([a-z][a-z-]*)\s{2,}", line)
+            match = re.match(r"^  ([a-z][a-z-]*)\s{2,}(.*)", line)
             if in_list and match:
-                commands.append(match.group(1))
+                commands.append((match.group(1), match.group(2).strip()))
             elif in_list and not line.strip():
                 in_list = False
 
@@ -240,8 +240,15 @@ def main():
             " See [The keera CLI](index.md) for how to install it and which "
             "gateway it talks to.",
             "",
+            "| Command | What it is for |",
+            "| --- | --- |",
         ]
-        for command in commands:
+        page += [
+            f"| [`keera {command}`](#keera-{command}) | {prose(what)} |"
+            for command, what in commands
+        ]
+        page.append("")
+        for command, _ in commands:
             help_ = run(keera, command)
             page += [f"## keera {command}", ""]
             page += [sentence(help_.summary), ""]

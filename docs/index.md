@@ -1,5 +1,6 @@
 ---
 title: Keera
+html_title: "Keera Docs: Swiss LLM gateway, AI agents and chat"
 hide:
   - navigation
 ---

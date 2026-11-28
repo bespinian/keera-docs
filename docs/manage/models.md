@@ -66,7 +66,7 @@ For a model you run yourself, such as Keera Engine on vLLM, click
 - under **Advanced options**, the [**kind**](#model-kinds), if it is not a
   chat model
 
-You set no prices. A self-hosted model costs only the
+You set no prices. Your own model costs only the
 [gateway fee](billing.md#the-gateway-fee), which the form shows.
 
 ```sh
@@ -95,6 +95,9 @@ A chat model can say what it does beyond text:
 - **Vision:** the model reads images. A [gate](filters.md#what-a-gate-reads)
   on it judges a request's images too. Set it only if the backend takes
   images: otherwise the gate fails and stops every request with an image.
+- **Reasoning effort:** the model takes `reasoning_effort`. People can then
+  choose low, medium or high effort in [Keera Chat](../use/chat.md). Set it
+  only if the backend takes the field: otherwise those messages fail.
 
 Models from the catalogue come with them set. For your own model, set them
 under **Advanced options**, or with `--capabilities`.
@@ -129,8 +132,8 @@ and whether the server answered as the right model. Coding agents need tool
 calls to edit files, so run the check after every change to a model.
 
 If the model has [Vision](#capabilities), the check also shows it a red square
-and asks its colour. It warns when a capability does not match what the
-model does.
+and asks its colour. If it has Reasoning effort, the check asks it with a low
+effort. It warns when a capability does not match what the model does.
 
 ## Stop using a model
 

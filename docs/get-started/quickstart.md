@@ -1,3 +1,7 @@
+---
+html_title: "Quickstart: send a first request through Keera Gateway"
+---
+
 # Quickstart
 
 Use Keera on the public instance at <https://gateway.keera.ch> and send a
@@ -11,12 +15,10 @@ Open <https://gateway.keera.ch> and sign in.
 
 ![The sign-in screen](../assets/images/sign-in.webp){ .screenshot width="420" }
 
-The first time, you either create an organisation or join one:
-
-- **Create organisation.** Give it a name. You become its administrator.
-- **Join** your company's organisation, if an administrator added your
-  address. Your administrator adds credit and issues your key, so skip to
-  [step 5](#5-connect-claude-code).
+The first time, you
+[create an organisation or join one](../use/sign-in.md#your-first-sign-in).
+If you joined, your administrator adds credit and issues your key, so skip to
+[step 5](#5-connect-claude-code).
 
 **Getting started** shows what is left to do.
 
@@ -71,3 +73,5 @@ Run `claude` in your project. For other tools, see
   guardrails fit together.
 - [Manage your organisation](../manage/index.md): add people, projects and
   guardrails.
+- [Keera Chat](../use/chat.md) and [Keera Agents](../use/agents.md): chat
+  with models and give work to agents.

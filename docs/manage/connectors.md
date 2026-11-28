@@ -24,6 +24,7 @@ a typo fails at once.
 | Slack                          | messages in, replies out    | a Slack app                           |
 | Google Drive                   | watched folders, files      | a service account                     |
 | OneDrive and SharePoint        | watched folders, files      | an Entra app                          |
+| S3 storage                     | watched folders, files      | an access key                         |
 | GitHub                         | git, issues, pull requests  | a fine-grained access token           |
 | GitLab                         | git, issues, merge requests | a project or group access token       |
 | Jira, Confluence               | issues, pages               | an API token or personal access token |
@@ -34,6 +35,7 @@ a typo fails at once.
 | Outlook Mail, Outlook Calendar | mail, events                | an Entra app                          |
 | HubSpot, Salesforce            | CRM records                 | an app's token or client credentials  |
 | Freshdesk                      | tickets                     | an agent's API key                    |
+| LinkedIn, LinkedIn Pages       | posts, comments, page stats | a LinkedIn app                        |
 | PostgreSQL                     | SQL queries                 | a database role                       |
 | Kubernetes                     | workloads, logs, events     | a service account token               |
 | AWS, Azure, Google Cloud       | resources, logs, costs      | an access key, app or service account |
@@ -48,9 +50,8 @@ A chat connector has a **webhook address**, which the form shows once it is
 saved. Register it with the service. The service must reach it from the
 internet.
 
-In a channel, an agent only sees messages that mention the bot. Keera Agents
-knows who wrote by their email address, so the bot must be allowed to read
-it. Someone from outside your organisation is refused.
+Keera Agents knows who wrote a message by their email address, so the bot
+must be allowed to read it. Someone from outside your organisation is refused.
 
 On Slack, an agent bound to every channel (`*`) answers wherever it is asked,
 but cannot post on its own, such as a schedule's result. Bind it to a channel
@@ -62,13 +63,48 @@ Create a user of its own for your agents on GitHub or GitLab, and protect
 your main branches as you would for a person. Agents push only to branches
 that start with `keera/`, whatever the token allows.
 
+### LinkedIn
+
+**LinkedIn** posts as a person, and deletes those posts. Any LinkedIn app can
+do this without review. LinkedIn does not let it read the feed, comments or
+messages.
+
+**LinkedIn Pages** posts as a company page, reads its posts and comments,
+replies as the page, and shows its followers and reach. It needs LinkedIn's
+**Community Management API**, which LinkedIn reviews before your app may use
+it. Bind it to one page. The person signed in must be an admin of that page.
+
+A LinkedIn token lasts 60 days. Without the Community Management API, LinkedIn
+gives no way to renew it, so people then connect their account again, or you
+paste a new token.
+
+### Files
+
+Agents read PDFs page by page, Word documents, and Excel workbooks sheet by
+sheet, up to 25 MiB, and other files up to 4 MiB. In a workbook they see what
+the cells hold, with dates as dates, but not the formulas. They cannot read a
+scanned PDF, a file that needs a password, or an old `.xls` workbook.
+
+On OneDrive and SharePoint, agents also search a folder and the folders in it,
+by file name and by the words in the files. A new file can take a few minutes
+to show up. Search needs the Graph permission `Files.Read.All` or
+`Sites.Read.All`. It does not work with `Sites.Selected`. When each person
+signs in with their own account, an agent finds only what that person may
+open.
+
+**S3 storage** works with any S3-compatible store, such as MinIO, Cloudflare
+R2 or Amazon S3. A folder is a bucket and a path in it, such as
+`invoices/2026/`. Name a bucket in the connector to keep agents to it. S3
+cannot search, nor turn Word documents into text. A watch lists its folder
+each time, so it sees the first 20,000 files only.
+
 ## Each person's own account
 
 Usually, every agent connected to a connector acts as its one account. Most
 services can instead let **each person sign in with their own account**. An
 agent then works there as the person it works for, and reaches only what they
-may. Chats, HubSpot, PostgreSQL, Trello, Freshdesk and Brave Search cannot do
-this.
+may. Chats, S3 storage, HubSpot, PostgreSQL, Trello, Freshdesk and Brave
+Search cannot do this.
 
 Choose it when you add the connector, and enter an OAuth client of that
 service instead of an account. Then each person clicks **Connect your

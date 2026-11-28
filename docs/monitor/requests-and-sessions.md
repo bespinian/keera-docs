@@ -35,19 +35,23 @@ keera failures --status 502      # one status, or a class such as 4xx
 ## Sessions
 
 A coding agent turns one instruction into thirty or forty requests. A
-**session** groups the requests of one task, so you can see what a task
-cost: "CHF 1.20, eleven minutes, 41 requests".
+**session** groups them, so you can see what the instruction cost: "CHF 1.20,
+eleven minutes, 41 requests".
 
 ![The sessions screen](../assets/images/sessions.webp){ .screenshot }
 
-Click **Cost (CHF)**, **Tokens**, **Requests** or **Duration** to find the tasks
-worth a closer look. The latest task is rarely the interesting one.
+Click **Cost (CHF)**, **Tokens**, **Requests** or **Duration** to find the
+sessions worth a closer look.
 
 Opening a session shows its requests in order, with one bar per request,
 sized by cost. Even bars are an agent at work. A long row of identical small
-bars is an agent going in circles. A red bar is where the task went wrong.
+bars is an agent going in circles. A red bar is where it went wrong.
 
 ![One session](../assets/images/session-detail.webp){ .screenshot }
+
+A session of an agent in [Keera Agents](../use/agents.md) has a
+**Keera Agents** link at the top, which opens the agent. So does the agent's
+key.
 
 ### How Keera finds a session
 
@@ -59,14 +63,14 @@ and no more than 30 minutes apart.
   [The API](../use/api.md#headers-you-can-send). The same id on every request
   still splits into sessions at each 30-minute pause.
 - Otherwise, Keera recognises the conversation by its key and first message.
-  Two tasks that start alike can merge. Keera stores only a short hash of the
-  message, never the text.
+  Two conversations that start alike can merge. Keera stores only a short hash
+  of the message, never the text.
 
 ### On the command line
 
 ```sh
-keera session list                     # the most expensive tasks of the last 7 days
-keera session list --sort requests     # the tasks that would not stop
+keera session list                     # the most expensive sessions of the last 7 days
+keera session list --sort requests     # the sessions that would not stop
 keera session list --unhappy           # only the ones with problems
-keera session show <request-id>        # one task, from start to end
+keera session show <request-id>        # one session, from start to end
 ```

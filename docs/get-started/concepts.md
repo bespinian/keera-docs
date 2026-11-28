@@ -27,9 +27,12 @@ Tools never name a model directly. They name an **alias**, such as
 you can switch to a newer model, or move it to another server, and nobody has
 to change their settings.
 
-A model either runs inside the gateway's private network (**private**) or
-outside it (**hosted**), usually at a provider. Prompts sent to a hosted model
-leave that network.
+A **hosted** model runs at a provider, such as Anthropic, from the
+[model catalogue](../manage/models.md#add-a-hosted-model). **Your own** model
+runs on a server you run.
+
+A **private** model runs inside the gateway's private network. Prompts sent to
+any other model leave that network.
 
 ## Guardrails
 
@@ -47,13 +50,37 @@ MCP tools. A level can only narrow what the level above allows; see
   model for each request, for example by size or by what the request is
   about. See [Routers](../manage/routers.md).
 
+## What happens to a request
+
+Every request goes through the same steps:
+
+1. The gateway finds out whose key it is, and which project and organisation
+   it belongs to.
+2. It checks the guardrails: may this key use this model, and is there budget
+   and rate limit left?
+3. It runs the filters, which can remove secrets or stop the request.
+4. It sends the request to the model, streams the answer back and records the
+   cost.
+
+## Chat and agents
+
+- [Keera Chat](../use/chat.md) is a chat in the browser for everyone in the
+  organisation.
+- [Keera Agents](../use/agents.md) runs **agents**: assistants with their own
+  machine that people give work in a chat, on a **squad**'s board or on a
+  schedule. A [workspace](../use/workspaces.md) is a machine of your own with
+  a coding agent.
+- A [connector](../manage/connectors.md) holds the organisation's
+  credentials for a service, such as Slack or GitHub, so agents can reach it.
+
+Keera Chat and Keera Agents send every model call through the gateway with a
+key in a person's name, so the same guardrails, filters and logs apply.
+
 ## Roles
 
 - A **member**, usually a developer, uses their own keys and sees their own
   requests and sessions.
 - An **administrator** runs one organisation.
-- An **operator** runs the gateway, and can do everything in every
-  organisation.
 
 See [Users and roles](../manage/users.md#roles).
 
@@ -61,8 +88,8 @@ See [Users and roles](../manage/users.md#roles).
 
 Every request is written to the **request log**: who sent it, which model
 answered, how many tokens it used, what it cost, how long it took, and whether
-it worked. Requests that belong to one task of a coding agent are grouped into
-a **session**.
+it worked. The requests a coding agent sends for one instruction, or an agent
+sends for one task, are grouped into a **session**.
 
 **Keera never stores prompts or answers.** Only counts, costs and outcomes are
 kept.

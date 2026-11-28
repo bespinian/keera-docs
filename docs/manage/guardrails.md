@@ -30,9 +30,6 @@ a budget per day next to one per month. Each must hold.
 - System prompts and filters add up, organisation first. A project keeps the
   organisation's and may add its own.
 
-A level that sets nothing is not unlimited. It gets whatever the level above
-it sets.
-
 ## Models by location
 
 Instead of naming models, you can allow every model that runs in some places,

@@ -5,8 +5,18 @@
 Open <https://gateway.keera.ch>. The sign-in screen shows one button for each
 way to sign in, such as Google.
 
-The first time, you either create an organisation or join one that invited
-you; see the [Quickstart](../get-started/quickstart.md#1-sign-in).
+Keera Chat and Keera Agents use the same sign-in. If you are signed in to the
+panel, they do not ask again.
+
+### Your first sign-in
+
+The first time, you either create an organisation or join one:
+
+- **Create organisation.** Give it a name. You become its administrator.
+- **Join** your company's organisation, if an administrator added your
+  address.
+
+### Passkeys
 
 If your administrator gave you a **passkey set-up link**, open it, give the
 passkey a name and click **Add passkey**. Your device then asks for your
@@ -51,9 +61,9 @@ Where there are several ways to sign in, add `--provider`, such as
 A sign-in lasts 30 days, in the browser and in the terminal. Every command is
 in [The keera CLI](../reference/cli/index.md).
 
-!!! note "Working over ssh"
+!!! note "Working over SSH"
 
-    `keera login` waits for the browser on the same machine. Over ssh, run
+    `keera login` waits for the browser on the same machine. Over SSH, run
     `keera login --no-browser`, forward the port in the `cli_redirect` part of
     the address it prints with `ssh -L`, and open that address in your own
     browser. Or sign in on your own machine.

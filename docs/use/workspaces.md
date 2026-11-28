@@ -55,7 +55,8 @@ Your home folder is in the workspace's disk, so tools you install with
 
 On the workspace's **Connectors** tab, add a folder, repository or service, as
 for an [agent](../manage/connectors.md#connect-an-agent). Its tools act for
-you. Git pushes through a connector only to branches that start with `keera/`.
+you. Git pushes through a connector only to
+[`keera/` branches](../manage/connectors.md#code).
 To push in your own name, add your own credentials in the workspace.
 
 ## Sleep, stop and delete

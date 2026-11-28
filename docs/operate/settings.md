@@ -34,6 +34,10 @@ every replica runs with it, restart once more, then remove
 | `KEERA_UPSTREAM_PRIVATE` | `all`                                | The host names inside your network that organisations may reach, such as `keera-engine,keera-decider`.           |
 | `KEERA_UPSTREAM_DENY`    | loopback, link-local, cloud metadata | Addresses no model or MCP server may use. A backend on `127.0.0.1` needs `none` or a shorter list.               |
 
+A model on a private address or an internal host name, such as
+`keera-engine`, runs inside the gateway's private network. The
+[Live map](../monitor/live-map.md) puts it above the line.
+
 ## Sign-in
 
 | Variable                                                                 | What it is                                                               |

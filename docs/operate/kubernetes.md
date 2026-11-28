@@ -113,12 +113,10 @@ kubectl create secret generic keera-agents-credentials \
   --from-literal=password="$(openssl rand -hex 32)"
 ```
 
-**2. Tell the gateway**, and restart it:
-
-```sh
-KEERA_AGENTS_URL=https://agents.example.ch
-KEERA_AGENTS_SERVICE_KEY=<the same value as in the Secret>
-```
+**2. Tell the gateway**: set `KEERA_AGENTS_URL` and
+`KEERA_AGENTS_SERVICE_KEY`, with the same value as in the Secret, as in
+[Connect it to the gateway](agents.md#connect-it-to-the-gateway). Then
+restart it.
 
 **3. Write the values:**
 

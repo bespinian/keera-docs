@@ -2,11 +2,10 @@
 
 ## Roles
 
-| Role              | What they can do                                                                                                                                                            |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Member**        | Use, rotate and revoke their own keys. See the organisation's usage, and their own sessions and requests. Read the organisation's models, filters, routers and MCP servers. |
-| **Administrator** | Everything in the organisation: people, projects, keys, models, guardrails, filters, routers and MCP servers.                                                               |
-| **Operator**      | Everything, in every organisation. Set by the gateway's settings, never in the panel.                                                                                       |
+| Role              | What they can do                                                                                                                                                                                                                          |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Member**        | Use, rotate and revoke their own keys. See the organisation's usage, and their own sessions and requests. Read the organisation's models, filters, routers and MCP servers. Create their own agents and workspaces, and work with squads. |
+| **Administrator** | Everything in the organisation: people, projects, keys, models, guardrails, filters, routers, MCP servers, connectors and billing. Change every agent, and see every workspace.                                                           |
 
 ## Add a person
 
@@ -24,7 +23,7 @@ address, they accept it with **Join**.
 For someone without such an account, choose **Signs in with: A passkey**, or
 add `--passkey`. You get a set-up link that works once, for 24 hours. Send it
 to the person privately. The address must be at your organisation's email
-domain, if it has one. Only an operator can add a passkey account at another
+domain, if it has one. Only Keera can add a passkey account at another
 domain.
 
 ```sh

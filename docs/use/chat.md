@@ -10,15 +10,16 @@ other request.
 
 ![Keera Chat with a conversation open: the chats in the sidebar and a reply with a numbered list.](../assets/images/chat.webp){ .screenshot }
 
-The panel's [account menu](sign-in.md#in-the-browser) links to Keera Chat.
-
 ## Start a chat
 
-1. Open Keera Chat and sign in as you do in the panel. If you are already
-   signed in to the panel, you are not asked again.
+1. Open Keera Chat and [sign in](sign-in.md#in-the-browser).
 2. Pick a model at the top. You see only the chat models and routers your keys
    allow.
 3. Type a message.
+
+If the model supports it, choose how hard it thinks under **Effort** in the
+same menu. Higher effort answers hard questions better, but takes longer and
+costs more. **Default** leaves it to the model. Each chat keeps its effort.
 
 If you have several keys, pick one under **Send with key** in the same menu.
 You never need to copy a key's secret. A key that waits to be activated does

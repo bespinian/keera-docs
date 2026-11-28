@@ -119,6 +119,9 @@ keera project create "Payments Platform"
 keera key create --project "Payments Platform" --name "first key"
 ```
 
+The operator key wins over a sign-in, but `keera` sends it only to a gateway
+that `--url` or `KEERA_CONTROL_URL` names.
+
 Or sign in to the panel with the operator key: on an empty gateway, the first
 sign-in creates an organisation and **Getting started** guides you.
 
@@ -162,11 +165,10 @@ By default the request log and the audit log are kept for ever. Set
 Run the new image and restart. The gateway updates the database as it starts.
 Then run `keera model check <alias>` if anything changed on the model side.
 
-Read the release notes first. Releases that need more than a restart:
+Read the [release notes](https://github.com/bespinian/keera-gateway/releases)
+first. The latest releases that need more than a restart:
 
 | Release | What to do                                                                                                                                                                                   |
 | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | v0.14.0 | A rewrite filter can no longer refuse. One whose instruction tells it to refuse fails with `502`. Move that part into a [gate](../manage/filters.md#three-kinds-of-filter) placed before it. |
 | v0.13.0 | Sandboxes are gone; [Keera Agents](agents.md) replaces them. Remove leftover sandbox pods or containers yourself. `KEERA_SANDBOX_*` and `keera sandbox` are gone.                            |
-| v0.11.0 | Routers are replaced: write them again. `keera guardrail set` takes `--requests` and `--tokens` with `--per`, instead of `--rpm` and `--tpm`. The output-token guardrail is gone.            |
-| v0.10.0 | `max_context` is now `max_context_tokens`, in model files, the API and the CLI. Upgrade to v0.10.0 before you shorten `KEERA_USAGE_RETENTION`.                                               |

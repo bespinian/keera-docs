@@ -43,7 +43,7 @@ keera key create --project "Payments Platform" --no-user --name "CI pipeline"
 ```
 
 **The secret is shown only once.** Keera stores only a hash of it. Nobody,
-not even an operator, can read it later.
+not even Keera, can read it later.
 
 ## The keys screen
 
@@ -55,6 +55,8 @@ here you can:
 - **Rotate** or **Revoke** a key. See
   [Rotate or revoke a key](../use/my-access.md#rotate-or-revoke-a-key).
 - Click **Guardrails** to give one key its own limits, inside its project's.
+  A revoked or expired key's guardrails no longer apply, so they can only be
+  viewed.
 - Click the pencil to rename it.
 
 A key marked **Keera Agent** belongs to an agent. See

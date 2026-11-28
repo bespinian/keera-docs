@@ -27,7 +27,7 @@ dearer modes are turned off.
 ## The gateway fee
 
 A model that does not use the gateway's keys, such as a
-[self-hosted one](models.md#add-your-own-model), can cost a **gateway fee**:
+[model of your own](models.md#add-your-own-model), can cost a **gateway fee**:
 a fixed price per million tokens, for passing through the gateway. Keera sets
 it. Every token costs the same: input, output or cached. The model form shows
 the fee under **Advanced options**.

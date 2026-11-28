@@ -1,5 +1,15 @@
 {% extends "base.html" %}
 
+{#- Search engines want titles of 50 to 60 characters. A page whose H1 is
+    short sets a full one in `html_title`, which replaces the whole tag. -#}
+{% block htmltitle %}
+  {% if page.meta and page.meta.html_title %}
+    <title>{{ page.meta.html_title }}</title>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
 {#- Link previews in Slack, Teams and social media read these tags. -#}
 {% block extrahead %}
   {% set title = (page.meta and page.meta.title) or page.title or config.site_name %}
