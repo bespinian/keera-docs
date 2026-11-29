@@ -171,4 +171,3 @@ first. The latest releases that need more than a restart:
 | Release | What to do                                                                                                                                                                                   |
 | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | v0.14.0 | A rewrite filter can no longer refuse. One whose instruction tells it to refuse fails with `502`. Move that part into a [gate](../manage/filters.md#three-kinds-of-filter) placed before it. |
-| v0.13.0 | Sandboxes are gone; [Keera Agents](agents.md) replaces them. Remove leftover sandbox pods or containers yourself. `KEERA_SANDBOX_*` and `keera sandbox` are gone.                            |

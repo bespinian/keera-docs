@@ -13,6 +13,10 @@ and the projects and models that use the most.
 **Usage** breaks the numbers down by project, model, client, key, user or day.
 Pick a breakdown and a time window. **CSV** downloads the table.
 
+The chart shows the five largest groups over time, and the rest as one line.
+Switch it between **Requests** and **Cost**. They can rank groups differently:
+a few requests to an expensive model can cost more than many cheap ones.
+
 ![The usage report, by project](../assets/images/usage.webp){ .screenshot }
 
 The same report on the command line:

@@ -89,8 +89,9 @@ your own apps best.
 
 ## Create a router
 
-In the panel, open **Routers** and click **Create router**. Click a step to
-change it, or a **+** on a line to add a step there.
+In the panel, open **Routers** and click **Create router**. Give it an alias,
+and optionally a display name and description. Then click a step to change it,
+or a **+** on a line to add a step there.
 
 On the command line, a router with one route step:
 

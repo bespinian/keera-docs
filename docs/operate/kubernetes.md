@@ -194,5 +194,5 @@ up the node's processes.
 | `database.type: external`                      | your own Postgres, with `database.external.url`                   |
 | `extraEnvVars`                                 | any other setting in [Settings](agents.md#settings)               |
 
-Back up the database, `KEERA_AGENTS_SECRET_KEY` and the workspaces' volumes;
-see [Back up and upgrade](agents.md#back-up-and-upgrade).
+For what to back up, see
+[Back up and upgrade](agents.md#back-up-and-upgrade).

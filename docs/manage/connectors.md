@@ -80,10 +80,16 @@ paste a new token.
 
 ### Files
 
-Agents read PDFs page by page, Word documents, and Excel workbooks sheet by
-sheet, up to 25 MiB, and other files up to 4 MiB. In a workbook they see what
-the cells hold, with dates as dates, but not the formulas. They cannot read a
-scanned PDF, a file that needs a password, or an old `.xls` workbook.
+Agents read PDFs page by page, Word documents, PowerPoint presentations slide
+by slide, and Excel workbooks sheet by sheet, up to 25 MiB, and other files up
+to 4 MiB. In a presentation they see the text and the speaker notes, but not
+pictures or charts. In a workbook they see what the cells hold, with dates as
+dates, but not the formulas. They cannot read a scanned PDF, a file that needs
+a password, or an old `.xls` workbook or `.ppt` presentation.
+
+Agents whose model has [Vision](models.md#capabilities) also see PNG, JPEG,
+GIF and WebP images, up to 25 MiB. They cannot see HEIC photos from iPhones;
+save them as JPEG instead.
 
 On OneDrive and SharePoint, agents also search a folder and the folders in it,
 by file name and by the words in the files. A new file can take a few minutes

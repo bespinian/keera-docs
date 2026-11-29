@@ -154,11 +154,13 @@ keera org set "Example Bank" --domain example.ch
 
 While there is only one organisation and no provider allows self sign-up
 (below), everyone who can sign in lands in it. So limit the provider to your
-own staff (Google: **Internal**; Entra: your directory only).
+own staff (Google: **Internal**; Entra: your directory only). A provider with
+`DOMAINS=*` is the exception: through it, only people an administrator added
+by address, or at the organisation's domain, get in.
 
 With several providers, each must list the domains it may sign people in
-with, in `KEERA_OIDC_<NAME>_DOMAINS`. Use `*` only for a provider that checks
-every address itself, such as Google.
+with, in `KEERA_OIDC_<NAME>_DOMAINS`. Use `*` only for a provider that proves
+each address belongs to the person, such as Google.
 
 **Self sign-up.** On a public gateway, `KEERA_OIDC_<NAME>_SIGNUP=true` lets
 someone with no matching organisation create their own. A new organisation

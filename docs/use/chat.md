@@ -1,10 +1,10 @@
 # Keera Chat
 
 **Keera Chat** at <https://chat.keera.ch> is a chat in the browser, like
-ChatGPT or Claude, for everyone in your organisation. You sign in with your
-Keera account, and every message goes through the gateway with one of your
-keys. The same guardrails, budgets, filters and audit log apply as for any
-other request.
+ChatGPT or Claude, for everyone in your organisation. Every message goes
+through the gateway with one of your keys, under the
+[same guardrails](../get-started/concepts.md#chat-and-agents) as any other
+request.
 
 <iframe class="video" src="https://www.youtube-nocookie.com/embed/P1jcDy8auR4" title="Keera Chat" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
 
@@ -46,7 +46,6 @@ have no usable key, Keera Chat tells you whom to ask.
   **Pin**, **Rename**, **Export** or **Delete** one from its **More** menu.
   Pinned chats stay at the top.
 - Start a new chat with Ctrl+Shift+O, or Cmd+Shift+O on a Mac.
-- Switch organisations in the account menu. Each has its own chats.
 - Open the gateway's [My access](my-access.md) with **Keera Gateway**, and
   these pages with **Help**, both in the account menu.
 
@@ -94,8 +93,6 @@ chats with you, as [tasks](agents.md#give-it-work). This means:
   when it closes.
 - **Signing out keeps them.** On a shared computer, use **Delete all chats**
   first. It keeps your custom instructions.
-
-Export, import and delete apply to the current organisation.
 
 ## Give someone access
 

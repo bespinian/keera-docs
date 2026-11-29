@@ -4,9 +4,9 @@ A **workspace** is a machine of your own in [Keera Agents](agents.md), with a
 coding agent. You work in it from your browser, or over SSH from your editor.
 Only you get in.
 
-Its coding agent uses the models your key may use, and every call goes
-through Keera Gateway with a key in your name. So your guardrails, budgets and
-filters apply. The key never enters the workspace, so it cannot be copied out.
+Its coding agent calls models through Keera Gateway with a key in your name,
+under [your guardrails](../get-started/concepts.md#chat-and-agents). The key
+never enters the workspace, so it cannot be copied out.
 
 ## Create a workspace
 
@@ -18,8 +18,8 @@ it opens in:
 
 Then give it a name, the model the coding agent starts with, and its machine.
 Only models with [Tool calling](../manage/models.md#capabilities) work. Both
-coding agents come set up with that model. You can change the
-experience later; your files stay.
+coding agents come set up with that model. You can switch between
+**Terminal** and **VS Code** later; your files stay.
 
 ![The New workspace form, after choosing VS Code](../assets/images/new-workspace.webp){ .screenshot }
 
@@ -45,7 +45,7 @@ ssh api.keera                      # ssh, scp, VS Code Remote-SSH, JetBrains
 ```
 
 Each connection goes through Keera Agents with your `keera login`. Nothing
-else reaches the workspace. In the terminal experience, `ssh` joins the same
+else reaches the workspace. In a **Terminal** workspace, `ssh` joins the same
 pi session the browser shows.
 
 Your home folder is in the workspace's disk, so tools you install with

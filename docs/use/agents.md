@@ -5,8 +5,8 @@ assistant with its own machine, files and memory. People give it work in a
 chat, on a squad's board or on a schedule, and it answers where the work came
 from.
 
-Every model call an agent makes goes through Keera Gateway, with a key in its
-owner's name. So the owner's guardrails, budgets, filters and audit log apply.
+Every model call an agent makes goes through Keera Gateway with a key in its
+owner's name, under [their guardrails](../get-started/concepts.md#chat-and-agents).
 
 Open it with **Keera Agents** in the panel's account menu. It uses the
 [panel's sign-in](sign-in.md#in-the-browser).

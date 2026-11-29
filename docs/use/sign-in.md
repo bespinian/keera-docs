@@ -33,8 +33,10 @@ fingerprint, face or PIN. After that, sign in with **Sign in with a passkey**.
 ### Several organisations
 
 The organisation you work in shows under your name, at the bottom of the
-sidebar. If you belong to more than one, or are invited to another, a menu at
-the top right lets you switch, or accept the invitation.
+sidebar. If you belong to more than one, or are invited to another, choose an
+organisation in the account menu. Choosing one you are invited to accepts the
+invitation. With many organisations, the menu lists the ones you used last,
+and **Search organisations** finds the rest.
 
 ## In the terminal
 

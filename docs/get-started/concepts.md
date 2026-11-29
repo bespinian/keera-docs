@@ -78,11 +78,8 @@ key in a person's name, so the same guardrails, filters and logs apply.
 
 ## Roles
 
-- A **member**, usually a developer, uses their own keys and sees their own
-  requests and sessions.
-- An **administrator** runs one organisation.
-
-See [Users and roles](../manage/users.md#roles).
+A **member**, usually a developer, uses their own keys. An **administrator**
+runs the organisation. See [Users and roles](../manage/users.md#roles).
 
 ## What Keera records
 
