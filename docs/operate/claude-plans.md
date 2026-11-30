@@ -47,7 +47,7 @@ organisation sets this in the claude.ai admin console, under **Admin Settings
 **3. Issue each person a subscription key**, for them to activate:
 
 ```sh
-keera key create --subscription --pending --user ada@example.ch --name "Ada's Claude Code"
+keera key create "Ada's Claude Code" --subscription --pending --user ada@example.ch
 ```
 
 **4. Each person, once per machine,** signs in to Claude Code with `/login`,

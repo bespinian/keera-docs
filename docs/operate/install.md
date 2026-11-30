@@ -116,7 +116,7 @@ export KEERA_OPERATOR_KEY=…
 
 keera org create "Example Bank" --domain example.ch
 keera project create "Payments Platform"
-keera key create --project "Payments Platform" --name "first key"
+keera key create "first key" --project "Payments Platform"
 ```
 
 The operator key wins over a sign-in, but `keera` sends it only to a gateway

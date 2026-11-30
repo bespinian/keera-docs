@@ -35,11 +35,11 @@ On the command line:
 
 ```sh
 # For a person, who activates it themselves
-keera key create --project "Payments Platform" --user ada@example.ch \
-  --name "Ada's laptop" --pending
+keera key create "Ada's laptop" --project "Payments Platform" \
+  --user ada@example.ch --pending
 
 # For a pipeline, active at once
-keera key create --project "Payments Platform" --no-user --name "CI pipeline"
+keera key create "CI pipeline" --project "Payments Platform" --no-user
 ```
 
 **The secret is shown only once.** Keera stores only a hash of it. Nobody,
