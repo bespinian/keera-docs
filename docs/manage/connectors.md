@@ -104,6 +104,23 @@ R2 or Amazon S3. A folder is a bucket and a path in it, such as
 cannot search, nor turn Word documents into text. A watch lists its folder
 each time, so it sees the first 20,000 files only.
 
+### Google Docs, Sheets and Slides
+
+On Google Drive, agents read a Google Doc with its headings, lists and tables,
+a Sheet tab by tab, and a presentation slide by slide, with its speaker notes.
+To change them, add the connector for each:
+
+- **Google Docs**: add text, with headings, lists, bold, italic and links;
+  replace text; create documents.
+- **Google Sheets**: read, write, clear and format cells; add rows; add,
+  rename, freeze and delete tabs; create spreadsheets.
+- **Google Slides**: replace text; add and delete slides; create
+  presentations.
+
+A service account changes the files shared with it, but cannot create any:
+it has no storage of its own. To create files, let it act as a user, or let
+each person sign in with their own account.
+
 ## Each person's own account
 
 Usually, every agent connected to a connector acts as its one account. Most
