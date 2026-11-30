@@ -131,16 +131,21 @@ operator role.
   in `KEERA_OIDC_<NAME>_DEFAULT_ROLE`), and an administrator promotes people
   with `keera user role` or on the **Users** screen.
 
+## Changes in the directory
+
 While someone is active, Keera asks the directory again every 15 minutes.
 Someone removed from the directory, or from a group, loses access or the role
-within that time. If the directory cannot be reached for 12 hours, their
-sign-ins end; the log says "has not answered since". An OpenID Connect provider
-must hand out refresh tokens for this. Keera asks for them with the
-`offline_access` scope, or on Google with offline access. If your provider
-refuses `offline_access`, set `KEERA_OIDC_<NAME>_SCOPES=openid,profile,email`.
-Then the directory is asked only at sign-in, and a sign-in lasts 12 hours
-instead of 30 days. GitHub is asked whether the person still allows Keera, and
+within that time. GitHub is asked whether the person still allows Keera, and
 whether their address still matches `DOMAINS`.
+
+If the directory cannot be reached for 12 hours, their sign-ins end. The log
+says "has not answered since".
+
+An OpenID Connect provider must hand out refresh tokens for this. Keera asks
+for them with the `offline_access` scope, or on Google with offline access. If
+your provider refuses `offline_access`, set
+`KEERA_OIDC_<NAME>_SCOPES=openid,profile,email`. Then the directory is asked
+only at sign-in, and a sign-in lasts 12 hours instead of 30 days.
 
 ## Organisations and domains
 

@@ -53,11 +53,10 @@ internet.
 Keera Agents knows who wrote a message by their email address, so the bot
 must be allowed to read it. Someone from outside your organisation is refused.
 
-The agent gets the files sent with a message: pictures it sees, and PDF,
-Word, Excel, PowerPoint and text files as their text. On Teams, only files
-sent in a one-to-one chat reach it; on Google Chat, only uploaded files, not
-ones shared from Google Drive. Asked in a Slack thread, the agent also reads
-what was said there since it last answered.
+The agent gets the files sent with a message; see [Files](#files). On Teams,
+only files sent in a one-to-one chat reach it; on Google Chat, only uploaded
+files, not ones shared from Google Drive. Asked in a Slack thread, the agent
+also reads what was said there since it last answered.
 
 For this, a Slack app made from an older manifest needs the scopes
 `channels:history`, `groups:history`, `mpim:history` and `files:read`: add
@@ -68,12 +67,6 @@ Portal.
 On Slack, an agent bound to every channel (`*`) answers wherever it is asked,
 but cannot post on its own, such as a schedule's result. Bind it to a channel
 or to your direct messages with the bot instead: **Browse** lists both.
-
-### Mail
-
-Agents read the attachments of emails in Gmail and Outlook as they read
-files: PDF, Word, Excel, PowerPoint and text files as their text, and
-pictures as pictures.
 
 ### Code
 
@@ -98,12 +91,13 @@ paste a new token.
 
 ### Files
 
-Agents read PDFs page by page, Word documents, PowerPoint presentations slide
-by slide, and Excel workbooks sheet by sheet, up to 25 MiB, and other files up
-to 4 MiB. In a presentation they see the text and the speaker notes, but not
-pictures or charts. In a workbook they see what the cells hold, with dates as
-dates, but not the formulas. They cannot read a scanned PDF, a file that needs
-a password, or an old `.xls` workbook or `.ppt` presentation.
+Agents read files in folders, in chats and attached to emails in Gmail and
+Outlook. They read PDFs page by page, Word documents, PowerPoint presentations
+slide by slide, and Excel workbooks sheet by sheet, up to 25 MiB, and other
+files up to 4 MiB. In a presentation they see the text and the speaker notes,
+but not pictures or charts. In a workbook they see what the cells hold, with
+dates as dates, but not the formulas. They cannot read a scanned PDF, a file
+that needs a password, or an old `.xls` workbook or `.ppt` presentation.
 
 Agents whose model has [Vision](models.md#capabilities) also see PNG, JPEG,
 GIF and WebP images, up to 25 MiB. They cannot see HEIC photos from iPhones;

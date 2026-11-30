@@ -40,25 +40,25 @@ A model on a private address or an internal host name, such as
 
 ## Sign-in
 
-| Variable                                                                 | What it is                                                               |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
-| `KEERA_OIDC_PROVIDERS`                                                   | The names of the identity providers.                                     |
-| `KEERA_OIDC_<NAME>_LABEL`                                                | The text on the provider's sign-in button.                               |
-| `KEERA_OIDC_<NAME>_ISSUER`                                               | The provider's address, or an `ldaps://` or `ldap://` directory.         |
-| `KEERA_OIDC_<NAME>_CLIENT_ID`, `_CLIENT_SECRET`                          | The client registered with the provider.                                 |
-| `KEERA_OIDC_<NAME>_SCOPES`                                               | What Keera asks the provider for. See [Roles](sign-on.md#roles).         |
-| `KEERA_OIDC_<NAME>_LDAP_BIND_DN`, `_LDAP_BIND_PASSWORD`, `_LDAP_BASE_DN` | The service account and search base for a directory.                     |
-| `KEERA_OIDC_<NAME>_LDAP_CA_FILE`                                         | A PEM file of the CAs to trust for a directory, instead of the system's. |
-| `KEERA_OIDC_<NAME>_LDAP_USER_FILTER`                                     | Who in the directory may sign in. The default depends on the directory.  |
-| `KEERA_OIDC_<NAME>_LDAP_LOGIN_ATTRIBUTES`                                | What a person may type as their username, such as `sAMAccountName,mail`. |
-| `KEERA_OIDC_<NAME>_DOMAINS`                                              | The email domains this provider may sign people in with.                 |
-| `KEERA_OIDC_<NAME>_GROUPS_CLAIM`                                         | The claim that holds the groups, such as `roles`.                        |
-| `KEERA_OIDC_<NAME>_ADMIN_GROUPS`                                         | Groups whose members are administrators.                                 |
-| `KEERA_OIDC_<NAME>_OPERATOR_GROUPS`                                      | Groups whose members are operators.                                      |
-| `KEERA_OIDC_<NAME>_DEFAULT_ROLE`                                         | The role of people in no admin or operator group.                        |
-| `KEERA_OIDC_<NAME>_SIGNUP`                                               | Lets people create their own organisation.                               |
-| `KEERA_OPERATORS`                                                        | Email addresses that are operators.                                      |
-| `KEERA_PASSKEYS`                                                         | Turns on passkeys.                                                       |
+| Variable                                                                 | What it is                                                                                             |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `KEERA_OIDC_PROVIDERS`                                                   | The names of the identity providers.                                                                   |
+| `KEERA_OIDC_<NAME>_LABEL`                                                | The text on the provider's sign-in button.                                                             |
+| `KEERA_OIDC_<NAME>_ISSUER`                                               | The provider's address, or an `ldaps://` or `ldap://` directory.                                       |
+| `KEERA_OIDC_<NAME>_CLIENT_ID`, `_CLIENT_SECRET`                          | The client registered with the provider.                                                               |
+| `KEERA_OIDC_<NAME>_SCOPES`                                               | What Keera asks the provider for. See [Changes in the directory](sign-on.md#changes-in-the-directory). |
+| `KEERA_OIDC_<NAME>_LDAP_BIND_DN`, `_LDAP_BIND_PASSWORD`, `_LDAP_BASE_DN` | The service account and search base for a directory.                                                   |
+| `KEERA_OIDC_<NAME>_LDAP_CA_FILE`                                         | A PEM file of the CAs to trust for a directory, instead of the system's.                               |
+| `KEERA_OIDC_<NAME>_LDAP_USER_FILTER`                                     | Who in the directory may sign in. The default depends on the directory.                                |
+| `KEERA_OIDC_<NAME>_LDAP_LOGIN_ATTRIBUTES`                                | What a person may type as their username, such as `sAMAccountName,mail`.                               |
+| `KEERA_OIDC_<NAME>_DOMAINS`                                              | The email domains this provider may sign people in with.                                               |
+| `KEERA_OIDC_<NAME>_GROUPS_CLAIM`                                         | The claim that holds the groups, such as `roles`.                                                      |
+| `KEERA_OIDC_<NAME>_ADMIN_GROUPS`                                         | Groups whose members are administrators.                                                               |
+| `KEERA_OIDC_<NAME>_OPERATOR_GROUPS`                                      | Groups whose members are operators.                                                                    |
+| `KEERA_OIDC_<NAME>_DEFAULT_ROLE`                                         | The role of people in no admin or operator group.                                                      |
+| `KEERA_OIDC_<NAME>_SIGNUP`                                               | Lets people create their own organisation.                                                             |
+| `KEERA_OPERATORS`                                                        | Email addresses that are operators.                                                                    |
+| `KEERA_PASSKEYS`                                                         | Turns on passkeys.                                                                                     |
 
 See [Single sign-on and passkeys](sign-on.md).
 
@@ -85,7 +85,7 @@ See [Single sign-on and passkeys](sign-on.md).
 | `KEERA_MAX_DB_CONNS`                    | `16`           | Postgres connections per replica. At least `4`.                                                       |
 | `KEERA_TRUSTED_PROXIES`                 | private ranges | The proxies in front whose `X-Forwarded-For` is trusted.                                              |
 | `HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY` | none           | A proxy for requests to models and MCP servers. The proxy then has to block private addresses itself. |
-| `KEERA_SESSION_GAP`                     | `30m`          | The pause that ends one task and starts the next. At least `1m`.                                      |
+| `KEERA_SESSION_GAP`                     | `30m`          | The pause that ends one session and starts the next. At least `1m`.                                   |
 | `KEERA_UI`                              | `true`         | Serves the control panel. Turn off to offer only the API.                                             |
 | `KEERA_SECURE_COOKIES`                  | on for https   | Marks the panel's sign-in cookie `Secure`.                                                            |
 | `KEERA_LOG_LEVEL`                       | `info`         | `debug`, `info`, `warn` or `error`.                                                                   |

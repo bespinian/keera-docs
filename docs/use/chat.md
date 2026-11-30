@@ -86,13 +86,14 @@ chats with you, as [tasks](agents.md#give-it-work). This means:
   **Import chats** in the account menu to take them along. The export file
   holds your chats, their attachments and your custom instructions, and is not
   encrypted. To share one chat, use **Export** in its **More** menu; that file
-  holds no custom instructions. Importing keeps the chats already there, and
-  replaces one only with a newer copy of it. It takes the file's custom
-  instructions only if you have none yet.
+  holds no custom instructions.
 - **Clearing the site's data deletes them.** A private window forgets them
   when it closes.
 - **Signing out keeps them.** On a shared computer, use **Delete all chats**
   first. It keeps your custom instructions.
+
+Importing keeps the chats already there, and replaces one only with a newer
+copy of it. It takes the file's custom instructions only if you have none yet.
 
 ## Give someone access
 

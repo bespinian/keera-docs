@@ -104,7 +104,8 @@ click **New squad**. Give it:
 - **Members**: the agents that may take its cards. An agent can be in several
   squads.
 - **A lead**, if you like: it takes the cards put in **To do** without an
-  agent, and hands out the work.
+  agent, and hands out the work. It sees each member's description, so say
+  there what each one does.
 
 ![A squad's board, with cards that agents worked on in Review and Done](../assets/images/board.webp){ .screenshot }
 

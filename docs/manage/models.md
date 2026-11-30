@@ -67,7 +67,7 @@ For a model you run yourself, such as Keera Engine on vLLM, click
   chat model
 
 You set no prices. Your own model costs only the
-[gateway fee](billing.md#the-gateway-fee), which the form shows.
+[gateway fee](billing.md#the-gateway-fee).
 
 ```sh
 keera model add my-coder --backend https://llm.example.ch/v1 \
@@ -104,7 +104,7 @@ under **Advanced options**, or with `--capabilities`.
 [Check the model](#check-a-model) afterwards.
 
 ```sh
-keera model set keera-code --capabilities tools,vision
+keera model set my-coder --capabilities tools,vision
 ```
 
 ## Write a good description

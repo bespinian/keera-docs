@@ -40,11 +40,9 @@ My access also has **Revoke**.
 
 - **Rotate** replaces a key with a new one in the same project, with the same
   guardrails and what it spent. The old key stops working at once. Do this
-  when a key may have leaked. When you rotate a key, the new one expires when
-  the old one would have, so only an administrator can renew an expired key.
-  When an administrator rotates it, the new key gets the old one's full
-  lifetime again, from now. An [agent's key](agents.md#stop-an-agent) cannot
-  be rotated.
+  when a key may have leaked. The new key keeps the old one's expiry. When an
+  administrator rotates it, it gets a full lifetime from now, so only an
+  administrator can renew an expired key.
 - **Revoke** stops a key for good.
 
 Only administrators issue new keys. Ask yours when you need one.

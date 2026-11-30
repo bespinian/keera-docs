@@ -189,7 +189,7 @@ class Writer:
         if body:
             # JSON when the operation takes it, else its first kind, such as a
             # multipart form.
-            content = body["content"]
+            content = resolve(self.spec, body)["content"]
             kind = "application/json" if "application/json" in content else next(iter(content))
             summary = "Request body" if kind == "application/json" else f"Request body ({kind})"
             schema = content[kind].get("schema", {})
