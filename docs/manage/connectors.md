@@ -22,6 +22,7 @@ a typo fails at once.
 | Microsoft Teams                | messages in, replies out    | an Azure Bot                          |
 | Google Chat                    | messages in, replies out    | a Chat app with an HTTP endpoint      |
 | Slack                          | messages in, replies out    | a Slack app                           |
+| Open WebUI                     | chats with agents           | an admin connection in Open WebUI     |
 | Google Drive                   | watched folders, files      | a service account                     |
 | OneDrive and SharePoint        | watched folders, files      | an Entra app                          |
 | S3 storage                     | watched folders, files      | an access key                         |
@@ -67,6 +68,28 @@ Portal.
 On Slack, an agent bound to every channel (`*`) answers wherever it is asked,
 but cannot post on its own, such as a schedule's result. Bind it to a channel
 or to your direct messages with the bot instead: **Browse** lists both.
+
+### Open WebUI
+
+An Open WebUI connector lets people talk to their agents in Open WebUI. Each
+agent a person may give work to is a model there. Agents need no binding.
+
+Choose a random key of at least 32 characters, such as from
+`openssl rand -hex 32`, and enter it in the form. Once it is saved, the form
+shows a **URL**. In Open WebUI, add an **OpenAI API** connection under
+**Admin Panel** › **Settings** › **Connections**, with:
+
+- that **URL** and **Key**
+- these **Headers**:
+  `{"X-Keera-User": "{{USER_EMAIL}}", "X-Keera-Task": "{{TASK}}"}`
+
+Open WebUI names the person by their email, as a chat service does. So let
+people sign in to Open WebUI only with your company's sign-in, or only with
+accounts you create. Whoever holds the key can act as anyone in your
+organisation.
+
+Agents do not write titles, tags or follow-ups. Choose a model of Keera
+Gateway as Open WebUI's **Task model**, under **Settings** › **Interface**.
 
 ### Code
 

@@ -73,6 +73,9 @@ keera guardrail set project "Payments Platform" \
 # One key may also spend no more than CHF 5 a day
 keera budget key "Ada's laptop" --budget 5 --period day
 
+# Once the project's monthly budget is spent, slow it down instead of stopping it
+keera budget project "Payments Platform" --throttle-requests 5 --throttle-tokens 50000
+
 # A standing instruction for the whole organisation
 keera guardrail set org --system-prompt "Answer in English. Never output customer data."
 ```
@@ -95,7 +98,30 @@ Developers see the same on [My access](../use/my-access.md).
 
 - **Budgets** reset at midnight UTC (daily) or on the 1st of the month
   (monthly). A request over budget is refused with `402`, and the message says
-  when the budget resets.
+  when the budget resets. To slow requests down instead, give the budget a
+  [throttle](#slow-down-instead-of-stop).
 - **Rate limits per minute** refill continuously. Per day or month, they reset
   like budgets. A request over the limit is refused with `429` and a
   `Retry-After` header.
+
+## Slow down instead of stop
+
+A budget can have a throttle: a few requests or tokens per minute that still
+go through once the budget is spent. Developers keep working, only slower,
+until the budget resets.
+
+- Over the throttle, a request gets `429` with a `Retry-After` header. Agents
+  wait and retry on their own.
+- Spend goes past the budget, as fast as the throttle allows. A throttle in
+  tokens limits the extra spend better than one in requests, since one request
+  can carry a very long prompt.
+- Every other budget must still hold. If the project's budget throttles but
+  the organisation's does not, a spent organisation budget still stops the
+  request.
+- Prepaid [credit](billing.md) never throttles. When it is used up, requests
+  stop.
+
+In the panel, set it in the budget's block of the guardrails dialog. On the
+command line, `--throttle-requests` and `--throttle-tokens` change the throttle
+of the budget `--period` names. Set both to `0` to stop requests again once the
+budget is spent.

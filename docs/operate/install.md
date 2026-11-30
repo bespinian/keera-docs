@@ -168,6 +168,6 @@ Then run `keera model check <alias>` if anything changed on the model side.
 Read the [release notes](https://github.com/bespinian/keera-gateway/releases)
 first. The latest releases that need more than a restart:
 
-| Release | What to do                                                                                                                                                                                   |
-| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| v0.14.0 | A rewrite filter can no longer refuse. One whose instruction tells it to refuse fails with `502`. Move that part into a [gate](../manage/filters.md#three-kinds-of-filter) placed before it. |
+| Release | What to do                                                                                                                                                                                  |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| v0.14.0 | A rewrite filter can no longer refuse. One whose instruction tells it to refuse fails with `502`. Move that part into a [gate](../manage/filters.md#four-kinds-of-filter) placed before it. |

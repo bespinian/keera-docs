@@ -29,8 +29,9 @@ unchanged, except a conversation that is too long.
 | 415    | `unsupported_encoding`                                   | The body is compressed other than with gzip or deflate.                                                            |
 | 429    | `rate_limit_exceeded`, `token_rate_limit_exceeded`       | Too many requests or tokens this minute. Wait for `Retry-After`; most tools retry.                                 |
 | 429    | `requests_quota_exceeded`, `tokens_quota_exceeded`       | The daily or monthly limit is used up.                                                                             |
+| 429    | `budget_throttled`, `budget_token_throttled`             | A budget is used up and [throttled](../manage/guardrails.md#slow-down-instead-of-stop). Wait for `Retry-After`.    |
 | 502    | `upstream_unavailable`, `upstream_error`                 | The model could not be reached, or its answer could not be read.                                                   |
-| 502    | `filter_failed`                                          | A filter's model failed, or a rewrite filter tried to refuse, so the request was stopped.                          |
+| 502    | `filter_failed`                                          | A filter's model or endpoint failed, or a rewrite filter tried to refuse, so the request was stopped.              |
 | 502    | `mcp_unavailable`                                        | The MCP server could not be reached, or its answer could not be read.                                              |
 | 502    | `mcp_credential_refused`                                 | The MCP server refused the gateway's credential. An administrator sets it again.                                   |
 | 503    | `no_backend`, `filter_unavailable`                       | A model or filter cannot run right now.                                                                            |

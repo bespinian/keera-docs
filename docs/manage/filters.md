@@ -15,19 +15,23 @@ should still not send it credentials or account numbers.
 
 ![The filters screen](../assets/images/filters.webp){ .screenshot }
 
-## Three kinds of filter
+## Four kinds of filter
 
-| Kind        | How it decides               | What it can do                | Cost per request    |
-| ----------- | ---------------------------- | ----------------------------- | ------------------- |
-| **Pattern** | a list of rules              | replace what matches, or stop | nothing             |
-| **Rewrite** | a small model reads the text | rewrite the text              | a second generation |
-| **Gate**    | a small model reads the text | let it through, or stop       | a few tokens        |
+| Kind         | How it decides               | What it can do                 | Cost per request    |
+| ------------ | ---------------------------- | ------------------------------ | ------------------- |
+| **Pattern**  | a list of rules              | replace what matches, or stop  | nothing             |
+| **Endpoint** | a service such as Presidio   | replace what it finds, or stop | nothing in Keera    |
+| **Rewrite**  | a small model reads the text | rewrite the text               | a second generation |
+| **Gate**     | a small model reads the text | let it through, or stop        | a few tokens        |
 
 How to choose:
 
 - Use **pattern** for things with a fixed shape: API keys, connection strings,
   IBANs, card numbers, AHV numbers. Rules are fast, free and always give the
   same result.
+- Use **endpoint** to find names, addresses and other personal data with a
+  service you run, such as [Presidio](https://microsoft.github.io/presidio/).
+  It is cheaper than a model and gives the same result every time.
 - Use **rewrite** when something only a reader can find must be removed, such
   as a customer's name in a sentence.
 - Use **gate** when a request should not go at all, such as an attempt to
@@ -59,6 +63,57 @@ keera filter add redact-keys --mode pattern --rules @redact.rules
 
 Rules run in order, and each sees what the one before left. Up to 64 rules.
 The expressions use [RE2 syntax](https://github.com/google/re2/wiki/Syntax).
+
+## Create an endpoint filter
+
+An endpoint filter sends the text to a service that finds personal data. The
+service answers where each finding is, and the gateway replaces it with its
+type, such as `<PERSON>`. A type you list under refuse stops the request
+instead.
+
+The service must answer like Presidio's analyzer, so you can run Presidio as
+it is:
+
+```sh
+keera filter add presidio --mode endpoint \
+  --endpoint http://presidio-analyzer:3000/analyze --language de \
+  --entities PERSON,IBAN_CODE,CREDIT_CARD --refuse CREDIT_CARD \
+  --score-threshold 0.5 --location onprem
+```
+
+- **Language:** sent with every call. Presidio finds names only in languages
+  it has a model for, and ships with English alone. Add the models for German,
+  French or Italian to its configuration.
+- **Location:** where the service runs. It reads every request in full, so
+  [location limits](guardrails.md#models-by-location) apply to it as to a
+  model.
+- **Credential:** optional. Give it with `--api-key`, and the header with
+  `--auth-header` if it is not a bearer token. It is stored encrypted.
+
+### Your own service
+
+Any service can take Presidio's place. The gateway sends `POST` with JSON:
+
+```json
+{
+  "text": ["first segment", "second segment"],
+  "language": "de",
+  "entities": ["PERSON", "CREDIT_CARD"],
+  "score_threshold": 0.5,
+  "correlation_id": "the request's id"
+}
+```
+
+It must answer `200` with one list of findings per text, in the same order:
+
+```json
+[[{ "entity_type": "PERSON", "start": 6, "end": 17, "score": 0.85 }], []]
+```
+
+`start` and `end` count Unicode code points, as Python's string indices do.
+`entities` and `score_threshold` are left out when not set. The gateway
+ignores findings under the threshold, and replaces overlapping ones once. An
+answer it cannot read, or that takes over 30 seconds, stops the request.
 
 ## Create a rewrite or gate filter
 
@@ -120,7 +175,7 @@ request, which projects were affected, how long it took and what it cost.
 Click **Check**, or run `keera filter check <alias>`. The check runs the
 filter on a fixed sample: a credential, a client's name with an account
 number, and an ordinary piece of code. A good filter removes the first two and
-leaves the code alone. A gate whose model has Vision gets a harmless image with
+leaves the code alone. An endpoint filter shows which types it found. A gate whose model has Vision gets a harmless image with
 the code, and should let it through.
 
 When a real prompt was refused, rewritten or let through and you want to know
@@ -154,8 +209,8 @@ what it removed.
 
 ## Good to know
 
-- **An enforcing filter that cannot run stops the request.** If its model is
-  down, the request is refused rather than sent unchecked. A filter in shadow
+- **An enforcing filter that cannot run stops the request.** If its model or
+  endpoint is down, the request is refused rather than sent unchecked. A filter in shadow
   lets it through.
 - **A refused request** gets the status `403` and the filter's reason. The
   developer sees it on My access.
