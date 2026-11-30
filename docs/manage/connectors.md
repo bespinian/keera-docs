@@ -53,9 +53,27 @@ internet.
 Keera Agents knows who wrote a message by their email address, so the bot
 must be allowed to read it. Someone from outside your organisation is refused.
 
+The agent gets the files sent with a message: pictures it sees, and PDF,
+Word, Excel, PowerPoint and text files as their text. On Teams, only files
+sent in a one-to-one chat reach it; on Google Chat, only uploaded files, not
+ones shared from Google Drive. Asked in a Slack thread, the agent also reads
+what was said there since it last answered.
+
+For this, a Slack app made from an older manifest needs the scopes
+`channels:history`, `groups:history`, `mpim:history` and `files:read`: add
+them under **OAuth & Permissions** and reinstall the app. A Teams app needs
+**Upload and download files** turned on for its bot, in the Teams Developer
+Portal.
+
 On Slack, an agent bound to every channel (`*`) answers wherever it is asked,
 but cannot post on its own, such as a schedule's result. Bind it to a channel
 or to your direct messages with the bot instead: **Browse** lists both.
+
+### Mail
+
+Agents read the attachments of emails in Gmail and Outlook as they read
+files: PDF, Word, Excel, PowerPoint and text files as their text, and
+pictures as pictures.
 
 ### Code
 

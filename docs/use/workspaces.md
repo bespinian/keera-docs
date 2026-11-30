@@ -59,11 +59,20 @@ you. Git pushes through a connector only to
 [`keera/` branches](../manage/connectors.md#code).
 To push in your own name, add your own credentials in the workspace.
 
+## MCP servers
+
+The coding agent has the [MCP servers](../manage/mcp.md) your project allows.
+Each is a server of its own, named `keera-` and its alias, beside `keera` with
+the tools of the workspace's connectors. Turn off those you do not need in
+Cline's MCP servers view; they stay off.
+
 ## Sleep, stop and delete
 
 - A workspace nobody is connected to goes to sleep after two hours. Programs
   in it stop, but its files stay. Connecting wakes it.
 - **Stop** stops its machine and keeps its files. **Start** runs it again.
+- **Restart** gives it a new machine and keeps its files. Programs in it stop,
+  and so does your connection.
 - **Delete workspace**, in **Settings**, deletes its machine and every file in
   it, and revokes its key.
 

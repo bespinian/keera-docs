@@ -47,6 +47,10 @@ in Keera Agents shows each machine's time and cost this month. An agent's or
 workspace's page shows what it cost this month and what an hour of it running
 costs.
 
+**Usage** in Keera Agents shows tasks and machine cost by project, agent, user
+or day, for up to 90 days. A machine counts under its project and owner as
+they are now. Administrators see it.
+
 ## Pay in advance
 
 Your organisation buys credit before it uses the gateway's keys. Each call

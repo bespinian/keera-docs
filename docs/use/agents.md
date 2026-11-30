@@ -68,7 +68,9 @@ keera agent create scout --model keera-speed --instructions @scout.md
 
 When several agents share one bot, start the message with the agent's name,
 such as `Scout: …` or `@Scout`. If the answer takes more than 10 seconds, the
-agent first says in the thread that it is working on it.
+agent first says in the thread that it is working on it. Files sent with the
+message reach the agent, and in a Slack thread it reads what was said before
+it was asked; see [Chat services](../manage/connectors.md#chat-services).
 
 An agent connected to a GitHub or GitLab repository can code in it, if it has
 the **Shell** tool. It opens a pull or merge request for a person to review;
