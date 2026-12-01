@@ -18,9 +18,9 @@ between slashes.
 
 Open **Models** and click **Add model**. The **model catalogue** lists every
 model the built-in providers offer: Anthropic, OpenAI, Google, DeepSeek,
-Mistral, PeakPrivacy, and the Swiss providers Infomaniak, stepping stone,
-Phoeniqs and CSCS. It shows each model's context window, location and list
-prices. Narrow it by location first: that is where prompts go.
+Mistral, Hetzner, PeakPrivacy, and the Swiss providers Infomaniak, stepping
+stone, Phoeniqs and CSCS. It shows each model's context window, location and
+list prices. Narrow it by location first: that is where prompts go.
 
 ![The model catalogue](../assets/images/catalogue.webp){ .screenshot }
 
@@ -45,8 +45,8 @@ keera model add keera-frontier --provider anthropic --backend-model claude-opus-
     Every key may call a new model, unless a [guardrail](guardrails.md)
     limits its models. So before you add one, decide who may use it, and set
     a budget and a [filter](filters.md). Swiss providers keep prompts in
-    Switzerland, and Mistral in the EU. PeakPrivacy runs each model in
-    Switzerland or the EU; the catalogue shows which. Anthropic, OpenAI and
+    Switzerland, and Mistral and Hetzner in the EU. PeakPrivacy runs each
+    model in Switzerland or the EU; the catalogue shows which. Anthropic, OpenAI and
     Google send prompts to the USA, and DeepSeek to China.
 
 ## Add your own model
