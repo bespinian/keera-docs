@@ -60,7 +60,7 @@ keera agent create scout --model keera-speed --instructions @scout.md
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | **A chat**       | Write to it in Microsoft Teams, Google Chat or Slack. In a channel, mention the bot. It answers in the thread.                                 |
 | **Keera Chat**   | Pick the agent in the model menu of a new chat, or click **Chat** on the agent's page. See [Keera Chat](chat.md#chat-with-an-agent).           |
-| **Open WebUI**   | Pick the agent as a model. See [Open WebUI](#open-webui).                                                                                      |
+| **Open WebUI**   | Pick the agent as a model, once an administrator connects it in the mode **Chat**. See [Open WebUI](#open-webui).                              |
 | **The panel**    | Click **Give a task** on the agent's page.                                                                                                     |
 | **A squad**      | Assign a card to it on a [squad's](#squads) board.                                                                                             |
 | **A schedule**   | Under **Schedules**, give it the same task at set times, such as every weekday at 08:00, or by a cron expression. The result can go to a chat. |
@@ -98,15 +98,13 @@ its key, with its requests, usage and spend.
 
 ## Open WebUI
 
-You can talk to your agents in Open WebUI, once an administrator adds a
-[connector](../manage/connectors.md#open-webui). Each agent you may give work
-to is a model there, named as the agent. Its steps show as its thinking, then
-its answer.
+In Open WebUI, each agent you may give work to is a model, named as the agent,
+once an administrator [connects](../manage/connectors.md#open-webui) it. Its
+steps show as its thinking, then its answer.
 
-Open WebUI sends the whole chat with each message, and the agent reads it from
-there. So editing a message or asking again works as with any model. The agent
-reads text and images. Files reach it only as text that Open WebUI puts in the
-message. Stopping the answer cancels the task.
+Open WebUI sends the whole chat with each message, so editing a message or
+asking again works as with any model. The agent reads text and images, and
+attached files as their text. Stopping the answer cancels the task.
 
 ## Squads
 
