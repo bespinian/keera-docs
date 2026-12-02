@@ -39,8 +39,10 @@ Every endpoint and field is in the [API reference](../reference/api/index.md),
 and every error code in [Errors](../reference/errors.md).
 
 The panel and `keera` use a second API, the **control API**, under
-`/control`. It is in the API reference too. To automate administration, the
-simplest way is `keera` with `--json`; see the [CLI](../reference/cli/index.md).
+`/control`. It is in the API reference too. To automate administration from
+your own application, use a [control key](../manage/control-keys.md). From a
+script, `keera` with `--json` also works; see the
+[CLI](../reference/cli/index.md).
 Keera Agents has no stable API yet: use `keera agent`, `keera task`,
 `keera schedule` and `keera workspace`.
 

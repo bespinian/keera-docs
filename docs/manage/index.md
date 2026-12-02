@@ -23,6 +23,8 @@ Then, if you need them:
 - [MCP servers](mcp.md) put tool calls under the same controls.
 - [Connectors](connectors.md) let [agents](../use/agents.md) reach your chats,
   files, code and services.
+- [Control keys](control-keys.md) let your own applications manage the
+  organisation.
 
 !!! info "Routers, filters and MCP are folded away"
 
