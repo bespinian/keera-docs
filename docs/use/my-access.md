@@ -40,9 +40,9 @@ My access also has **Revoke**.
 
 - **Rotate** replaces a key with a new one in the same project, with the same
   guardrails and what it spent. The old key stops working at once. Do this
-  when a key may have leaked. The new key keeps the old one's expiry. When an
-  administrator rotates it, it gets a full lifetime from now, so only an
-  administrator can renew an expired key.
+  when a key may have leaked. Your rotation keeps the old expiry. An
+  administrator's gives a full lifetime, so only they can renew an expired
+  key.
 - **Revoke** stops a key for good.
 
 Only administrators issue new keys. Ask yours when you need one.

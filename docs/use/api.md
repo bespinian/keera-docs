@@ -21,9 +21,7 @@ the same request log.
 
 Put the name of a model or router in the `model` field. A chat model works
 with Chat Completions, Messages and Responses: the gateway translates between
-them. A completion model only works with Completions, an embedding model only
-with Embeddings, a rerank model only with Rerank, and a transcription model
-only with Transcription. A
+them. Every other kind works only with its own endpoint, and a
 [decision model](../manage/models.md#model-kinds) cannot be called at all.
 
 A transcription request is a form with the audio in `file`, as with OpenAI.
@@ -43,6 +41,7 @@ The panel and `keera` use a second API, the **control API**, under
 your own application, use a [control key](../manage/control-keys.md). From a
 script, `keera` with `--json` also works; see the
 [CLI](../reference/cli/index.md).
+
 Keera Agents has no stable API yet: use `keera agent`, `keera task`,
 `keera schedule` and `keera workspace`.
 

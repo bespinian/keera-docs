@@ -80,4 +80,4 @@ Its disk [costs](../manage/billing.md#agents-and-workspaces) while it exists,
 stopped too. `keera workspace cost api` shows what it cost this month.
 
 Administrators see, stop and delete every workspace in the organisation, but
-cannot get in. Other members do not see it.
+cannot get in. Other members do not see them.

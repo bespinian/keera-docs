@@ -80,8 +80,7 @@ Open WebUI names the person by their email address. So let people sign in to
 Open WebUI only with your company's sign-in, or only with accounts you create.
 Whoever holds the key can act as anyone in your organisation.
 
-Any member may connect their own agents to it in the mode **Chat**. Each agent
-is its own model there, so people can tell them apart.
+Any member may connect their own agents to it in the mode **Chat**.
 
 ### Code
 

@@ -8,8 +8,8 @@ breaking the others.
 
     In the panel, open **My access** and click **Connect client**. Pick your
     tool, and the panel shows the exact settings, with the models you may
-    use filled in. To get your key filled in too, click **Connect a client**
-    right after you activate or rotate it.
+    use filled in. To get your key filled in too, click **Connect a client** in
+    the dialog that shows the secret, after you activate or rotate a key.
 
 ![Connect client shows the settings for each tool.](../assets/images/connect-client.webp){ .screenshot }
 
@@ -43,7 +43,8 @@ Claude Code to activate.
 ## Codex, OpenCode, Pi and others
 
 `keera connect` lists the tools your gateway knows. Name one, and it prints
-that tool's settings, with the models you may use filled in:
+that tool's settings, with the models you may use filled in, and says which
+file they belong in:
 
 ```sh
 keera connect               # the list of tools
@@ -52,9 +53,8 @@ keera connect pi --key laptop
 ```
 
 `--key` picks one of your keys, by name or id. Without it, `keera` takes your
-first active key. It also says which file the settings belong in. If that file
-exists already, merge the settings into it. These tools read the key from
-`KEERA_API_KEY`, so export it in your shell.
+first active key. If the file exists already, merge the settings into it.
+These tools read the key from `KEERA_API_KEY`, so export it in your shell.
 
 ## Any OpenAI client
 

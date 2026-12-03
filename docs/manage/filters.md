@@ -175,8 +175,9 @@ request, which projects were affected, how long it took and what it cost.
 Click **Check**, or run `keera filter check <alias>`. The check runs the
 filter on a fixed sample: a credential, a client's name with an account
 number, and an ordinary piece of code. A good filter removes the first two and
-leaves the code alone. An endpoint filter shows which types it found. A gate whose model has Vision gets a harmless image with
-the code, and should let it through.
+leaves the code alone. An endpoint filter shows which types it found. A gate
+whose model has Vision gets a harmless image with the code, and should let it
+through.
 
 When a real prompt was refused, rewritten or let through and you want to know
 why, click **Try** on the filter's screen, or run:
@@ -210,8 +211,8 @@ what it removed.
 ## Good to know
 
 - **An enforcing filter that cannot run stops the request.** If its model or
-  endpoint is down, the request is refused rather than sent unchecked. A filter in shadow
-  lets it through.
+  endpoint is down, the request is refused rather than sent unchecked. A
+  filter in shadow lets it through.
 - **A refused request** gets the status `403` and the filter's reason. The
   developer sees it on My access.
 - **Text it cannot read is refused.** A request with a part the gateway does

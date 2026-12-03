@@ -175,6 +175,7 @@ full_output = "llms-full.txt"
   "manage/index.md",
   "manage/projects-and-keys.md",
   "manage/users.md",
+  "manage/control-keys.md",
   "manage/models.md",
   "manage/guardrails.md",
   "manage/filters.md",

@@ -17,7 +17,7 @@ key. The gateway then:
 
 ## Add a server
 
-Open **MCP** and click **Add MCP server**, or run:
+Open **MCPs** and click **Add MCP server**, or run:
 
 ```sh
 keera mcp add github --endpoint https://api.githubcopilot.com/mcp/ \

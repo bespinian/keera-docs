@@ -50,8 +50,8 @@ bars is an agent going in circles. A red bar is where it went wrong.
 ![One session](../assets/images/session-detail.webp){ .screenshot }
 
 A session of an agent in [Keera Agents](../use/agents.md) has a
-**Keera Agents** link at the top, which opens the agent. So does the agent's
-key.
+**Keera Agents** link at the top, which opens the agent. The agent's key on
+**API keys** has the same link.
 
 ### How Keera finds a session
 

@@ -46,8 +46,8 @@ keera model add keera-frontier --provider anthropic --backend-model claude-opus-
     limits its models. So before you add one, decide who may use it, and set
     a budget and a [filter](filters.md). Swiss providers keep prompts in
     Switzerland, and Mistral and Hetzner in the EU. PeakPrivacy runs each
-    model in Switzerland or the EU; the catalogue shows which. Anthropic, OpenAI and
-    Google send prompts to the USA, and DeepSeek to China.
+    model in Switzerland or the EU; the catalogue shows which. Anthropic,
+    OpenAI and Google send prompts to the USA, and DeepSeek to China.
 
 ## Add your own model
 

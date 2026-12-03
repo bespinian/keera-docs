@@ -43,6 +43,8 @@ Under **Advanced**:
 | **Max steps per task**    | Each reply and tool call is a step. A task that reaches this stops. Empty means no limit.             |
 
 Its machine's size sets [what it costs](../manage/billing.md#agents-and-workspaces).
+A new size or isolation restarts its machine at once; a task under way starts
+over. Other changes apply from its next task.
 Without credit, it does not start, and its waiting tasks fail with the reason.
 
 Everyone in the organisation sees every agent, but only its owner or an
@@ -60,7 +62,7 @@ keera agent create scout --model keera-speed --instructions @scout.md
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | **A chat**       | Write to it in Microsoft Teams, Google Chat or Slack. In a channel, mention the bot. It answers in the thread.                                 |
 | **Keera Chat**   | Pick the agent in the model menu of a new chat, or click **Chat** on the agent's page. See [Keera Chat](chat.md#chat-with-an-agent).           |
-| **Open WebUI**   | Pick the agent as a model, once an administrator connects it in the mode **Chat**. See [Open WebUI](#open-webui).                              |
+| **Open WebUI**   | Pick the agent as a model, once it is connected in the mode **Chat**. See [Open WebUI](#open-webui).                                           |
 | **The panel**    | Click **Give a task** on the agent's page.                                                                                                     |
 | **A squad**      | Assign a card to it on a [squad's](#squads) board.                                                                                             |
 | **A schedule**   | Under **Schedules**, give it the same task at set times, such as every weekday at 08:00, or by a cron expression. The result can go to a chat. |
@@ -90,7 +92,7 @@ used and their results. You see the tasks you asked for and the tasks of your
 own agents. Administrators see all. Tasks are deleted after 90 days. On the
 gateway, each task is one [session](../monitor/requests-and-sessions.md#sessions).
 
-The agent's owner and administrators can follow it to the gateway. **Requests**
+The agent's owner and administrators can follow it to the gateway. **Model calls**
 on a task opens its session there. **Keera Gateway** on the agent's page opens
 its key, with its requests, usage and spend.
 
@@ -99,7 +101,8 @@ its key, with its requests, usage and spend.
 ## Open WebUI
 
 In Open WebUI, each agent you may give work to is a model, named as the agent,
-once an administrator [connects](../manage/connectors.md#open-webui) it. Its
+once its owner or an administrator
+[connects](../manage/connectors.md#open-webui) it. Its
 steps show as its thinking, then its answer.
 
 Open WebUI sends the whole chat with each message, so editing a message or
@@ -151,8 +154,9 @@ other services on its **Connectors** tab. See
 
 ## Stop an agent
 
-- **Stop** on the agent's page stops its machine and cancels its tasks. Its
-  files and memory are kept. **Start** runs it again.
+- **Stop** on the agent's page stops its machine and cancels its tasks,
+  after asking if it has any. Its files and memory are kept. **Start** runs it
+  again. An agent shown as **Asleep** is idle, not stopped.
 - **Delete agent**, at the bottom of **Settings**, removes its machine, files,
   memory, connectors and schedules, and revokes its key. Its tasks stay.
 
