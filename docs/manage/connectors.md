@@ -167,7 +167,7 @@ person's.
 ## Connect an agent
 
 On an agent's or workspace's **Connectors** tab, its owner or an
-administrator clicks **Add connector**. They pick the connector, what it may
+administrator clicks **Connect**. They pick the connector, what it may
 reach there, such as a channel, a folder, a repository or a Jira project, and
 a mode:
 

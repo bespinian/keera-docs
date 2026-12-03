@@ -22,23 +22,23 @@ Open **Agents** and click **New agent**:
 
 ![The New agent form, with the project, owner and model it uses](../assets/images/new-agent.webp){ .screenshot }
 
-| Field            | What it means                                                                                                                       |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| **Name**         | Unique in the organisation. People use it to address the agent in a shared chat.                                                    |
-| **Project**      | The gateway project whose models and budget it uses. Only administrators choose it; otherwise it is the first project.              |
-| **Owner**        | Whom it works for and spends as. Only administrators choose it, such as a new colleague; otherwise it is you.                       |
-| **Model**        | The model or [router](../manage/routers.md) it thinks with. Only models with [Tool calling](../manage/models.md#capabilities) work. |
-| **Instructions** | What the agent does and how. It reads them before every task.                                                                       |
-| **Tools**        | **Memory**, **Files**, **Shell** and **Web**.                                                                                       |
-| **MCP servers**  | The [MCP servers](../manage/mcp.md) it may call: all its project allows, or only those you tick. The gateway enforces it.           |
-| **Other models** | Models it may use as tools; see [Other models](#other-models).                                                                      |
-| **Machine**      | How isolated it runs (**Standard**, **Isolated** or **VM**), and its CPU, memory and disk. The disk is fixed once the agent exists. |
+| Field                    | What it means                                                                                                                       |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| **Name**                 | Unique in the organisation. People use it to address the agent in a shared chat.                                                    |
+| **Project**              | The gateway project whose models and budget it uses. Only administrators choose it; otherwise it is the first project.              |
+| **Owner**                | Whom it works for and spends as. Only administrators choose it, such as a new colleague; otherwise it is you.                       |
+| **Model**                | The model or [router](../manage/routers.md) it thinks with. Only models with [Tool calling](../manage/models.md#capabilities) work. |
+| **Instructions**         | What the agent does and how. It reads them before every task.                                                                       |
+| **Who may give it work** | **Only its owner** (the default), **Everyone in the organisation**, or **Only the people listed**.                                  |
+| **Tools**                | **Memory**, **Files**, **Shell** and **Web**.                                                                                       |
+| **MCP servers**          | The [MCP servers](../manage/mcp.md) it may call: all its project allows, or only those you tick. The gateway enforces it.           |
+| **Other models**         | Models it may use as tools; see [Other models](#other-models).                                                                      |
+| **Machine**              | How isolated it runs (**Standard**, **Isolated** or **VM**), and its CPU, memory and disk. The disk is fixed once the agent exists. |
 
 Under **Advanced**:
 
 | Field                     | What it means                                                                                         |
 | ------------------------- | ----------------------------------------------------------------------------------------------------- |
-| **Who may give it work**  | **Only its owner** (the default), **Everyone in the organisation**, or **Only the people listed**.    |
 | **Monthly budget in CHF** | The most its model calls may cost per month. Once spent, it takes no more tasks until the next month. |
 | **Max steps per task**    | Each reply and tool call is a step. A task that reaches this stops. Empty means no limit.             |
 
@@ -126,7 +126,9 @@ click **New squad**. Give it:
 The board has five columns: **Backlog**, **To do**, **In progress**,
 **Review** and **Done**. A card in **To do** with an agent is picked up within
 seconds. The agent comments with the result and moves the card to **Review**,
-or to **Backlog** if it failed.
+or to **Backlog** if it failed. It reads comments when it takes a card, so to
+have it act on one, move the card back to **To do**. Moving a card it is
+working on asks whether to stop that work.
 
 Members hand each other parts of the work as cards. A card that handed work
 out waits in **In progress** until those cards are done. Then its agent picks
