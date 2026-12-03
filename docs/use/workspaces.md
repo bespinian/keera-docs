@@ -65,8 +65,8 @@ To push in your own name, add your own credentials in the workspace.
 
 ## Skills
 
-Give its coding agent [skills](skills.md) on the workspace's **Skills** tab.
-It finds them in `~/.agents/skills` within a few minutes.
+Give its coding agent [skills](skills.md#give-it-to-an-agent) on the workspace's
+**Skills** tab.
 
 ## MCP servers
 

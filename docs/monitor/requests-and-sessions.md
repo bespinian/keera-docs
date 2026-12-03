@@ -16,9 +16,8 @@ and in the model.
 
 ![One request, with where the time went](../assets/images/request-detail.webp){ .screenshot }
 
-A developer who says "my agent stopped this afternoon" can find the answer
-here, or on their own [My access](../use/my-access.md) page. Every refusal is
-logged with the message the tool received.
+Every refusal is logged with the message the tool received. Members see their
+own on [My access](../use/my-access.md) too.
 
 ### Failures on the command line
 

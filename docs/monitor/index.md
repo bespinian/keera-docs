@@ -12,9 +12,9 @@ things took. It never holds a prompt or an answer; see
 | [Requests and sessions](requests-and-sessions.md) | What happened to this request, or this task?                |
 | [Audit log](#audit-log)                           | Who changed what, and when?                                 |
 
-**Administrators** see everything in their organisation. **Members** see the
-organisation's dashboard and usage, but only their own requests, sessions and
-live map, and no audit log.
+**Members** see the organisation's dashboard and usage, but only their own
+requests, sessions and live map, and no audit log; see
+[Roles](../manage/users.md#roles).
 
 ## Audit log
 
