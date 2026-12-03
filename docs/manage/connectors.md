@@ -158,6 +158,8 @@ Search cannot do this.
 Choose it when you add the connector, and enter an OAuth client of that
 service instead of an account. Then each person clicks **Connect your
 account** on the connector, and signs in. **Disconnect** forgets it.
+**Check** tests only the OAuth client; connecting an account tests signing in.
+Changing the service's address signs everyone out, so the form asks first.
 
 On GitHub and GitLab, pushes, comments and pull requests then show as the
 person's.
