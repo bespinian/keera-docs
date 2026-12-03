@@ -41,7 +41,7 @@ KEERA_CHAT_URL=http://localhost:8090
 Run `podman compose up -d` again, then start Keera Chat on the same network:
 
 ```sh
-podman run -d --name keera-chat --network compose_default \
+podman run -d --name keera-chat --network keera_default \
   -p 127.0.0.1:8090:8090 \
   -e KEERA_CHAT_PUBLIC_URL=http://localhost:8090 \
   -e KEERA_CHAT_GATEWAY_URL=http://localhost:8080 \

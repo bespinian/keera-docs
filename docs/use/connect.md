@@ -40,7 +40,7 @@ Claude Code to activate.
     Never put the key in a project's `.claude/settings.json`. That file is
     usually committed.
 
-## Codex, OpenCode, Pi and others
+## Codex, OpenCode, pi and others
 
 `keera connect` lists the tools your gateway knows. Name one, and it prints
 that tool's settings, with the models you may use filled in, and says which

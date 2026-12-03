@@ -24,7 +24,7 @@ gateway. Each request carries two credentials:
 ## Set it up
 
 **1. Add a subscription model** for each Claude model the plan should reach.
-In the panel: **Models → Add model**, click **Add** on an Anthropic model, and
+In the panel: **Models → Add model**, click an Anthropic model, and
 tick **Paid by each person's Claude subscription**. Or:
 
 ```sh
@@ -64,9 +64,9 @@ keera connect claude-code --subscription
 - **The [gateway fee](../manage/billing.md#the-gateway-fee)**, if you set
   one, is billed to the organisation. With card payments on, it needs credit,
   so an organisation without credit cannot use its plan either.
-- **"Covered by Claude plans"** on the dashboard shows what the same requests
-  would have cost on Anthropic's API. It tells you whether the plan is worth
-  it.
+- **Covered by Claude plans**, under the dashboard's cost, shows what the same
+  requests would have cost on Anthropic's API. It tells you whether the plan
+  is worth it.
 - **Plan use** shows on the **API keys** screen, such as
   `plan 5h 40% · 7d 12%`: the share of the plan's limit used in the last five
   hours and the last seven days.

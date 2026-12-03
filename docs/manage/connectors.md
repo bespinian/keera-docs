@@ -31,7 +31,8 @@ a typo fails at once.
 | Jira, Confluence               | issues, pages               | an API token or personal access token |
 | Trello                         | cards                       | a Power-Up's API key and a token      |
 | Google Docs, Sheets, Slides    | documents                   | a service account                     |
-| Google Calendar, Gmail         | events, mail                | a service account                     |
+| Google Calendar                | events                      | a service account                     |
+| Gmail                          | mail                        | a service account with delegation     |
 | Google Meet                    | meetings, transcripts       | a service account with delegation     |
 | Outlook Mail, Outlook Calendar | mail, events                | an Entra app                          |
 | HubSpot, Salesforce            | CRM records                 | an app's token or client credentials  |
@@ -47,7 +48,7 @@ enforces them.
 
 ### Chat services
 
-A chat connector has a **webhook address**, which the form shows once it is
+A chat connector has a **Webhook URL**, which the form shows once it is
 saved. Register it with the service. The service must reach it from the
 internet.
 
@@ -66,7 +67,7 @@ them under **OAuth & Permissions** and reinstall the app. A Teams app needs
 Portal.
 
 On Slack, an agent bound to every channel (`*`) answers wherever it is asked,
-but cannot post on its own, such as a schedule's result. Bind it to a channel
+but cannot post on its own, such as a schedule's result. Connect it to a channel
 or to your direct messages with the bot instead: **Browse** lists both.
 
 ### Open WebUI
@@ -79,6 +80,14 @@ choose.
 Open WebUI names the person by their email address. So let people sign in to
 Open WebUI only with your company's sign-in, or only with accounts you create.
 Whoever holds the key can act as anyone in your organisation.
+
+The connector's form lists the steps in Open WebUI. Two of them matter
+later:
+
+- Choose a model of Keera Gateway as the **External Task Model**. Agents do
+  not write chat titles, tags or follow-ups.
+- Turn on **Preload files** for each agent's model. Otherwise agents do not
+  see attached files.
 
 Any member may connect their own agents to it in the mode **Chat**.
 
@@ -97,7 +106,7 @@ messages.
 **LinkedIn Pages** posts as a company page, reads its posts and comments,
 replies as the page, and shows its followers and reach. It needs LinkedIn's
 **Community Management API**, which LinkedIn reviews before your app may use
-it. Bind it to one page. The person signed in must be an admin of that page.
+it. Connect it to one page. The person signed in must be an admin of that page.
 
 A LinkedIn token lasts 60 days. Without the Community Management API, LinkedIn
 gives no way to renew it, so people then connect their account again, or you
@@ -127,7 +136,7 @@ open.
 **S3 storage** works with any S3-compatible store, such as MinIO, Cloudflare
 R2 or Amazon S3. A folder is a bucket and a path in it, such as
 `invoices/2026/`. Name a bucket in the connector to keep agents to it. S3
-cannot search, nor turn Word documents into text. A watch lists its folder
+cannot search. A watch lists its folder
 each time, so it sees the first 20,000 files only.
 
 ### Google Docs, Sheets and Slides
@@ -145,7 +154,8 @@ To change them, add the connector for each:
 
 A service account changes the files shared with it, but cannot create any:
 it has no storage of its own. To create files, let it act as a user, or let
-each person sign in with their own account.
+each person sign in with their own account. Either way, connect the agent to
+every file (`*`). Agents also find files by name.
 
 ## Each person's own account
 

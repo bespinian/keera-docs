@@ -45,7 +45,7 @@ keera key create "CI pipeline" --project "Payments Platform" --no-user
 **The secret is shown only once.** Keera stores only a hash of it. Nobody,
 not even Keera, can read it later.
 
-## The keys screen
+## The API keys screen
 
 ![The API keys screen](../assets/images/api-keys.webp){ .screenshot }
 
@@ -59,7 +59,7 @@ here you can:
   viewed.
 - Click the pencil to rename it.
 
-A key marked **Keera Agent** belongs to an agent. See
+A key marked **Keera Agents** belongs to an agent. See
 [Stop an agent](../use/agents.md#stop-an-agent).
 
 ```sh

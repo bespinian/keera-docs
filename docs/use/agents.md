@@ -93,8 +93,8 @@ own agents. Administrators see all. Tasks are deleted after 90 days. On the
 gateway, each task is one [session](../monitor/requests-and-sessions.md#sessions).
 
 The agent's owner and administrators can follow it to the gateway. **Model calls**
-on a task opens its session there. **Keera Gateway** on the agent's page opens
-its key, with its requests, usage and spend.
+on a task opens its session there, or its sessions if it paused. **API key** on
+the agent's **Overview** opens its key, with its requests, usage and spend.
 
 ![A task: the prompt, the result, and the steps, such as a query to a database](../assets/images/agent-task.webp){ .screenshot }
 
@@ -106,8 +106,10 @@ once its owner or an administrator
 steps show as its thinking, then its answer.
 
 Open WebUI sends the whole chat with each message, so editing a message or
-asking again works as with any model. The agent reads text and images, and
-attached files as their text. Stopping the answer cancels the task.
+asking again works as with any model. The agent reads text and the images in
+the latest message. It reads attached files as their text, if they were
+[set up to be sent](../manage/connectors.md#open-webui). Stopping the answer
+cancels the task.
 
 ## Squads
 
@@ -148,6 +150,11 @@ Under **Other models**, an agent can use more models of its project as tools:
 - **Models it may ask**: it sends another model one question and gets one
   answer. That model sees only the question.
 
+## Skills
+
+Its owner or an administrator gives it [skills](skills.md) on its **Skills**
+tab.
+
 ## Connect it to a service
 
 Its owner or an administrator connects it to chats, folders, repositories and
@@ -158,14 +165,15 @@ other services on its **Connectors** tab. See
 
 - **Stop** on the agent's page stops its machine and cancels its tasks,
   after asking if it has any. Its files and memory are kept. **Start** runs it
-  again. An agent shown as **Asleep** is idle, not stopped.
+  again, and **Restart** does both. An agent shown as **Asleep** is idle, not
+  stopped.
 - **Delete agent**, at the bottom of **Settings**, removes its machine, files,
   memory, connectors and schedules, and revokes its key. Its tasks stay.
 
-`keera agent logs <agent>` shows what its machine printed, such as why it
-does not start.
+Its **Logs** tab, or `keera agent logs <agent>`, shows what its machine
+printed, such as why it does not start.
 
-Its key shows as **Agent <name>**, marked **Keera Agent**, on the gateway's
+Its key shows as **Agent <name>**, marked **Keera Agents**, on the gateway's
 **API keys** screen. It cannot be rotated. Revoking it makes the agent's model
 calls fail, but the agent still takes tasks, so use **Stop** instead.
 

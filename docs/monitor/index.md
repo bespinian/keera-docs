@@ -25,5 +25,5 @@ router checks are recorded too, so you can show when a model last worked.
 
 ![The audit log](../assets/images/audit-log.webp){ .screenshot }
 
-Filter it by time, person and kind of change. **View** shows the full entry, and
-**CSV** downloads the list.
+Filter it by time, person and kind of change. Click an entry to see it in
+full, and **CSV** downloads the list.

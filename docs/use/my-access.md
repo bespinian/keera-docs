@@ -14,7 +14,7 @@ Below the keys, it lists the requests that were refused or failed in the last
 7 days, with the reason.
 
 **Connect client** shows how to set up a tool with one of your keys; see
-[Connect your tools](connect.md). **Open Keera Chat** opens
+[Connect your tools](connect.md). **Open Chat** opens
 [Keera Chat](chat.md).
 
 ![My access shows your keys, your budget and why requests were refused.](../assets/images/my-access.webp){ .screenshot }

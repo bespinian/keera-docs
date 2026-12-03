@@ -34,11 +34,11 @@ and only while signed in. A control key cannot manage control keys.
 
 ## Roles
 
-| Role      | What it may do                                                                           |
-| --------- | ---------------------------------------------------------------------------------------- |
-| View only | Read what an administrator reads: usage, requests, the audit log, people, keys.          |
-| Member    | What a [member](users.md) may do. It belongs to no person, so it sees no one's requests. |
-| Admin     | What an administrator may do, in this organisation only.                                 |
+| Role                 | What it may do                                                                           |
+| -------------------- | ---------------------------------------------------------------------------------------- |
+| View only (`viewer`) | Read what an administrator reads: usage, requests, the audit log, people, keys.          |
+| Member (`member`)    | What a [member](users.md) may do. It belongs to no person, so it sees no one's requests. |
+| Admin (`admin`)      | What an administrator may do, in this organisation only.                                 |
 
 A view-only key can only send `GET` requests. Anything else is refused with
 the error code `read_only`.

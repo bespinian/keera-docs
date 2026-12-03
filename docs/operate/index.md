@@ -11,6 +11,7 @@ flowchart LR
   people --> chat["Keera Chat"]
   people --> agents["Keera Agents"]
   chat --> gw
+  chat --> agents
   agents --> gw
   agents --> machines["Agents' and<br>workspaces' machines"]
   machines --> gw

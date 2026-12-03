@@ -17,11 +17,13 @@ request.
    allow.
 3. Type a message.
 
-If the model supports it, choose how hard it thinks under **Effort** in the
-same menu. Higher effort answers hard questions better, but takes longer and
+The **Chat** button on a model's page in the panel starts a chat with it.
+
+If the model supports it, choose how hard it thinks with **Effort** in the
+message box. Higher effort answers hard questions better, but takes longer and
 costs more. **Default** leaves it to the model. Each chat keeps its effort.
 
-If you have several keys, pick one under **Send with key** in the same menu.
+If you have several keys, pick one under **Send with key** in the model menu.
 You never need to copy a key's secret. A key that waits to be activated does
 not show; [activate it on My access](my-access.md#activate-a-key) first. If you
 have no usable key, Keera Chat tells you whom to ask.
@@ -31,7 +33,7 @@ have no usable key, Keera Chat tells you whom to ask.
 - **Stop** a reply (or press Escape), **Answer again**, or **Edit** a message
   you sent.
 - Attach images (PNG, JPEG, GIF or WebP), PDFs and text files with **+**, or
-  paste or drop them. Every model reads text files, up to ten of 512 KB each.
+  paste or drop them. Every model reads text files, up to ten of 512 KiB each.
   Images need a model with [Vision](../manage/models.md#capabilities), up to
   ten a message.
 - A PDF goes to a model with Vision as images of its pages, which count toward
@@ -46,8 +48,12 @@ have no usable key, Keera Chat tells you whom to ask.
   **Pin**, **Rename**, **Export** or **Delete** one from its **More** menu.
   Pinned chats stay at the top.
 - Start a new chat with Ctrl+Shift+O, or Cmd+Shift+O on a Mac.
-- Open the gateway's [My access](my-access.md) with **Keera Gateway**, and
-  these pages with **Help**, both in the account menu.
+- Pick a **Theme** in the account menu: System, Light or Dark.
+- If you belong to [several organisations](sign-in.md#several-organisations),
+  switch between them under **Organisation** in the account menu.
+- Open the gateway's [My access](my-access.md) with **Keera Gateway**,
+  [Keera Agents](agents.md) with **Keera Agents**, and these pages with
+  **Help**, all in the account menu.
 
 A model's reply is lost if you close the page while it is still being
 written. The browser warns you first. An agent's reply is not lost: it shows
@@ -71,9 +77,11 @@ agent's page in Keera Agents opens such a chat too.
 
 ## Budget and refusals
 
-The account menu shows how much of the tightest budget of your current key is
-spent. If the gateway refuses a message, for example because a budget is used
-up, the chat shows why. See
+The account menu shows how much is spent of the tightest budget on your key:
+its own, its project's or the organisation's. Click it to see your usage in
+the gateway. If the gateway refuses a message, for example because a budget is
+used up, the chat shows why. **Open in Keera Gateway** opens the request
+there. See
 [When a request is refused](my-access.md#when-a-request-is-refused).
 
 ## Your chats stay in your browser

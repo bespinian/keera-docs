@@ -44,6 +44,10 @@ keera workspace configure-ssh      # once per computer
 ssh api.keera                      # ssh, scp, VS Code Remote-SSH, JetBrains
 ```
 
+`configure-ssh` adds your computer's SSH key to your account. **Your SSH
+keys** on the **Workspaces** page lists them, and removes one you no longer
+use.
+
 Each connection goes through Keera Agents with your `keera login`. Nothing
 else reaches the workspace. In a **Terminal** workspace, `ssh` joins the same
 pi session the browser shows.
@@ -58,6 +62,11 @@ for an [agent](../manage/connectors.md#connect-an-agent). Its tools act for
 you. Git pushes through a connector only to
 [`keera/` branches](../manage/connectors.md#code).
 To push in your own name, add your own credentials in the workspace.
+
+## Skills
+
+Give its coding agent [skills](skills.md) on the workspace's **Skills** tab.
+It finds them in `~/.agents/skills` within a few minutes.
 
 ## MCP servers
 

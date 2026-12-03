@@ -26,7 +26,7 @@ Then, if you need them:
 - [Control keys](control-keys.md) let your own applications manage the
   organisation.
 
-!!! info "Routers, filters and MCP are folded away"
+!!! info "Routers, filters and MCPs are folded away"
 
     Until your organisation uses them, these screens are folded into one entry
     at the bottom of the sidebar's Organisation group, named after them. Click

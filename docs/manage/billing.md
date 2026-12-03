@@ -43,11 +43,11 @@ credit as models:
 - **Disk** counts while it exists, stopped too, until it is deleted.
 
 Each counts by the size set for the machine, not by what it uses. **Billing**
-in Keera Agents shows each machine's time and cost this month. An agent's or
+in Keera Agents shows each machine's time and cost by month. An agent's or
 workspace's page shows what it cost this month and what an hour of it running
 costs.
 
-**Usage** in Keera Agents shows tasks and machine cost by project, agent, user
+**Usage** in Keera Agents shows tasks and machine cost by project, agent, owner
 or day, for up to 90 days. A machine counts under its project and owner as
 they are now. Administrators see it.
 

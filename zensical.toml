@@ -23,6 +23,7 @@ nav = [
     "use/playground.md",
     "use/chat.md",
     "use/agents.md",
+    "use/skills.md",
     "use/workspaces.md",
     "use/api.md",
   ] },

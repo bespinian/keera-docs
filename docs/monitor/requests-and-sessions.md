@@ -10,7 +10,7 @@ window by it.
 
 ![The request log](../assets/images/requests.webp){ .screenshot }
 
-Click **View** to open a request. It shows who sent it, which model answered,
+Click a request to open it. It shows who sent it, which model answered,
 the tokens and cost, and where the time went: in the gateway, in each filter
 and in the model.
 

@@ -76,9 +76,9 @@ it is:
 
 ```sh
 keera filter add presidio --mode endpoint \
-  --endpoint http://presidio-analyzer:3000/analyze --language de \
+  --endpoint https://presidio.example.ch/analyze --language de \
   --entities PERSON,IBAN_CODE,CREDIT_CARD --refuse CREDIT_CARD \
-  --score-threshold 0.5 --location onprem
+  --score-threshold 0.5 --location ch
 ```
 
 - **Language:** sent with every call. Presidio finds names only in languages
