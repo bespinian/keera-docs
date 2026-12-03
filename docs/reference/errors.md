@@ -6,20 +6,26 @@ its errors carry a type that follows the status, such as `billing_error` for
 402, and the message says the rest. An error from the model itself comes back
 unchanged, except a conversation that is too long.
 
+Codes marked **Claude plans** come only from a self-hosted gateway with
+[Claude plans](../operate/claude-plans.md) set up.
+
 | Status | Code                                                     | What it means                                                                                                      |
 | ------ | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | 400    | `context_length_exceeded`                                | The conversation is too long for the model. Agents shorten it and retry.                                           |
 | 400    | `missing_model`, `invalid_body`, `unsupported_parameter` | The request is not valid.                                                                                          |
 | 400    | `router_undecided`                                       | A header step got no value it knows. The message lists the values.                                                 |
+| 400    | `subscription_model`                                     | **Claude plans.** A subscription model only answers the Anthropic Messages API.                                    |
 | 401    | `missing_api_key`, `invalid_api_key`                     | No key, or a key the gateway does not know.                                                                        |
 | 401    | `expired_api_key`                                        | The key has expired. Ask an administrator to rotate it.                                                            |
 | 401    | `revoked_api_key`                                        | The key was revoked. Ask for a new one, or [activate](../use/my-access.md#activate-a-key) the one waiting for you. |
+| 401    | `subscription_key`, `missing_claude_sign_in`             | **Claude plans.** The request lacks the Keera key or the Claude sign-in, or mixes them up.                         |
 | 402    | `budget_exceeded`                                        | A budget is used up. Wait until the date in the message, or ask an administrator for more.                         |
 | 402    | `credit_exhausted`                                       | The prepaid credit is used up. Ask an administrator to [add credit](../manage/billing.md#pay-in-advance).          |
 | 402    | `charge_due`                                             | A [recurring charge](../manage/billing.md#recurring-charges) needs paying. Ask an administrator to pay it.         |
 | 403    | `filter_refused`                                         | A filter stopped the request. Remove what the message names, such as a password, and try again.                    |
 | 403    | `org_limited`                                            | The organisation must [pay once](../manage/billing.md#new-organisations) before it can use this.                   |
 | 403    | `location_not_allowed`                                   | A filter runs outside the [locations](../manage/guardrails.md#models-by-location) the key may use.                 |
+| 403    | `subscriptions_off`                                      | **Claude plans.** A subscription key, but `KEERA_CLAUDE_SUBSCRIPTIONS` is not on.                                  |
 | 404    | `model_not_found`                                        | No such model, or the key may not use it. Check the name against the models on [My access](../use/my-access.md).   |
 | 404    | `not_found`                                              | No such path under `/api`, or not with this method. The message says which.                                        |
 | 404    | `wrong_base_url`                                         | The client's base URL is missing `/api`.                                                                           |

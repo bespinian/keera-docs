@@ -1,4 +1,4 @@
-# Settings
+# Gateway settings
 
 The gateway reads every setting from environment variables. Durations take
 `h`, `m` and `s`, such as `720h`. Lists are separated by commas; group lists
@@ -11,11 +11,11 @@ that names the setting.
 
 ## Required
 
-| Variable             | What it is                                                                                                                |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `KEERA_DATABASE_URL` | The Postgres connection string.                                                                                           |
-| `KEERA_OPERATOR_KEY` | The operator's credential, for the first sign-in and for automation. 16+ characters.                                      |
-| `KEERA_SECRET_KEY`   | Encrypts stored provider keys and directory tokens. 16+ characters. Keep it safe: without it, stored keys cannot be read. |
+| Variable             | What it is                                                                                                                     |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `KEERA_DATABASE_URL` | The Postgres connection string.                                                                                                |
+| `KEERA_OPERATOR_KEY` | The operator's credential, for the first sign-in and for automation. 16+ characters.                                           |
+| `KEERA_SECRET_KEY`   | Encrypts stored credentials of models and MCP servers, and directory tokens. 16+ characters. [Back it up](install.md#back-up). |
 
 To change `KEERA_SECRET_KEY`, set the old one as `KEERA_SECRET_KEY_PREVIOUS`
 and restart. The gateway encrypts everything again with the new key. Once
@@ -35,8 +35,7 @@ every replica runs with it, restart once more, then remove
 | `KEERA_UPSTREAM_DENY`    | loopback, link-local, cloud metadata | Addresses no model or MCP server may use. A backend on `127.0.0.1` needs `none` or a shorter list.               |
 
 A model on a private address or an internal host name, such as
-`keera-engine`, runs inside the gateway's private network. The
-[Live map](../monitor/live-map.md) puts it above the line.
+`keera-engine`, runs inside the gateway's private network.
 
 ## Sign-in
 
@@ -64,11 +63,11 @@ See [Single sign-on and passkeys](sign-on.md).
 
 ## Keera Chat and Agents
 
-| Variable                   | What it is                                                                 |
-| -------------------------- | -------------------------------------------------------------------------- |
-| `KEERA_CHAT_URL`           | Lets people sign in to [Keera Chat](chat.md) at this address. No path.     |
-| `KEERA_AGENTS_URL`         | Lets people sign in to [Keera Agents](agents.md) at this address. No path. |
-| `KEERA_AGENTS_SERVICE_KEY` | Lets Keera Agents issue keys for agents. 32+ characters, and unique.       |
+| Variable                   | What it is                                                                                                  |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `KEERA_CHAT_URL`           | Lets people sign in to [Keera Chat](chat.md) at this address. No path.                                      |
+| `KEERA_AGENTS_URL`         | Lets people sign in to [Keera Agents](agents.md) at this address. No path.                                  |
+| `KEERA_AGENTS_SERVICE_KEY` | Lets Keera Agents act on the gateway. See [Connect it to the gateway](agents.md#connect-it-to-the-gateway). |
 
 ## Traffic
 

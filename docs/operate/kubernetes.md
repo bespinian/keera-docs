@@ -73,7 +73,8 @@ helm upgrade --install keera-gateway \
 kubectl --namespace keera-gateway rollout status deployment/keera-gateway
 ```
 
-Then continue with [First run](install.md#first-run).
+Then continue with [First run](install.md#first-run). For what to back up,
+see [Back up](install.md#back-up).
 
 ### Gateway values
 
@@ -87,11 +88,12 @@ Then continue with [First run](install.md#first-run).
 | `gateway.replicaCount`, `gateway.autoscaling` | how many replicas run                                      |
 | `database.internal.*`                         | the chart's Postgres, on a 1 Gi volume by default          |
 
-The chart sets only these settings. It has no value yet for the others in
-[Settings](settings.md), such as `KEERA_CHAT_URL`, `KEERA_AGENTS_URL` or a
+The chart sets only these settings. It cannot set the others in
+[Gateway settings](settings.md) yet, such as `KEERA_CHAT_URL`,
+`KEERA_AGENTS_URL`, `KEERA_AGENTS_SERVICE_KEY`, `KEERA_REDIS_URL` or a
 provider's key.
 
-With several replicas, set up Redis for rate limits; see
+So with several replicas, each counts rate limits on its own; see
 [Traffic](settings.md#traffic).
 
 Charts after 0.1.3 name the chart's database `keera_gateway`, where it was
@@ -113,10 +115,10 @@ kubectl create secret generic keera-agents-credentials \
   --from-literal=password="$(openssl rand -hex 32)"
 ```
 
-**2. Tell the gateway**: set `KEERA_AGENTS_URL` and
-`KEERA_AGENTS_SERVICE_KEY`, with the same value as in the Secret, as in
-[Connect it to the gateway](agents.md#connect-it-to-the-gateway). Then
-restart it.
+**2. Tell the gateway.** It needs `KEERA_AGENTS_URL` and
+`KEERA_AGENTS_SERVICE_KEY`, with the same value as in the Secret; see
+[Connect it to the gateway](agents.md#connect-it-to-the-gateway). The gateway
+chart cannot set them yet; see [Gateway values](#gateway-values).
 
 **3. Write the values:**
 

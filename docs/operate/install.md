@@ -2,23 +2,15 @@
 
 ## What you need
 
-- **Postgres 14 or later.** The gateway creates and updates its tables itself
-  when it starts. Several replicas can start at once.
+- **Postgres 14 or later.** Several replicas can share it and start at once.
 - **Two secrets**, each at least 16 characters:
 
   ```sh
   openssl rand -hex 32   # KEERA_OPERATOR_KEY: the operator's credential
-  openssl rand -hex 32   # KEERA_SECRET_KEY: encrypts stored provider keys
+  openssl rand -hex 32   # KEERA_SECRET_KEY: encrypts stored credentials
   ```
 
-- **A TLS terminator** in front, such as an ingress or a reverse proxy.
 - **The [`keera` CLI](../reference/cli/index.md)**, to set it up.
-
-The image is `ghcr.io/bespinian/keera-gateway:<version>`. Every setting is an
-environment variable; see [Settings](settings.md).
-
-On Kubernetes, use the [Helm chart](kubernetes.md#keera-gateway). On one
-host, use compose.
 
 ## One host with compose
 
@@ -43,13 +35,12 @@ This starts four containers:
 | `keera-decider` | Keera Decider, a small [decision model](../manage/models.md#model-kinds) for routers |
 
 The model downloads on the first start; watch it with
-`podman compose logs -f keera-engine`. Every other setting in `.env` reaches
-the gateway, except the database, the models file and the port, which compose
-sets itself.
+`podman compose logs -f keera-engine`. Compose sets the database, the models
+file and the port itself, and passes every other `.env` setting to the
+gateway.
 
 Open <http://localhost:8080> and sign in with the operator key. Then continue
-with [First run](#first-run). The port listens on `127.0.0.1` only. To reach
-it from other machines, set `KEERA_BIND=0.0.0.0` in `.env`, behind TLS.
+with [First run](#first-run).
 
 !!! note "The CPU model cannot make tool calls"
 
@@ -68,12 +59,12 @@ default GPU model is Qwen2.5-Coder-7B, about 5.6 GB, which fits a 24 GB card.
 
 Settings only compose reads:
 
-| Variable                                | What it is                                                        |
-| --------------------------------------- | ----------------------------------------------------------------- |
-| `KEERA_BIND`                            | the interface port 8080 listens on, `127.0.0.1` by default        |
-| `KEERA_LLAMA_MODEL`, `KEERA_GPU_MODEL`  | the model on the CPU and on the GPU, as a Hugging Face repository |
-| `KEERA_LLAMA_IMAGE`, `KEERA_VLLM_IMAGE` | the images of llama.cpp and vLLM                                  |
-| `KEERA_SHM_SIZE`                        | `/dev/shm` for vLLM, `8gb` by default                             |
+| Variable                                | What it is                                                                                                        |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `KEERA_BIND`                            | the interface port 8080 listens on, `127.0.0.1` by default; `0.0.0.0` to reach it from other machines, behind TLS |
+| `KEERA_LLAMA_MODEL`, `KEERA_GPU_MODEL`  | the model on the CPU and on the GPU, as a Hugging Face repository                                                 |
+| `KEERA_LLAMA_IMAGE`, `KEERA_VLLM_IMAGE` | the images of llama.cpp and vLLM                                                                                  |
+| `KEERA_SHM_SIZE`                        | `/dev/shm` for vLLM, `8gb` by default                                                                             |
 
 `podman compose down` stops it. Add `-v` to delete the database and the
 downloaded models too.
@@ -98,7 +89,8 @@ When you put it on the network:
 - **Set `KEERA_PUBLIC_URL`** to the public address.
 - **Set up [single sign-on or passkeys](sign-on.md)** before anyone else can
   reach the panel.
-- To offer only the API, without the panel, publish only `/api`.
+- To offer only the API, without the panel, publish only `/api`, or set
+  `KEERA_UI=false`.
 
 !!! warning "Keep the model servers private"
 
@@ -108,25 +100,23 @@ When you put it on the network:
 
 ## First run
 
-Point the CLI at the gateway and create an organisation:
+Point the CLI at the gateway and create the first organisation:
 
 ```sh
 export KEERA_CONTROL_URL=https://keera.example.ch
 export KEERA_OPERATOR_KEY=…
 
 keera org create "Example Bank" --domain example.ch
-keera project create "Payments Platform"
-keera key create "first key" --project "Payments Platform"
 ```
 
-The operator key wins over a sign-in, but `keera` sends it only to a gateway
-that `--url` or `KEERA_CONTROL_URL` names.
+The `--domain` decides where people land when they first sign in; see
+[Organisations and domains](sign-on.md#organisations-and-domains).
 
 Or sign in to the panel with the operator key: on an empty gateway, the first
-sign-in creates an organisation and **Getting started** guides you.
+sign-in creates an organisation, and **Getting started** guides you.
 
-The `--domain` decides where people land when they first sign in with single
-sign-on. See [Single sign-on](sign-on.md#organisations-and-domains).
+Then [issue keys](../manage/projects-and-keys.md#issue-a-key) as in any
+organisation.
 
 Then check the models and the whole deployment:
 
@@ -154,16 +144,14 @@ Changing the file later does not change existing organisations;
 
 Back up Postgres. It holds everything: organisations, keys, guardrails, the
 request log, the audit log and the bill. Keep `KEERA_SECRET_KEY` apart from it,
-in your secret store: without it, stored provider keys cannot be read.
+in your secret store: without it, stored credentials cannot be read.
 
-By default the request log and the audit log are kept for ever. Set
-`KEERA_USAGE_RETENTION` and `KEERA_AUDIT_RETENTION` to delete old rows; see
-[Retention](settings.md#retention).
+To delete old log rows, see [Retention](settings.md#retention).
 
 ## Upgrade
 
-Run the new image and restart. The gateway updates the database as it starts.
-Then run `keera model check <alias>` if anything changed on the model side.
+Run the new image and restart. Then run `keera model check <alias>` if
+anything changed on the model side.
 
 Read the [release notes](https://github.com/bespinian/keera-gateway/releases)
 first. The latest releases that need more than a restart:

@@ -23,7 +23,8 @@ gateway. Each request carries two credentials:
 
 ## Set it up
 
-**1. Add a subscription model** for each Claude model the plan should reach.
+**1. Add a subscription model** for each Claude model the plan should reach:
+a model that each person's Claude plan pays for.
 In the panel: **Models → Add model**, click an Anthropic model, and
 tick **Paid by each person's Claude subscription**. Or:
 
@@ -62,8 +63,8 @@ keera connect claude-code --subscription
 
 - **The plan pays for the model.** Budgets count only what the filters cost.
 - **The [gateway fee](../manage/billing.md#the-gateway-fee)**, if you set
-  one, is billed to the organisation. With card payments on, it needs credit,
-  so an organisation without credit cannot use its plan either.
+  one, is billed to the organisation. An organisation without credit cannot
+  use its plan either.
 - **Covered by Claude plans**, under the dashboard's cost, shows what the same
   requests would have cost on Anthropic's API. It tells you whether the plan
   is worth it.
@@ -79,8 +80,4 @@ filter or a router.
 
 ## Errors
 
-| Status | Code                                         | What it means                                                            |
-| ------ | -------------------------------------------- | ------------------------------------------------------------------------ |
-| 400    | `subscription_model`                         | A subscription model only answers the Anthropic Messages API.            |
-| 401    | `subscription_key`, `missing_claude_sign_in` | The request lacks the Keera key or the Claude sign-in, or mixes them up. |
-| 403    | `subscriptions_off`                          | `KEERA_CLAUDE_SUBSCRIPTIONS` is not on.                                  |
+The error codes of Claude plans are in [Errors](../reference/errors.md).

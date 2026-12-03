@@ -1,11 +1,7 @@
 # Run Keera Chat
 
-How to run [Keera Chat](../use/chat.md) next to your gateway.
-
-Keera Chat is a separate, stateless service. It needs no database or volume
-and can run as several replicas. The image is
-`ghcr.io/bespinian/keera-chat:<version>`. It runs as `nobody` and listens on
-port `8090`.
+[Keera Chat](../use/chat.md) is a separate, stateless service. It needs no
+database or volume and can run as several replicas. It runs as `nobody`.
 
 On the gateway, set `KEERA_CHAT_URL` so people can sign in to Keera Chat:
 
@@ -24,9 +20,9 @@ KEERA_CHAT_GATEWAY_URL=https://keera.example.ch
 KEERA_CHAT_SECRET_KEY=…   # openssl rand -hex 32
 ```
 
-Put TLS in front of it, as for the gateway, and turn off response buffering so
-replies stream. Keera Chat must run at the root of its host: its addresses take
-no path. `/healthz` answers health checks.
+Publish it like the gateway; see [Publish it](install.md#publish-it). Keera
+Chat must run at the root of its host: its addresses take no path. `/healthz`
+answers health checks.
 
 ## Next to compose
 
@@ -55,7 +51,7 @@ browser keeps the sign-in apart by host name.
 
 ## On Kubernetes
 
-There is no Helm chart. A Deployment and a Service are enough:
+A Deployment and a Service are enough:
 
 ```yaml title="keera-chat.yaml"
 apiVersion: apps/v1
@@ -112,6 +108,4 @@ gateway.
 | `KEERA_CHAT_LOG_LEVEL`, `_LOG_FORMAT` | `info`, `text`            | As on the gateway.                                                                          |
 
 Keera Chat logs each request's method, path, status and duration, and what
-went wrong on a failure. It never logs tokens or messages. The sign-in is
-kept in an encrypted cookie. Signing out also signs out at the gateway, and
-when the gateway ends a sign-in, Keera Chat follows within a minute.
+went wrong on a failure. It never logs tokens or messages.

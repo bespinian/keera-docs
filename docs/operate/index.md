@@ -32,7 +32,7 @@ its database tables itself.
 
 ## Choose how to run it
 
-|               | [Compose](install.md#one-host-with-compose) | [Kubernetes with Helm](kubernetes.md) |
+|               | [compose](install.md#one-host-with-compose) | [Kubernetes with Helm](kubernetes.md) |
 | ------------- | ------------------------------------------- | ------------------------------------- |
 | For           | a laptop, a demo, one host                  | a team, production                    |
 | Keera Gateway | with Postgres and a model                   | chart `keera-gateway`                 |
@@ -50,13 +50,13 @@ its database tables itself.
 4. To let a Claude plan pay for Claude Code, set up
    [Claude plans](claude-plans.md).
 
-Every setting of the gateway is in [Settings](settings.md). When something
-does not work, start with [Troubleshooting](troubleshooting.md).
+Every setting of the gateway is in [Gateway settings](settings.md). When
+something does not work, start with [Troubleshooting](troubleshooting.md).
 
 ## The operator
 
 Operators work in every organisation; [Roles](sign-on.md#roles) says who is
-one. Before single sign-on is set up, the operator key is the way in.
+one.
 
 The panel's **Organisations** screen is for operators. It lists every
 organisation, and creates, edits and deletes them. It also lifts the limit of

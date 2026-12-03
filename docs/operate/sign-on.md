@@ -18,8 +18,10 @@ You can offer several at once. The panel shows one button for each.
 ## Set up a provider
 
 Each provider has a short name, listed in `KEERA_OIDC_PROVIDERS`, and reads its
-settings from `KEERA_OIDC_<NAME>_*`. Register this redirect address with the
-provider:
+settings from `KEERA_OIDC_<NAME>_*`. Do not rename a provider later: its name
+is part of everyone's sign-in.
+
+Set `KEERA_PUBLIC_URL`, and register this redirect address with the provider:
 
 ```text
 https://keera.example.ch/control/auth/callback
@@ -32,7 +34,6 @@ https://keera.example.ch/control/auth/callback
     with the redirect address above.
 
     ```sh
-    KEERA_PUBLIC_URL=https://keera.example.ch
     KEERA_OIDC_PROVIDERS=google
     KEERA_OIDC_GOOGLE_ISSUER=https://accounts.google.com
     KEERA_OIDC_GOOGLE_CLIENT_ID=<from the console>
@@ -41,11 +42,11 @@ https://keera.example.ch/control/auth/callback
     KEERA_OPERATORS=you@example.ch
     ```
 
-    `DOMAINS` is required: with a consent screen of type **External**, any
-    Google account could sign in.
+    `DOMAINS` is required; see
+    [Organisations and domains](#organisations-and-domains).
 
-    Google sends no groups. Make administrators in the panel or with
-    `keera user role`.
+    Google sends no groups, so
+    [make administrators](../manage/users.md#change-a-role) in Keera.
 
 === "Microsoft Entra ID"
 
@@ -56,7 +57,6 @@ https://keera.example.ch/control/auth/callback
     `keera-operators` and assign them.
 
     ```sh
-    KEERA_PUBLIC_URL=https://keera.example.ch
     KEERA_OIDC_PROVIDERS=entra
     KEERA_OIDC_ENTRA_ISSUER=https://login.microsoftonline.com/<tenant-id>/v2.0
     KEERA_OIDC_ENTRA_CLIENT_ID=<application (client) id>
@@ -69,9 +69,9 @@ https://keera.example.ch/control/auth/callback
     To admit people from every Microsoft tenant, choose a multi-tenant
     option, and put `organizations` (work and school accounts), `consumers`
     (personal accounts) or `common` (both) in the issuer instead of the tenant
-    ID. Then `KEERA_OIDC_ENTRA_DOMAINS` is required, `*` is allowed, and admin
-    and operator groups are refused: name operators in `KEERA_OPERATORS` and
-    make administrators in Keera.
+    ID. Then `DOMAINS` is required, and admin and operator groups are refused:
+    name operators in `KEERA_OPERATORS` and
+    [make administrators](../manage/users.md#change-a-role) in Keera.
 
 === "GitHub"
 
@@ -79,7 +79,6 @@ https://keera.example.ch/control/auth/callback
     with the redirect address above as the callback URL.
 
     ```sh
-    KEERA_PUBLIC_URL=https://keera.example.ch
     KEERA_OIDC_PROVIDERS=github
     KEERA_OIDC_GITHUB_ISSUER=https://github.com
     KEERA_OIDC_GITHUB_CLIENT_ID=<the client id>
@@ -87,8 +86,7 @@ https://keera.example.ch/control/auth/callback
     KEERA_OIDC_GITHUB_DOMAINS=example.ch
     ```
 
-    Any GitHub account can sign in, so `DOMAINS` is required: only addresses
-    at these domains are let in.
+    Any GitHub account can sign in, so `DOMAINS` is required.
 
 === "LDAP / Active Directory"
 
@@ -97,7 +95,6 @@ https://keera.example.ch/control/auth/callback
     `DOMAINS` is required, and cannot be `*`.
 
     ```sh
-    KEERA_PUBLIC_URL=https://keera.example.ch
     KEERA_OIDC_PROVIDERS=corp
     KEERA_OIDC_CORP_LABEL=Corp account
     KEERA_OIDC_CORP_ISSUER=ldaps://dc1.corp.example.ch
@@ -108,13 +105,8 @@ https://keera.example.ch/control/auth/callback
     KEERA_OIDC_CORP_ADMIN_GROUPS=CN=keera-admins,OU=Groups,DC=corp,DC=example,DC=ch
     ```
 
-The gateway checks each provider when it starts, and refuses to start with a
-message if something is wrong.
-
-With the [Helm chart](kubernetes.md#keera-gateway), set the same under
-`oidc`: one provider in `oidc.issuer`, `oidc.clientId` and
-`oidc.clientSecret`, or several in `oidc.providers`. Do not rename a provider
-later: its name is part of everyone's sign-in.
+With the Helm chart, set these under `oidc`; see
+[Gateway values](kubernetes.md#gateway-values).
 
 ## Roles
 
@@ -128,8 +120,8 @@ operator role.
   of the group are administrators, and the panel no longer lets you change
   roles.
 - If it is not set, **Keera decides**. Everyone starts as a member (or as set
-  in `KEERA_OIDC_<NAME>_DEFAULT_ROLE`), and an administrator promotes people
-  with `keera user role` or on the **Users** screen.
+  in `KEERA_OIDC_<NAME>_DEFAULT_ROLE`), and an administrator
+  [changes roles](../manage/users.md#change-a-role).
 
 ## Changes in the directory
 
@@ -157,15 +149,23 @@ keera org create "Another Bank" --domain anotherbank.ch
 keera org set "Example Bank" --domain example.ch
 ```
 
-While there is only one organisation and no provider allows self sign-up
-(below), everyone who can sign in lands in it. So limit the provider to your
-own staff (Google: **Internal**; Entra: your directory only). A provider with
-`DOMAINS=*` is the exception: through it, only people an administrator added
-by address, or at the organisation's domain, get in.
+With several organisations, an address that matches none is refused. With
+one organisation and no self sign-up, everyone the provider lets in lands in
+it. So limit the provider to your own staff (Google: **Internal**; Entra: your
+directory only).
 
-With several providers, each must list the domains it may sign people in
-with, in `KEERA_OIDC_<NAME>_DOMAINS`. Use `*` only for a provider that proves
-each address belongs to the person, such as Google.
+`KEERA_OIDC_<NAME>_DOMAINS` lists the email domains a provider may sign people
+in with. It is required:
+
+- for Google and GitHub, where any account can sign in
+- for an LDAP directory, where it cannot be `*`
+- for Entra with an issuer for every Microsoft tenant
+- for every provider, when there are several
+
+`*` lets a provider sign in any address. Use it only for a provider that proves
+each address belongs to the person, such as Google. With one organisation,
+only people an administrator added by address, or at the organisation's
+domain, get in through it.
 
 **Self sign-up.** On a public gateway, `KEERA_OIDC_<NAME>_SIGNUP=true` lets
 someone with no matching organisation create their own. A new organisation

@@ -1,10 +1,8 @@
 # Run Keera Agents
 
-How to run [Keera Agents](../use/agents.md) and
-[workspaces](../use/workspaces.md) next to your gateway.
-
-Keera Agents is a separate service with its own Postgres. It can run as
-several replicas. It runs each agent and workspace on a machine of its own: a
+[Keera Agents](../use/agents.md) is a separate service with its own Postgres.
+It can run as several replicas. It runs each agent and
+[workspace](../use/workspaces.md) on a machine of its own: a
 StatefulSet on Kubernetes, or a podman container for development. It runs no
 model itself: every model call goes through the gateway.
 
@@ -22,10 +20,9 @@ KEERA_AGENTS_SERVICE_KEY=…   # openssl rand -hex 32
 
 The first lets people sign in to Keera Agents, and links to it from the
 panel and from Keera Chat. It must differ from `KEERA_CHAT_URL`. The second
-lets Keera Agents issue and revoke keys for agents, look up people, read the
-organisation's projects, models, routers and MCP servers, and
-[bill machines](#bill-machines). It must be at least 32 characters, and
-differ from the gateway's other secrets.
+lets Keera Agents act on the gateway: issue keys for agents, read the
+organisation's setup and [bill machines](#bill-machines). It must be at least
+32 characters, and differ from the gateway's other secrets.
 
 On Keera Agents:
 
@@ -79,12 +76,11 @@ KEERA_AGENTS_PRICE_MEMORY_GIB_HOUR=0.006  # one GiB of memory, while it runs
 KEERA_AGENTS_PRICE_DISK_GIB_MONTH=0.12    # one GiB of disk, while it exists
 ```
 
-Any price above 0 turns billing on. The gateway needs nothing more than the
-service key. Machines then appear on the gateway's
+Any price above 0 turns billing on. Machines then appear on the gateway's
 [bill](../manage/billing.md#agents-and-workspaces) and take from its credit.
-An organisation the gateway would refuse starts no machine, and its running
-ones are suspended once idle. If the gateway cannot be reached, Keera Agents
-keeps the time and sends it later.
+Running machines of an organisation the gateway refuses are suspended once
+idle. If the gateway cannot be reached, Keera Agents keeps the time and sends
+it later.
 
 ## Publish it
 
