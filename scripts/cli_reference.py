@@ -109,7 +109,7 @@ def run(keera, *args):
 
 def link(url):
     """A docs.keera.ch address as a link to the page in this site."""
-    path, _, anchor = url.removeprefix(SITE).rstrip(".,").partition("#")
+    path, _, anchor = url.removeprefix(SITE).partition("#")
     path = path.strip("/")
     for candidate in (f"{path}.md", f"{path}/index.md"):
         if path and (DOCS / candidate).exists():
@@ -120,19 +120,18 @@ def link(url):
                 if line.startswith("# ")
             )
             return f"[{heading}]({target}{'#' + anchor if anchor else ''})"
-    return f"<{url.rstrip('.,')}>"
+    return f"<{url}>"
 
 
 def prose(text):
     """Help text as Markdown: commands and flags as code, the rest escaped."""
-    parts = re.split(r"((?<!\w)'(?:keera [^']+|[^'\s][^']{0,40})'(?!\w)|https://\S+)", text)
+    parts = re.split(r"((?<!\w)'(?:keera [^']+|[^'\s][^']{0,40})'(?!\w)|https://\S+?(?=[.,)]*(?:\s|$)))", text)
     out = []
     for part in parts:
         if part.startswith("'") and part.endswith("'"):
             out.append(f"`{part[1:-1]}`")
         elif part.startswith("https://"):
-            trail = part[len(part.rstrip(".,")) :]
-            out.append(link(part) + trail if part.startswith(SITE) else f"<{part}>")
+            out.append(link(part) if part.startswith(SITE) else f"<{part}>")
         else:
             part = part.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
             part = part.replace("*", r"\*")
