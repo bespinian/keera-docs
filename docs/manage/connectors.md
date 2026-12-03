@@ -54,6 +54,7 @@ internet.
 
 Keera Agents knows who wrote a message by their email address, so the bot
 must be allowed to read it. Someone from outside your organisation is refused.
+Where no agent is connected, the bot answers that none takes work there.
 
 The agent gets the files sent with a message; see
 [Files](../use/agents.md#files). On Teams, only files sent in a one-to-one
@@ -151,6 +152,9 @@ account** on the connector, and signs in. **Disconnect** forgets it.
 **Check** tests only the OAuth client; connecting an account tests signing in.
 Changing the service's address signs everyone out, so the form asks first.
 
+To reach the mailbox, calendar or meetings of whoever gives the agent work,
+connect the agent to `me`.
+
 On GitHub and GitLab, pushes, comments and pull requests then show as the
 person's.
 
@@ -166,7 +170,7 @@ a mode:
 | Mode                         | What the agent may do                                    | Workspaces |
 | ---------------------------- | -------------------------------------------------------- | ---------- |
 | **Chat**                     | answer messages in a chat, or in Open WebUI              | no         |
-| **Watch**                    | take each new or changed file in a folder as a task      | no         |
+| **Watch**                    | take each new file in a folder as a task                 | no         |
 | **Files**                    | read and write files in a folder                         | yes        |
 | **Repository**               | clone, push `keera/` branches and open pull requests     | yes        |
 | **Read**, **Read and write** | look things up in a service, and with write, change them | yes        |

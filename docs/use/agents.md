@@ -66,7 +66,7 @@ keera agent create scout --model keera-speed --instructions @scout.md
 | **The panel**    | Click **Give a task** on the agent's page.                                                                                                     |
 | **A squad**      | Assign a card to it on a [squad's](#squads) board.                                                                                             |
 | **A schedule**   | Under **Schedules**, give it the same task at set times, such as every weekday at 08:00, or by a cron expression. The result can go to a chat. |
-| **A folder**     | A new or changed file in a watched Google Drive, OneDrive or S3 folder starts a task.                                                          |
+| **A folder**     | A new file in a watched Google Drive, OneDrive or S3 folder starts a task. Later changes to it do not.                                         |
 | **The terminal** | `keera agent ask scout "…" --wait`                                                                                                             |
 
 When several agents share one bot, start the message with the agent's name,
