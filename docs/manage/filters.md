@@ -8,8 +8,7 @@ A filter reads the text of a request before the gateway sends it on. It can
 remove things that must not leave, such as passwords or customer names, or
 stop the request.
 
-Filters matter most in front of a hosted model: a project may use one, but
-should still not send it credentials or account numbers.
+Filters matter most in front of a hosted model.
 
 <iframe class="video" src="https://www.youtube-nocookie.com/embed/SNEnDSes4Oo" title="Keera Gateway - Filters" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
 
@@ -17,32 +16,23 @@ should still not send it credentials or account numbers.
 
 ## Four kinds of filter
 
-| Kind         | How it decides               | What it can do                 | Cost per request    |
-| ------------ | ---------------------------- | ------------------------------ | ------------------- |
-| **Pattern**  | a list of rules              | replace what matches, or stop  | nothing             |
-| **Endpoint** | a service such as Presidio   | replace what it finds, or stop | nothing in Keera    |
-| **Rewrite**  | a small model reads the text | rewrite the text               | a second generation |
-| **Gate**     | a small model reads the text | let it through, or stop        | a few tokens        |
+You choose the kind when you create a filter, with `--mode` on the command
+line.
 
-How to choose:
-
-- Use **pattern** for things with a fixed shape: API keys, connection strings,
-  IBANs, card numbers, AHV numbers. Rules are fast, free and always give the
-  same result.
-- Use **endpoint** to find names, addresses and other personal data with a
-  service you run, such as [Presidio](https://microsoft.github.io/presidio/).
-  It is cheaper than a model and gives the same result every time.
-- Use **rewrite** when something only a reader can find must be removed, such
-  as a customer's name in a sentence.
-- Use **gate** when a request should not go at all, such as an attempt to
-  export a customer list.
-
-To redact some requests and stop others, put a gate before the rewrite
-filter.
-
-A common setup: one pattern filter for the whole organisation, a rewrite
-filter on projects that work with client names, and a gate on the project that
-uses a hosted model.
+- **Pattern** replaces what matches a list of rules, or stops the request.
+  Use it for things with a fixed shape: API keys, connection strings, IBANs,
+  card numbers, AHV numbers. It is fast, free and always gives the same
+  result.
+- **Endpoint** sends the text to a service you run, such as
+  [Presidio](https://microsoft.github.io/presidio/), which finds names,
+  addresses and other personal data. It replaces them, or stops the request.
+  It costs nothing in Keera and gives the same result every time.
+- **Rewrite** has a small model rewrite the text. Use it when only a reader
+  can find what must go, such as a customer's name in a sentence. It costs a
+  second generation.
+- **Gate** has a small model let the request through or stop it. Use it when
+  a request should not go at all, such as an attempt to export a customer
+  list. It costs a few tokens.
 
 ## Create a pattern filter
 
@@ -82,8 +72,7 @@ keera filter add presidio --mode endpoint \
 ```
 
 - **Language:** sent with every call. Presidio finds names only in languages
-  it has a model for, and ships with English alone. Add the models for German,
-  French or Italian to its configuration.
+  it has a model for. It ships with English only.
 - **Location:** where the service runs. It reads every request in full, so
   [location limits](guardrails.md#models-by-location) apply to it as to a
   model.
@@ -92,28 +81,16 @@ keera filter add presidio --mode endpoint \
 
 ### Your own service
 
-Any service can take Presidio's place. The gateway sends `POST` with JSON:
-
-```json
-{
-  "text": ["first segment", "second segment"],
-  "language": "de",
-  "entities": ["PERSON", "CREDIT_CARD"],
-  "score_threshold": 0.5,
-  "correlation_id": "the request's id"
-}
-```
-
-It must answer `200` with one list of findings per text, in the same order:
+Any service can take Presidio's place if it answers like Presidio's
+analyzer. The gateway sends a list of texts and gets back one list of
+findings per text:
 
 ```json
 [[{ "entity_type": "PERSON", "start": 6, "end": 17, "score": 0.85 }], []]
 ```
 
-`start` and `end` count Unicode code points, as Python's string indices do.
-`entities` and `score_threshold` are left out when not set. The gateway
-ignores findings under the threshold, and replaces overlapping ones once. An
-answer it cannot read, or that takes over 30 seconds, stops the request.
+`start` and `end` count Unicode code points. An answer the gateway cannot
+read, or that takes over 30 seconds, stops the request.
 
 ## Create a rewrite or gate filter
 
@@ -188,8 +165,8 @@ keera filter try no-exports 'Summarise the Meier account' 'Rename tmp2'
 
 For each prompt, it shows what the filter would do, how sure a gate was, the
 whole prompt its model was sent, and its answer. A model that gives no reason
-is asked why afterwards. A try is billed like a check. The prompts are not
-stored.
+is asked why afterwards. A try costs tokens like any request. The prompts are
+not stored.
 
 ## Use a filter
 
@@ -204,17 +181,28 @@ A filter does nothing until something uses it:
 keera guardrail set org --filters redact-keys
 ```
 
-Filters run [organisation first](guardrails.md#how-levels-combine). Put the
-pattern filter first: it is free, and the model filters after it never see
-what it removed.
+Filters run [organisation first](guardrails.md#how-levels-combine), then in
+the order you list them:
+
+- Put the pattern filter first. It is free, and the filters after it never
+  see what it removed.
+- To redact some requests and stop others, put a gate before the rewrite
+  filter.
+
+A common setup: one pattern filter for the whole organisation, a rewrite
+filter on projects that work with client names, and a gate on the project that
+uses a hosted model.
 
 ## Good to know
 
 - **An enforcing filter that cannot run stops the request.** If its model or
   endpoint is down, the request is refused rather than sent unchecked. A
   filter in shadow lets it through.
-- **A refused request** gets the status `403` and the filter's reason. The
-  developer sees it on My access.
-- **Text it cannot read is refused.** A request with a part the gateway does
-  not know is refused with `400`, so no text gets past the filters.
+- **A refused request** carries the filter's reason. The developer sees it on
+  [My access](../use/my-access.md).
+- **Content the filters cannot read is refused,** such as an unknown message
+  part. So no text gets past them.
 - **Nothing a filter read is stored.** Only counts and the outcome are kept.
+
+[Errors](../reference/errors.md) lists the codes a filter's refusal or
+failure gives.

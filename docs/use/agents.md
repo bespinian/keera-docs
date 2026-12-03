@@ -73,7 +73,8 @@ When several agents share one bot, start the message with the agent's name,
 such as `Scout: …` or `@Scout`. If the answer takes more than 10 seconds, the
 agent first says in the thread that it is working on it. Files sent with the
 message reach the agent, and in a Slack thread it reads what was said before
-it was asked; see [Chat services](../manage/connectors.md#chat-services).
+it was asked; see [Files](#files) and
+[Chat services](../manage/connectors.md#chat-services).
 
 An agent connected to a GitHub or GitLab repository can code in it, if it has
 the **Shell** tool. It opens a pull or merge request for a person to review;
@@ -97,6 +98,20 @@ on a task opens its session there, or its sessions if it paused. **API key** on
 the agent's **Overview** opens its key, with its requests, usage and spend.
 
 ![A task: the prompt, the result, and the steps, such as a query to a database](../assets/images/agent-task.webp){ .screenshot }
+
+## Files
+
+Agents read files in folders, in chats and attached to emails in Gmail and
+Outlook. They read PDFs page by page, Word documents, PowerPoint presentations
+slide by slide, and Excel workbooks sheet by sheet, up to 25 MiB, and other
+files up to 4 MiB. In a presentation they see the text and the speaker notes,
+but not pictures or charts. In a workbook they see what the cells hold, with
+dates as dates, but not the formulas. They cannot read a scanned PDF, a file
+that needs a password, or an old `.xls` workbook or `.ppt` presentation.
+
+Agents whose model has [Vision](../manage/models.md#capabilities) also see
+PNG, JPEG, GIF and WebP images, up to 25 MiB. They cannot see HEIC photos from
+iPhones; save them as JPEG instead.
 
 ## Open WebUI
 

@@ -20,11 +20,11 @@ keera user add ada@example.ch --role admin
 The row you added is an invitation. When they first sign in with that
 address, they accept it with **Join**.
 
-For someone without such an account, choose **Signs in with: A passkey**, or
-add `--passkey`. You get a set-up link that works once, for 24 hours. Send it
-to the person privately. The address must be at your organisation's email
-domain, if it has one. Only Keera can add a passkey account at another
-domain.
+For someone who cannot use any of the sign-in buttons, choose **Signs in
+with: A passkey**, or add `--passkey`. You get a set-up link that works once,
+for 24 hours. Send it to the person privately. The address must be at your
+organisation's email domain, if it has one. Only Keera can add a passkey
+account at another domain.
 
 ```sh
 keera user add ben@example.ch --passkey

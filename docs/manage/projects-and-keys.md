@@ -55,8 +55,6 @@ here you can:
 - **Rotate** or **Revoke** a key. See
   [Rotate or revoke a key](../use/my-access.md#rotate-or-revoke-a-key).
 - Click **Guardrails** to give one key its own limits, inside its project's.
-  A revoked or expired key's guardrails no longer apply, so they can only be
-  viewed.
 - Click the pencil to rename it.
 
 A key marked **Keera Agents** belongs to an agent. See

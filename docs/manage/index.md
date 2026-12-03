@@ -3,8 +3,9 @@
 This part is for **administrators**. An administrator runs one organisation:
 its people, projects, keys, models and guardrails.
 
-Everything here works in the panel and with the `keera` CLI. Commands act
-on the organisation you work in; see `keera org switch`.
+Everything here works in the panel and with the `keera` CLI, except
+connectors, which are only in Keera Agents. Commands act on the organisation
+you work in; see `keera org switch`.
 
 A good order to set up a new organisation:
 

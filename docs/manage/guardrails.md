@@ -34,9 +34,9 @@ a budget per day next to one per month. Each must hold.
 
 Instead of naming models, you can allow every model that runs in some places,
 such as Switzerland (`ch`), the European Union (`eu`) or the gateway's private
-network (`onprem`). The **Models** screen shows where each model runs. A place
-matches only itself: `eu` does not include `ch`. A model with no location is
-allowed by none.
+network (`onprem`, shown as **On-prem**), where private models run. The
+**Models** screen shows where each model runs. A place matches only itself:
+`eu` does not include `ch`. A model with no location is allowed by none.
 
 In the panel, add a **Models** block and choose **By location**, or **By name
 and location** to allow only some models in those places. On the command
@@ -51,9 +51,10 @@ for everything else that reads your prompts:
 
 - A [router](routers.md) is allowed only when every model it may send to, or
   decide with, runs in those places.
-- A [filter](filters.md) that runs somewhere else stops the request with
-  `403 location_not_allowed`, rather than send it there. Keera refuses to
-  save such a guardrail.
+- A [filter](filters.md) must run in those places too. Keera refuses to save
+  a guardrail whose filter runs elsewhere. If a filter's model or endpoint
+  moves elsewhere later, its requests stop with `403 location_not_allowed`
+  rather than go there.
 
 ## Set a guardrail in the panel
 
@@ -85,8 +86,6 @@ what is in force.
 
 ## See what applies
 
-Before you change a limit, check what is in force now:
-
 ```sh
 keera guardrail effective key "Ada's laptop"
 ```
@@ -97,12 +96,12 @@ Developers see the same on [My access](../use/my-access.md).
 ## Budgets and rate limits in detail
 
 - **Budgets** reset at midnight UTC (daily) or on the 1st of the month
-  (monthly). A request over budget is refused with `402`, and the message says
-  when the budget resets. To slow requests down instead, give the budget a
+  (monthly). Over budget, requests are refused, unless the budget has a
   [throttle](#slow-down-instead-of-stop).
 - **Rate limits per minute** refill continuously. Per day or month, they reset
-  like budgets. A request over the limit is refused with `429` and a
-  `Retry-After` header.
+  like budgets.
+
+[Errors](../reference/errors.md) lists the codes a refused request gets.
 
 ## Slow down instead of stop
 

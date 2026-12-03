@@ -14,11 +14,11 @@ never the models.
 
 Open **Control keys** under Administration and click **Create control key**.
 
-| Field   | What it means                                                          |
-| ------- | ---------------------------------------------------------------------- |
-| Name    | The application that holds the key. The audit log names the key by it. |
-| Role    | What the key may do. See [Roles](#roles).                              |
-| Expires | 90 days by default. You can pick 30 days, 1 year, or never.            |
+| Field   | What it means                                               |
+| ------- | ----------------------------------------------------------- |
+| Name    | The application that holds the key.                         |
+| Role    | What the key may do. See [Roles](#roles).                   |
+| Expires | 90 days by default. You can pick 30 days, 1 year, or never. |
 
 On the command line:
 
@@ -58,8 +58,8 @@ curl https://gateway.keera.ch/control/v1/usage \
 `GET /control/v1/me` tells you which key you sent and its role. Every route
 is in the [API reference](../reference/api/index.md).
 
-Changes a key makes show in the audit log as
-`control key <name> (<id>)`.
+Changes a key makes show in the audit log as `control key <name> (<id>)`.
+After a rename, new entries use the new name.
 
 ## Rotate a key
 
@@ -85,8 +85,5 @@ keera control-key set "billing sync" --name "ledger sync"
 keera control-key revoke "billing sync"
 ```
 
-After a rename, new audit entries use the new name. Older entries keep the
-old one, and the id stays the same.
-
-The application holding a revoked key is refused from its next call. **Last
-used** tells you whether anything still uses a key before you revoke it.
+**Last used** tells you whether anything still uses a key before you revoke
+it.

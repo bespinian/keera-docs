@@ -1,8 +1,7 @@
 # Models
 
-Every model belongs to one organisation. Only that organisation's keys can
-call it, and its administrators add, change and remove it. A new organisation
-starts with a set of models, such as `keera-speed`.
+Every model belongs to one organisation. A new organisation starts with a set
+of models, such as `keera-speed`.
 
 ![The models screen](../assets/images/models.webp){ .screenshot }
 
@@ -31,7 +30,7 @@ list prices. Narrow it by location first: that is where prompts go.
 The catalogue also has embedding, rerank and transcription models; filter by
 **Kinds**.
 
-The model uses the gateway's key; see [Billing](billing.md).
+The model uses the gateway's keys; see [Billing](billing.md).
 
 On the command line, `keera model catalogue` lists everything the providers
 offer, and this adds one:
@@ -44,10 +43,8 @@ keera model add keera-frontier --provider anthropic --backend-model claude-opus-
 
     Every key may call a new model, unless a [guardrail](guardrails.md)
     limits its models. So before you add one, decide who may use it, and set
-    a budget and a [filter](filters.md). Swiss providers keep prompts in
-    Switzerland, and Mistral and Hetzner in the EU. PeakPrivacy runs each
-    model in Switzerland or the EU; the catalogue shows which. Anthropic,
-    OpenAI and Google send prompts to the USA, and DeepSeek to China.
+    a budget and a [filter](filters.md). The catalogue shows where each model
+    sends prompts.
 
 ## Add your own model
 
@@ -92,9 +89,9 @@ keera model add my-coder --backend https://llm.example.ch/v1 \
 A chat model can say what it does beyond text:
 
 - **Tool calling:** the model calls tools. Coding agents need it.
-- **Vision:** the model reads images. A [gate](filters.md#what-a-gate-reads)
-  on it judges a request's images too. Set it only if the backend takes
-  images: otherwise the gate fails and stops every request with an image.
+- **Vision:** the model reads images, and so does a
+  [gate](filters.md#what-a-gate-reads) on it. Set it only if the backend takes
+  images: otherwise requests with images fail.
 - **Reasoning effort:** the model takes `reasoning_effort`. People can then
   choose low, medium or high effort in [Keera Chat](../use/chat.md). Set it
   only if the backend takes the field: otherwise those messages fail.

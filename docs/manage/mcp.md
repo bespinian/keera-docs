@@ -27,8 +27,7 @@ keera mcp add github --endpoint https://api.githubcopilot.com/mcp/ \
 The credential is stored encrypted and sent to the server as a bearer token.
 For a server that wants another header, add `--auth-header X-Api-Key`.
 
-Only remote servers that speak MCP over HTTP can go through the gateway. A
-server that runs as a local process on a laptop never passes it.
+Only remote servers that speak MCP over HTTP can go through the gateway.
 
 ## Connect a client
 

@@ -1,9 +1,9 @@
 # Billing
 
-On <https://gateway.keera.ch>, the gateway holds **its own key** for each
-hosted provider. Every organisation uses it, and Keera bills each one for what
-it used, at the provider's list price. Models of those providers take no API
-key of your own. Only administrators see **Billing**.
+On <https://gateway.keera.ch>, the gateway holds **its own keys** for the
+hosted providers. Every organisation uses them, and Keera bills each one for
+what it used, at the provider's list price. Models of those providers take no
+API key of your own. Only administrators see **Billing**.
 
 ## The monthly bill
 
@@ -20,7 +20,7 @@ keera billing --month 2026-09
 
 ## What is fixed or turned off
 
-On the gateway's own keys, the model's address and prices are fixed. Tools
+On the gateway's keys, the model's address and prices are fixed. Tools
 that the provider runs itself, such as web search, are removed. Faster or
 dearer modes are turned off.
 
@@ -116,8 +116,7 @@ pay with it and save it: it replaces the old one.
 An organisation that signed itself up starts **limited**, with no credit.
 Until its first payment, it can use only
 [its own models](models.md#add-your-own-model) and MCP servers on public
-addresses, nothing inside the gateway's private network. Calls that cost
-money, the gateway fee too, also need credit.
+addresses, nothing inside the gateway's private network.
 
 The first payment lifts the limit. Credit that Keera grants can be used, but
 does not lift the limit. A banner in the panel says what is still waiting.

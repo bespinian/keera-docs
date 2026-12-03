@@ -55,20 +55,17 @@ internet.
 Keera Agents knows who wrote a message by their email address, so the bot
 must be allowed to read it. Someone from outside your organisation is refused.
 
-The agent gets the files sent with a message; see [Files](#files). On Teams,
-only files sent in a one-to-one chat reach it; on Google Chat, only uploaded
-files, not ones shared from Google Drive. Asked in a Slack thread, the agent
-also reads what was said there since it last answered.
+The agent gets the files sent with a message; see
+[Files](../use/agents.md#files). On Teams, only files sent in a one-to-one
+chat reach it; on Google Chat, only uploaded files, not ones shared from
+Google Drive. Asked in a Slack thread, the agent also reads what was said
+there since it last answered. An older Slack or Teams app may need extra
+permissions for this; the form lists them.
 
-For this, a Slack app made from an older manifest needs the scopes
-`channels:history`, `groups:history`, `mpim:history` and `files:read`: add
-them under **OAuth & Permissions** and reinstall the app. A Teams app needs
-**Upload and download files** turned on for its bot, in the Teams Developer
-Portal.
-
-On Slack, an agent bound to every channel (`*`) answers wherever it is asked,
-but cannot post on its own, such as a schedule's result. Connect it to a channel
-or to your direct messages with the bot instead: **Browse** lists both.
+On Slack, an agent connected to every channel (`*`) answers wherever it is
+asked, but cannot post on its own, such as a schedule's result. Connect it to
+a channel or to your direct messages with the bot instead: **Browse** lists
+both.
 
 ### Open WebUI
 
@@ -81,15 +78,12 @@ Open WebUI names the person by their email address. So let people sign in to
 Open WebUI only with your company's sign-in, or only with accounts you create.
 Whoever holds the key can act as anyone in your organisation.
 
-The connector's form lists the steps in Open WebUI. Two of them matter
-later:
+The connector's form lists the steps in Open WebUI. Two steps matter:
 
 - Choose a model of Keera Gateway as the **External Task Model**. Agents do
   not write chat titles, tags or follow-ups.
 - Turn on **Preload files** for each agent's model. Otherwise agents do not
   see attached files.
-
-Any member may connect their own agents to it in the mode **Chat**.
 
 ### Code
 
@@ -99,45 +93,31 @@ that start with `keera/`, whatever the token allows.
 
 ### LinkedIn
 
-**LinkedIn** posts as a person, and deletes those posts. Any LinkedIn app can
-do this without review. LinkedIn does not let it read the feed, comments or
-messages.
+**LinkedIn** posts as a person, and deletes those posts. LinkedIn does not
+let it read the feed, comments or messages.
 
 **LinkedIn Pages** posts as a company page, reads its posts and comments,
 replies as the page, and shows its followers and reach. It needs LinkedIn's
 **Community Management API**, which LinkedIn reviews before your app may use
 it. Connect it to one page. The person signed in must be an admin of that page.
 
-A LinkedIn token lasts 60 days. Without the Community Management API, LinkedIn
-gives no way to renew it, so people then connect their account again, or you
-paste a new token.
+A LinkedIn token lasts 60 days. Without the Community Management API, it
+cannot be renewed: connect again, or paste a new token.
 
 ### Files
 
-Agents read files in folders, in chats and attached to emails in Gmail and
-Outlook. They read PDFs page by page, Word documents, PowerPoint presentations
-slide by slide, and Excel workbooks sheet by sheet, up to 25 MiB, and other
-files up to 4 MiB. In a presentation they see the text and the speaker notes,
-but not pictures or charts. In a workbook they see what the cells hold, with
-dates as dates, but not the formulas. They cannot read a scanned PDF, a file
-that needs a password, or an old `.xls` workbook or `.ppt` presentation.
-
-Agents whose model has [Vision](models.md#capabilities) also see PNG, JPEG,
-GIF and WebP images, up to 25 MiB. They cannot see HEIC photos from iPhones;
-save them as JPEG instead.
+Which files agents can read is in [Keera Agents](../use/agents.md#files).
 
 On OneDrive and SharePoint, agents also search a folder and the folders in it,
 by file name and by the words in the files. A new file can take a few minutes
 to show up. Search needs the Graph permission `Files.Read.All` or
-`Sites.Read.All`. It does not work with `Sites.Selected`. When each person
-signs in with their own account, an agent finds only what that person may
-open.
+`Sites.Read.All`. It does not work with `Sites.Selected`.
 
 **S3 storage** works with any S3-compatible store, such as MinIO, Cloudflare
 R2 or Amazon S3. A folder is a bucket and a path in it, such as
 `invoices/2026/`. Name a bucket in the connector to keep agents to it. S3
-cannot search. A watch lists its folder
-each time, so it sees the first 20,000 files only.
+cannot search. A watch lists its folder each time, so it sees the first
+20,000 files only.
 
 ### Google Docs, Sheets and Slides
 
@@ -154,8 +134,8 @@ To change them, add the connector for each:
 
 A service account changes the files shared with it, but cannot create any:
 it has no storage of its own. To create files, let it act as a user, or let
-each person sign in with their own account. Either way, connect the agent to
-every file (`*`). Agents also find files by name.
+each person sign in with their own account. An agent can create files only
+when it is connected to every file (`*`). Agents also find files by name.
 
 ## Each person's own account
 
@@ -201,5 +181,6 @@ which agents use it.
     open. So give a shared file connector only folders everyone may read, or
     let each person sign in with their own account.
 
-A member may connect their agent only to a chat where no one else's agent
-listens. An administrator can add more.
+A member may connect their own agent to Open WebUI in the mode **Chat**, and
+to a chat only where no one else's agent listens. An administrator can add
+more.

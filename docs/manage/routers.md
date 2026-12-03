@@ -47,6 +47,12 @@ to the private model.
 | **Latency**     | which model answered fastest recently    | none                 |
 | **Least busy**  | which model has the fewest open requests | none                 |
 
+!!! note "A route step is no data boundary"
+
+    An instruction step sometimes misjudges, and a header step does what the
+    client says. To keep client data in, put a [filter](filters.md) on the
+    hosted model's branch.
+
 Only **instruction** reads what the request says. It reads each model's
 description, so [write good descriptions](models.md#write-a-good-description)
 first. They decide more than the instruction.
@@ -62,11 +68,8 @@ Send requests that need planning or reasoning to a more capable model.
 If you are unsure, choose the more capable model.
 ```
 
-A single sentence or a question makes the model choose worse.
-
-An instruction step is no data boundary: it sometimes sends a request naming a
-client to the hosted model. To keep client data in, put a
-[filter](filters.md) on the hosted model's branch.
+Write rules like these. A single sentence or a question makes the model
+choose worse.
 
 ### Route by header
 
@@ -82,10 +85,8 @@ without changing the app.
 - Every model in the step needs a value, or must be the fallback.
 - The header cannot be one that carries the key, such as `Authorization`.
 
-The client decides, so a header step cannot keep data inside or hold spend
-down. Use an instruction step, a [filter](filters.md) or a budget for that.
-Coding agents send the same headers on every request, so header steps suit
-your own apps best.
+The client decides, so use a budget to hold spend down. Coding agents send
+the same headers on every request, so header steps suit your own apps best.
 
 ## Create a router
 
@@ -124,9 +125,9 @@ Choose what happens when you create the step:
 
 - `--fallback <model>` sends the request there. Good when the goal is saving
   money.
-- `--no-fallback` refuses the request. Good when the goal is keeping data
-  inside: an unchecked prompt must not go to a hosted model. A header step
-  refuses with a `400` that lists the values the client may send.
+- `--no-fallback` refuses the request. Good when no prompt should reach the
+  hosted model by default. A header step's refusal lists the values the
+  client may send.
 
 ## Allow the router
 
@@ -159,5 +160,5 @@ often it fell back, and what deciding added to the wait. It also shows how
 much of each budget, and of each rate limit per day or month, is used. On the
 command line, run `keera router report <alias>`.
 
-A tool can see where its request went in the `X-Keera-Router` header, such as
-`auto -> keera-frontier`.
+A tool sees where its request went in the
+[`X-Keera-Router` header](../use/api.md#headers-you-get-back).
