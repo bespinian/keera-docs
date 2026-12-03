@@ -169,6 +169,7 @@ full_output = "llms-full.txt"
   "use/playground.md",
   "use/chat.md",
   "use/agents.md",
+  "use/skills.md",
   "use/workspaces.md",
   "use/api.md",
 ]
