@@ -27,6 +27,16 @@ keera usage --by model --since 30d
 keera usage --by client
 ```
 
+## Zoom in
+
+Drag across a chart to zoom in on that stretch of time. Everything on the page
+then shows only that stretch. Two days or less are drawn hour by hour. This
+works on every chart over time: the dashboard, usage, and the page of a
+project, key, model, user, filter or MCP server.
+
+The zoom is part of the address, so you can share the link. To zoom out, click
+the dates beside the time buttons, or go back in the browser.
+
 ## What a cost means
 
 Costs come from the prices set on each model, in CHF.

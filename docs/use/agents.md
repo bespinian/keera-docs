@@ -109,6 +109,11 @@ but not pictures or charts. In a workbook they see what the cells hold, with
 dates as dates, but not the formulas. They cannot read a scanned PDF, a file
 that needs a password, or an old `.xls` workbook or `.ppt` presentation.
 
+Agents write files into a folder, or attach them to an email in Gmail or
+Outlook. Files they made in their workspace, such as a PDF or a spreadsheet,
+go up to 3 MiB at once. In a folder, they also make folders, and move, rename
+and delete files.
+
 Agents whose model has [Vision](../manage/models.md#capabilities) also see
 PNG, JPEG, GIF and WebP images, up to 25 MiB. They cannot see HEIC photos from
 iPhones; save them as JPEG instead.

@@ -58,10 +58,10 @@ Where no agent is connected, the bot answers that none takes work there.
 
 The agent gets the files sent with a message; see
 [Files](../use/agents.md#files). On Teams, only files sent in a one-to-one
-chat reach it; on Google Chat, only uploaded files, not ones shared from
-Google Drive. Asked in a Slack thread, the agent also reads what was said
-there since it last answered. An older Slack or Teams app may need extra
-permissions for this; the form lists them.
+chat reach it; on Google Chat and Slack, only uploaded files, not ones shared
+from Google Drive. Asked in a Slack thread, the agent also reads what was said there since it last
+answered. An older Slack or Teams app may need extra permissions for this;
+the form lists them.
 
 On Slack, an agent connected to every channel (`*`) answers wherever it is
 asked, but cannot post on its own, such as a schedule's result. Connect it to
@@ -88,9 +88,15 @@ The connector's form lists the steps in Open WebUI. Two steps matter:
 
 ### Code
 
+Agents open pull and merge requests, and review them; they open, close and
+label issues; and they read their CI, with the end of a failed job's log. They
+cannot merge. On GitLab, a review that asks for changes is a comment.
+
 Create a user of its own for your agents on GitHub or GitLab, and protect
 your main branches as you would for a person. Agents push only to branches
-that start with `keera/`, whatever the token allows.
+that start with `keera/`, whatever the token allows. On GitHub, reading CI
+needs **Actions**, **Checks** and **Commit statuses** set to **Read-only**.
+Changing GitHub Actions workflows needs the **Workflows** permission.
 
 ### LinkedIn
 
@@ -100,25 +106,45 @@ let it read the feed, comments or messages.
 **LinkedIn Pages** posts as a company page, reads its posts and comments,
 replies as the page, and shows its followers and reach. It needs LinkedIn's
 **Community Management API**, which LinkedIn reviews before your app may use
-it. Connect it to one page. The person signed in must be an admin of that page.
+it. Connect it to one page. To post and comment, the person signed in must be
+a super admin or content admin of that page.
+
+Both post text with a link, or with an image the agent made in its workspace.
 
 A LinkedIn token lasts 60 days. Without the Community Management API, it
 cannot be renewed: connect again, or paste a new token.
+
+### HubSpot, Freshdesk and calendars
+
+On **HubSpot**, reading a record's emails needs the scope `sales-email-read`.
+
+On **Freshdesk**, agents also search the knowledge base, to answer as your
+helpdesk does.
+
+In Google Calendar and Outlook Calendar, agents see when colleagues are free,
+as far as your organisation shares their calendars.
 
 ### Files
 
 Which files agents can read is in [Keera Agents](../use/agents.md#files).
 
-On OneDrive and SharePoint, agents also search a folder and the folders in it,
-by file name and by the words in the files. A new file can take a few minutes
-to show up. Search needs the Graph permission `Files.Read.All` or
-`Sites.Read.All`. It does not work with `Sites.Selected`.
+Agents search a folder and the folders in it. On Google Drive, OneDrive and
+SharePoint, they find files by name and by the words in them; a new file can
+take a few minutes to show up. On OneDrive and SharePoint, search needs the
+Graph permission `Files.Read.All` or `Sites.Read.All`, and does not work with
+`Sites.Selected`.
+
+A file an agent deletes goes to the bin on Google Drive, OneDrive and
+SharePoint, where a person can restore it. On S3, it is gone, unless the
+bucket keeps versions. In a Google shared drive, deleting takes the role **Content
+manager**.
 
 **S3 storage** works with any S3-compatible store, such as MinIO, Cloudflare
 R2 or Amazon S3. A folder is a bucket and a path in it, such as
 `invoices/2026/`. Name a bucket in the connector to keep agents to it. S3
-cannot search. A watch lists its folder each time, so it sees the first
-20,000 files only.
+finds files by name only, and cannot move or delete a folder, only the files
+in it. A watch lists its folder each time, up to 100,000 files. Past that it
+stops, so move finished files out of the folder.
 
 ### Google Docs, Sheets and Slides
 
@@ -126,8 +152,8 @@ On Google Drive, agents read a Google Doc with its headings, lists and tables,
 a Sheet tab by tab, and a presentation slide by slide, with its speaker notes.
 To change them, add the connector for each:
 
-- **Google Docs**: add text, with headings, lists, bold, italic and links;
-  replace text; create documents.
+- **Google Docs**: add text at the end of any tab, with headings, lists, bold,
+  italic and links; replace text; create documents.
 - **Google Sheets**: read, write, clear and format cells; add rows; add,
   rename, freeze and delete tabs; create spreadsheets.
 - **Google Slides**: replace text; add and delete slides; create
@@ -136,7 +162,7 @@ To change them, add the connector for each:
 A service account changes the files shared with it, but cannot create any:
 it has no storage of its own. To create files, let it act as a user, or let
 each person sign in with their own account. An agent can create files only
-when it is connected to every file (`*`). Agents also find files by name.
+when it is connected to every file (`*`).
 
 ## Each person's own account
 
@@ -152,11 +178,11 @@ account** on the connector, and signs in. **Disconnect** forgets it.
 **Check** tests only the OAuth client; connecting an account tests signing in.
 Changing the service's address signs everyone out, so the form asks first.
 
-To reach the mailbox, calendar or meetings of whoever gives the agent work,
-connect the agent to `me`.
-
 On GitHub and GitLab, pushes, comments and pull requests then show as the
 person's.
+
+To reach the mailbox, calendar or meetings of whoever gives the agent work,
+connect the agent to `me`.
 
 ## Connect an agent
 
@@ -175,8 +201,14 @@ a mode:
 | **Repository**               | clone, push `keera/` branches and open pull requests     | yes        |
 | **Read**, **Read and write** | look things up in a service, and with write, change them | yes        |
 
-Every tool stays within what the connection names. A connector's page shows
-which agents use it.
+Keera Agents checks a folder when you connect it, so a wrong ID or an unshared
+folder fails at once. Every tool stays within what the
+connection names. A connector's page shows which agents use it.
+
+With **Read** or **Read and write**, the agent gets all the service's tools,
+including tools added later. To give it only some, open **Tools**, untick
+**All its tools** and pick them. The **Connectors** tab then says how many
+tools it has.
 
 !!! warning "Shared folders"
 
