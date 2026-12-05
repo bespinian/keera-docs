@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: npx --yes prettier@3.10.1 --check .
+      - run: npx --yes prettier@3.10.2 --check .
   build:
     runs-on: ubuntu-latest
     steps:
