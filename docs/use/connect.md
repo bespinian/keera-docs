@@ -56,11 +56,12 @@ keera connect pi --key laptop
 first active key. If the file exists already, merge the settings into it.
 These tools read the key from `KEERA_API_KEY`, so export it in your shell.
 
-## Any OpenAI client
+## Any OpenAI or Anthropic client
 
-Anything that takes an OpenAI base URL and an API key works. Use:
+Anything that takes an OpenAI or Anthropic base URL and an API key works. Use:
 
-- **Base URL**: `https://gateway.keera.ch/api/v1`
+- **Base URL**: `https://gateway.keera.ch/api/v1`, or
+  `https://gateway.keera.ch/api` for Anthropic clients
 - **API key**: your Keera key, `keera_sk_…`
 - **Model**: an alias you may use, such as `keera-speed`
 

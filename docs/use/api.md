@@ -45,10 +45,11 @@ script, `keera` with `--json` also works; see the
 Keera Agents has no stable API yet: use `keera agent`, `keera task`,
 `keera schedule` and `keera workspace`.
 
-!!! note "Nothing is stored"
+!!! note "The Responses API keeps no state"
 
-    The gateway keeps no conversations. With the Responses API, the client
-    sends the whole conversation each time.
+    The gateway keeps no conversations, so the client sends the whole
+    conversation each time. See
+    [What Keera records](../get-started/concepts.md#what-keera-records).
 
 ## Authentication
 

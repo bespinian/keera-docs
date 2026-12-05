@@ -8,8 +8,8 @@ uses.
 This works for Claude Code only. Claude.ai in the browser and the desktop app
 do not go through Keera.
 
-It is off by default. Turn it on with `KEERA_CLAUDE_SUBSCRIPTIONS=true`. The
-public instance at <https://gateway.keera.ch> does not offer it.
+It is off by default, and the public instance at <https://gateway.keera.ch>
+does not offer it.
 
 ## How it works
 
@@ -23,8 +23,9 @@ gateway. Each request carries two credentials:
 
 ## Set it up
 
-**1. Add a subscription model** for each Claude model the plan should reach:
-a model that each person's Claude plan pays for.
+**1. Turn it on** with `KEERA_CLAUDE_SUBSCRIPTIONS=true` on the gateway.
+
+**2. Add a subscription model** for each Claude model the plan should reach.
 In the panel: **Models → Add model**, click an Anthropic model, and
 tick **Paid by each person's Claude subscription**. Or:
 
@@ -33,7 +34,7 @@ keera model add claude-opus --provider anthropic \
   --backend-model claude-opus-5-5 --subscription
 ```
 
-**2. Point everyone's Claude Code at Keera.** An owner of the Claude
+**3. Point everyone's Claude Code at Keera.** An owner of the Claude
 organisation sets this in the claude.ai admin console, under **Admin Settings
 → Claude Code → Managed settings**:
 
@@ -45,13 +46,13 @@ organisation sets this in the claude.ai admin console, under **Admin Settings
 }
 ```
 
-**3. Issue each person a subscription key**, for them to activate:
+**4. Issue each person a subscription key**, for them to activate:
 
 ```sh
 keera key create "Ada's Claude Code" --subscription --pending --user ada@example.ch
 ```
 
-**4. Each person, once per machine,** signs in to Claude Code with `/login`,
+**5. Each person, once per machine,** signs in to Claude Code with `/login`,
 then runs:
 
 ```sh
@@ -80,4 +81,10 @@ filter or a router.
 
 ## Errors
 
-The error codes of Claude plans are in [Errors](../reference/errors.md).
+Besides the [usual errors](../reference/errors.md), Claude plans have these:
+
+| Status | Code                                         | What it means                                                            |
+| ------ | -------------------------------------------- | ------------------------------------------------------------------------ |
+| 400    | `subscription_model`                         | A subscription model only answers the Anthropic Messages API.            |
+| 401    | `subscription_key`, `missing_claude_sign_in` | The request lacks the Keera key or the Claude sign-in, or mixes them up. |
+| 403    | `subscriptions_off`                          | A subscription key, but `KEERA_CLAUDE_SUBSCRIPTIONS` is not on.          |

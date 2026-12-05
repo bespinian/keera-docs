@@ -43,9 +43,9 @@ Under **Advanced**:
 | **Max steps per task**    | Each reply and tool call is a step. A task that reaches this stops. Empty means no limit.             |
 
 Its machine's size sets [what it costs](../manage/billing.md#agents-and-workspaces).
-A new size or isolation restarts its machine at once; a task under way starts
-over. Other changes apply from its next task.
-Without credit, it does not start, and its waiting tasks fail with the reason.
+
+A new size or isolation restarts its machine at once, and a task under way
+starts over. Other changes apply from its next task.
 
 Everyone in the organisation sees every agent, but only its owner or an
 administrator can change, stop or delete it.
@@ -71,10 +71,10 @@ keera agent create scout --model keera-speed --instructions @scout.md
 
 When several agents share one bot, start the message with the agent's name,
 such as `Scout: …` or `@Scout`. If the answer takes more than 10 seconds, the
-agent first says in the thread that it is working on it. Files sent with the
-message reach the agent, and in a Slack thread it reads what was said before
-it was asked; see [Files](#files) and
-[Chat services](../manage/connectors.md#chat-services).
+agent first says in the thread that it is working on it.
+
+Files sent with the message reach the agent; see [Files](#files). Asked in a
+Slack thread, it also reads what was said there since it last answered.
 
 An agent connected to a GitHub or GitLab repository can code in it, if it has
 the **Shell** tool. It opens a pull or merge request for a person to review;

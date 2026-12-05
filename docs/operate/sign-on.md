@@ -42,12 +42,6 @@ https://keera.example.ch/control/auth/callback
     KEERA_OPERATORS=you@example.ch
     ```
 
-    `DOMAINS` is required; see
-    [Organisations and domains](#organisations-and-domains).
-
-    Google sends no groups, so
-    [make administrators](../manage/users.md#change-a-role) in Keera.
-
 === "Microsoft Entra ID"
 
     Create an **app registration** for your own directory only, with the
@@ -69,9 +63,8 @@ https://keera.example.ch/control/auth/callback
     To admit people from every Microsoft tenant, choose a multi-tenant
     option, and put `organizations` (work and school accounts), `consumers`
     (personal accounts) or `common` (both) in the issuer instead of the tenant
-    ID. Then `DOMAINS` is required, and admin and operator groups are refused:
-    name operators in `KEERA_OPERATORS` and
-    [make administrators](../manage/users.md#change-a-role) in Keera.
+    ID. Then set [`DOMAINS`](#organisations-and-domains), and leave out the
+    admin and operator groups; see [Roles](#roles).
 
 === "GitHub"
 
@@ -86,13 +79,10 @@ https://keera.example.ch/control/auth/callback
     KEERA_OIDC_GITHUB_DOMAINS=example.ch
     ```
 
-    Any GitHub account can sign in, so `DOMAINS` is required.
-
 === "LDAP / Active Directory"
 
     Keera checks the username and password against the directory with a
     read-only service account. The connection is always encrypted.
-    `DOMAINS` is required, and cannot be `*`.
 
     ```sh
     KEERA_OIDC_PROVIDERS=corp
@@ -122,6 +112,9 @@ operator role.
 - If it is not set, **Keera decides**. Everyone starts as a member (or as set
   in `KEERA_OIDC_<NAME>_DEFAULT_ROLE`), and an administrator
   [changes roles](../manage/users.md#change-a-role).
+
+Google and multi-tenant Entra send no groups, so Keera decides, and their
+operators go in `KEERA_OPERATORS`.
 
 ## Changes in the directory
 

@@ -49,19 +49,16 @@ enforces them.
 ### Chat services
 
 A chat connector has a **Webhook URL**, which the form shows once it is
-saved. Register it with the service. The service must reach it from the
-internet.
+saved. Register it with the service.
 
 Keera Agents knows who wrote a message by their email address, so the bot
 must be allowed to read it. Someone from outside your organisation is refused.
 Where no agent is connected, the bot answers that none takes work there.
 
-The agent gets the files sent with a message; see
-[Files](../use/agents.md#files). On Teams, only files sent in a one-to-one
-chat reach it; on Google Chat and Slack, only uploaded files, not ones shared
-from Google Drive. Asked in a Slack thread, the agent also reads what was said there since it last
-answered. An older Slack or Teams app may need extra permissions for this;
-the form lists them.
+Of the [files](../use/agents.md#files) sent with a message, Teams passes on
+only those sent in a one-to-one chat. Google Chat and Slack pass on only
+uploaded files, not ones shared from Google Drive. Files, and on Slack the
+thread, may need extra permissions in an older app; the form lists them.
 
 On Slack, an agent connected to every channel (`*`) answers wherever it is
 asked, but cannot post on its own, such as a schedule's result. Connect it to
@@ -205,18 +202,25 @@ Keera Agents checks a folder when you connect it, so a wrong ID or an unshared
 folder fails at once. Every tool stays within what the
 connection names. A connector's page shows which agents use it.
 
+All agents in a chat answer through the same bot, so people cannot tell whose
+agent picks up a message. A member may therefore connect their agent only to a
+chat where no one else's agent listens; only an administrator can add a
+second person's agent there. Open WebUI has no such limit.
+
 With **Read** or **Read and write**, the agent gets all the service's tools,
 including tools added later. To give it only some, open **Tools**, untick
 **All its tools** and pick them. The **Connectors** tab then says how many
 tools it has.
+
+To change a connection later, click its pencil on the **Connectors** tab. You
+can change what it reaches, its display name, a watch's instructions and its
+tools, and switch between **Read** and **Read and write**. To change the
+connector or any other mode, disconnect it and connect it again. A watch moved
+to another folder takes only files added after the move.
 
 !!! warning "Shared folders"
 
     A member may connect their own agent to any folder a shared connector
     reaches. The agent then reads its files, even ones the member could not
     open. So give a shared file connector only folders everyone may read, or
-    let each person sign in with their own account.
-
-A member may connect their own agent to Open WebUI in the mode **Chat**, and
-to a chat only where no one else's agent listens. An administrator can add
-more.
+    let each person [sign in with their own account](#each-persons-own-account).

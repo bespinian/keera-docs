@@ -35,8 +35,8 @@ see [Connect your tools](connect.md#claude-code).
 
 ## Rotate or revoke a key
 
-On the **API keys** screen, or with `keera key rotate` and `keera key revoke`.
-My access also has **Revoke**.
+Use **Rotate** or **Revoke** on the **API keys** screen, or `keera key rotate`
+and `keera key revoke`. My access has **Revoke** too.
 
 - **Rotate** replaces a key with a new one in the same project, with the same
   guardrails and what it spent. The old key stops working at once. Do this

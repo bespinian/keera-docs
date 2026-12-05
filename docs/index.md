@@ -28,12 +28,11 @@ gateway's private network.
   leaves, or stop the request.
 - **Routers.** Send small tasks to a private model and hard ones to a large
   hosted model, automatically.
-- **A chat for everyone.** [Keera Chat](use/chat.md) at chat.keera.ch, under
-  the same guardrails.
+- **A chat for everyone.** [Keera Chat](use/chat.md) at chat.keera.ch.
 - **Agents.** [Keera Agents](use/agents.md) runs assistants that people give
   work in a chat, on a squad's board or on a schedule, and
-  [workspaces](use/workspaces.md) with a coding agent, under the same
-  guardrails.
+  [workspaces](use/workspaces.md) with a coding agent. Chat and agents run
+  under the same guardrails.
 - **A full record.** Every request is logged with its cost and outcome. No
   prompt is ever stored.
 

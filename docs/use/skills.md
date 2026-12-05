@@ -22,7 +22,7 @@ A skill may also hold text files, such as a price list. Add them under
 instructions.
 
 Or click **Upload**, and choose a `SKILL.md` or a zip of a skill's folder,
-up to 1 MB. Skills use the [Agent Skills](https://agentskills.io) format, so
+up to 1 MiB. Skills use the [Agent Skills](https://agentskills.io) format, so
 skills made for Claude, pi or Cline work. **Download** on a skill's page gives
 you its folder as a zip.
 

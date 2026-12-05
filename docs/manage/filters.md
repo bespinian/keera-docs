@@ -56,8 +56,7 @@ The expressions use [RE2 syntax](https://github.com/google/re2/wiki/Syntax).
 
 ## Create an endpoint filter
 
-An endpoint filter sends the text to a service that finds personal data. The
-service answers where each finding is, and the gateway replaces it with its
+The service answers where each finding is, and the gateway replaces it with its
 type, such as `<PERSON>`. A type you list under refuse stops the request
 instead.
 
@@ -81,9 +80,7 @@ keera filter add presidio --mode endpoint \
 
 ### Your own service
 
-Any service can take Presidio's place if it answers like Presidio's
-analyzer. The gateway sends a list of texts and gets back one list of
-findings per text:
+The gateway sends a list of texts and gets back one list of findings per text:
 
 ```json
 [[{ "entity_type": "PERSON", "start": 6, "end": 17, "score": 0.85 }], []]
@@ -156,8 +153,8 @@ leaves the code alone. An endpoint filter shows which types it found. A gate
 whose model has Vision gets a harmless image with the code, and should let it
 through.
 
-When a real prompt was refused, rewritten or let through and you want to know
-why, click **Try** on the filter's screen, or run:
+To see why a prompt was refused, rewritten or let through, click **Try** on
+the filter's screen, or run:
 
 ```sh
 keera filter try no-exports 'Summarise the Meier account' 'Rename tmp2'
@@ -200,8 +197,8 @@ uses a hosted model.
   filter in shadow lets it through.
 - **A refused request** carries the filter's reason. The developer sees it on
   [My access](../use/my-access.md).
-- **Content the filters cannot read is refused,** such as an unknown message
-  part. So no text gets past them.
+- **An unknown message part is refused,** so no text in it gets past the
+  filters.
 - **Nothing a filter read is stored.** Only counts and the outcome are kept.
 
 [Errors](../reference/errors.md) lists the codes a filter's refusal or

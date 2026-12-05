@@ -42,8 +42,7 @@ keera key create "Ada's laptop" --project "Payments Platform" \
 keera key create "CI pipeline" --project "Payments Platform" --no-user
 ```
 
-**The secret is shown only once.** Keera stores only a hash of it. Nobody,
-not even Keera, can read it later.
+**The secret is shown only once.** Keera stores only a hash of it.
 
 ## The API keys screen
 

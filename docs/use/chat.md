@@ -48,12 +48,8 @@ have no usable key, Keera Chat tells you whom to ask.
   **Pin**, **Rename**, **Export** or **Delete** one from its **More** menu.
   Pinned chats stay at the top.
 - Start a new chat with Ctrl+Shift+O, or Cmd+Shift+O on a Mac.
-- Pick a **Theme** in the account menu: System, Light or Dark.
 - If you belong to [several organisations](sign-in.md#several-organisations),
   switch between them under **Organisation** in the account menu.
-- Open the gateway's [My access](my-access.md) with **Keera Gateway**,
-  [Keera Agents](agents.md) with **Keera Agents**, and these pages with
-  **Help**, all in the account menu.
 
 A model's reply is lost if you close the page while it is still being
 written. The browser warns you first. An agent's reply is not lost: it shows

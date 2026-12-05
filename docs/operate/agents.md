@@ -7,7 +7,6 @@ StatefulSet on Kubernetes, or a podman container for development. It runs no
 model itself: every model call goes through the gateway.
 
 On Kubernetes, install it with the [Helm chart](kubernetes.md#keera-agents).
-This page explains the settings behind it.
 
 ## Connect it to the gateway
 
@@ -32,16 +31,14 @@ KEERA_AGENTS_GATEWAY_URL=https://keera.example.ch
 KEERA_AGENTS_SERVICE_KEY=…   # the same value as on the gateway
 KEERA_AGENTS_SECRET_KEY=…    # openssl rand -hex 32
 KEERA_AGENTS_DATABASE_URL=postgres://…
-KEERA_AGENTS_DRIVER=kubernetes
-KEERA_AGENTS_NAMESPACE=keera-agents-sandbox
-KEERA_AGENTS_RUNTIME_URL=http://keera-agents.keera-agents.svc
 ```
 
-`KEERA_AGENTS_SECRET_KEY` encrypts the connectors' credentials and the agents'
-keys. Changing it signs everyone out, and connectors must be entered again.
-It must be at least 16 characters.
+All but the public URL are required. `KEERA_AGENTS_SECRET_KEY` encrypts the
+connectors' credentials and the agents' keys. Changing it signs everyone out,
+and connectors must be entered again. It must be at least 16 characters.
 
-Without `KEERA_AGENTS_DRIVER`, people can create agents, but none runs.
+Without `KEERA_AGENTS_DRIVER`, people can create agents, but none runs; see
+[Settings](#settings).
 
 ## On one host
 
@@ -100,10 +97,6 @@ front must pass them on over HTTP/1.1, and not cut idle connections short.
 
 ## Settings
 
-Required: `KEERA_AGENTS_GATEWAY_URL`, `KEERA_AGENTS_SERVICE_KEY`,
-`KEERA_AGENTS_SECRET_KEY` and `KEERA_AGENTS_DATABASE_URL`. Keera Agents
-refuses to start with a missing or wrong setting, and names it.
-
 | Variable                                                            | Default                              | What it is                                                                                                                |
 | ------------------------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
 | `KEERA_AGENTS_PUBLIC_URL`                                           | `http://127.0.0.1:<port>`            | Keera Agents' address, as browsers and chat services reach it.                                                            |
@@ -152,8 +145,7 @@ their own; see [Where agents run](kubernetes.md#where-agents-run).
 Back up three things on the same schedule:
 
 - **The database**, with `pg_dump`.
-- **`KEERA_AGENTS_SECRET_KEY`**, apart from it, in your secret store. Without
-  it, connectors must be entered again.
+- **`KEERA_AGENTS_SECRET_KEY`**, apart from it, in your secret store.
 - **The workspaces' volumes**: on Kubernetes, the PVCs labelled
   `app.kubernetes.io/managed-by=keera-agents`; on podman, the volumes named
   `keera-agent-…-workspace`. They hold agents' memory, chats and unpushed work.
@@ -161,7 +153,3 @@ Back up three things on the same schedule:
 The schema migrates at start. Take a backup before you upgrade: a release
 refuses to start against a database a newer one migrated, so going back means
 restoring it.
-
-Images built `FROM` the agent or workspace image keep working across
-upgrades. One that names `/usr/local/bin/keera-agents` itself must change to
-`keera-agents-runtime`.

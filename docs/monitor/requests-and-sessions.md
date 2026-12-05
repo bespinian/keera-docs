@@ -59,8 +59,7 @@ and no more than 30 minutes apart.
 
 - Claude Code sends its own session id, so its sessions are exact.
 - Other tools can send one session id per conversation in a header; see
-  [The API](../use/api.md#headers-you-can-send). The same id on every request
-  still splits into sessions at each 30-minute pause.
+  [The API](../use/api.md#headers-you-can-send).
 - Otherwise, Keera recognises the conversation by its key and first message.
   Two conversations that start alike can merge. Keera stores only a short hash
   of the message, never the text.

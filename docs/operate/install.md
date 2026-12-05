@@ -115,15 +115,15 @@ The `--domain` decides where people land when they first sign in; see
 Or sign in to the panel with the operator key: on an empty gateway, the first
 sign-in creates an organisation, and **Getting started** guides you.
 
-Then [issue keys](../manage/projects-and-keys.md#issue-a-key) as in any
-organisation.
-
-Then check the models and the whole deployment:
+Check the models and the whole deployment:
 
 ```sh
 keera model check <alias>   # each model
 keera doctor
 ```
+
+Then [issue keys](../manage/projects-and-keys.md#issue-a-key) as in any
+organisation.
 
 ## Models every organisation starts with
 
@@ -150,12 +150,7 @@ To delete old log rows, see [Retention](settings.md#retention).
 
 ## Upgrade
 
-Run the new image and restart. Then run `keera model check <alias>` if
-anything changed on the model side.
-
-Read the [release notes](https://github.com/bespinian/keera-gateway/releases)
-first. The latest releases that need more than a restart:
-
-| Release | What to do                                                                                                                                                                                  |
-| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| v0.14.0 | A rewrite filter can no longer refuse. One whose instruction tells it to refuse fails with `502`. Move that part into a [gate](../manage/filters.md#four-kinds-of-filter) placed before it. |
+First read **Before you upgrade** in the
+[release notes](https://github.com/bespinian/keera-gateway/releases) of every
+release you skip. Then run the new image and restart, and run
+`keera model check <alias>` if anything changed on the model side.

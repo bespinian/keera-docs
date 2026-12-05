@@ -53,9 +53,9 @@ to the private model.
     client says. To keep client data in, put a [filter](filters.md) on the
     hosted model's branch.
 
-Only **instruction** reads what the request says. It reads each model's
-description, so [write good descriptions](models.md#write-a-good-description)
-first. They decide more than the instruction.
+An instruction step reads each model's description, so
+[write good descriptions](models.md#write-a-good-description) first. They
+decide more than the instruction.
 
 In the instruction, say which kind of request goes where, and which way to err:
 
@@ -73,12 +73,10 @@ choose worse.
 
 ### Route by header
 
-Your app may know best which of its requests are hard. A header step lets it
-say so. The app sends a header, such as `X-Keera-Route: hard`, and the step
-sends the request to the model you gave that value.
-
-The app names a value, not a model. So you can point `hard` at another model
-without changing the app.
+A header step lets your app choose. It sends a header, such as
+`X-Keera-Route: hard`, and the step sends the request to the model you gave
+that value. The app names a value, not a model, so you can point `hard`
+elsewhere without changing the app.
 
 - A value is lowercase letters, digits and hyphens. Case and spaces in the
   header do not matter.

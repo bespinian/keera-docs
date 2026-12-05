@@ -9,9 +9,8 @@ model before you connect a tool, or to check that your key works.
 2. Pick one of your active keys and a model.
 3. Type a message.
 
-Every message is sent with the key you picked, like any other request. So it
-counts against that key's budget and rate limits, passes its filters and shows
-up in its usage.
+Each message is a normal request with that key. It counts against the key's
+budget and rate limits, passes its filters and shows up in its usage.
 
 **Parameters** sets a system prompt, the temperature and the maximum length of
 the answer. You can attach an image to a message, if the model has
