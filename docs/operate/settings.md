@@ -11,11 +11,11 @@ that names the setting.
 
 ## Required
 
-| Variable             | What it is                                                                                                                     |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `KEERA_DATABASE_URL` | The Postgres connection string.                                                                                                |
-| `KEERA_OPERATOR_KEY` | The operator's credential, for the first sign-in and for automation. 16+ characters.                                           |
-| `KEERA_SECRET_KEY`   | Encrypts stored credentials of models and MCP servers, and directory tokens. 16+ characters. [Back it up](install.md#back-up). |
+| Variable             | What it is                                                                                                                                       |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `KEERA_DATABASE_URL` | The Postgres connection string.                                                                                                                  |
+| `KEERA_OPERATOR_KEY` | The operator's credential, for the first sign-in and for automation. 16+ characters.                                                             |
+| `KEERA_SECRET_KEY`   | Encrypts stored credentials of models, MCP servers and endpoint filters, and directory tokens. 16+ characters. [Back it up](install.md#back-up). |
 
 To change `KEERA_SECRET_KEY`, set the old one as `KEERA_SECRET_KEY_PREVIOUS`
 and restart. The gateway encrypts everything again with the new key. Once
