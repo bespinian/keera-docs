@@ -51,47 +51,8 @@ browser keeps the sign-in apart by host name.
 
 ## On Kubernetes
 
-A Deployment and a Service are enough:
-
-```yaml title="keera-chat.yaml"
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: keera-chat
-spec:
-  replicas: 2
-  selector:
-    matchLabels: { app: keera-chat }
-  template:
-    metadata:
-      labels: { app: keera-chat }
-    spec:
-      containers:
-        - name: keera-chat
-          image: ghcr.io/bespinian/keera-chat:<version>
-          ports: [{ containerPort: 8090 }]
-          env:
-            - { name: KEERA_CHAT_PUBLIC_URL, value: https://chat.example.ch }
-            - { name: KEERA_CHAT_GATEWAY_URL, value: https://keera.example.ch }
-            - name: KEERA_CHAT_GATEWAY_INTERNAL_URL
-              value: http://keera-gateway.keera-gateway.svc
-            - name: KEERA_CHAT_SECRET_KEY
-              valueFrom:
-                secretKeyRef: { name: keera-chat, key: secret-key }
-          readinessProbe:
-            httpGet: { path: /healthz, port: 8090 }
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: keera-chat
-spec:
-  selector: { app: keera-chat }
-  ports: [{ port: 80, targetPort: 8090 }]
-```
-
-Publish the Service at `KEERA_CHAT_PUBLIC_URL` with an Ingress, as for the
-gateway.
+Install it with the `keera-chat` Helm chart; see
+[Kubernetes](kubernetes.md#keera-chat).
 
 ## Settings
 

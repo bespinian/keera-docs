@@ -1,16 +1,16 @@
 # Kubernetes
 
-Two Helm charts install Keera on Kubernetes:
+Three Helm charts install Keera on Kubernetes:
 
 | Chart           | What it installs                                                  |
 | --------------- | ----------------------------------------------------------------- |
 | `keera-gateway` | Keera Gateway and a Postgres for it                               |
 | `keera-agents`  | Keera Agents, a Postgres for it, and a namespace where agents run |
+| `keera-chat`    | Keera Chat                                                        |
 
-Both are at `oci://ghcr.io/bespinian/keera-helm-charts/`. Every value is
+All are at `oci://ghcr.io/bespinian/keera-helm-charts/`. Every value is
 listed in each chart's README in the
 [keera-helm-charts repository](https://github.com/bespinian/keera-helm-charts).
-Keera Chat has no chart; see [Run Keera Chat](chat.md#on-kubernetes).
 
 ## Keera Gateway
 
@@ -78,23 +78,21 @@ see [Back up](install.md#back-up).
 
 ### Gateway values
 
-| Value                                         | Setting                                                    |
-| --------------------------------------------- | ---------------------------------------------------------- |
-| `publicUrl`                                   | `KEERA_PUBLIC_URL`                                         |
-| `operators`                                   | `KEERA_OPERATORS`                                          |
-| `passkeys`                                    | `KEERA_PASSKEYS`                                           |
-| `upstreamPrivate`                             | `KEERA_UPSTREAM_PRIVATE`                                   |
-| `oidc.*`                                      | one provider; `oidc.providers` for several, one entry each |
-| `gateway.replicaCount`, `gateway.autoscaling` | how many replicas run                                      |
-| `database.internal.*`                         | the chart's Postgres, on a 1 Gi volume by default          |
+| Value                                               | Setting                                                    |
+| --------------------------------------------------- | ---------------------------------------------------------- |
+| `publicUrl`                                         | `KEERA_PUBLIC_URL`                                         |
+| `operators`                                         | `KEERA_OPERATORS`                                          |
+| `passkeys`                                          | `KEERA_PASSKEYS`                                           |
+| `upstreamPrivate`                                   | `KEERA_UPSTREAM_PRIVATE`                                   |
+| `chatUrl`, `agentsUrl`                              | `KEERA_CHAT_URL`, `KEERA_AGENTS_URL`                       |
+| `credentials.existingSecret.agentsServiceSecretKey` | `KEERA_AGENTS_SERVICE_KEY`                                 |
+| `oidc.*`                                            | one provider; `oidc.providers` for several, one entry each |
+| `gateway.replicaCount`, `gateway.autoscaling`       | how many replicas run                                      |
+| `database.internal.*`                               | the chart's Postgres, on a 1 Gi volume by default          |
+| `gateway.extraEnvVars`                              | any other setting in [Gateway settings](settings.md)       |
 
-The chart sets only these settings. It cannot set the others in
-[Gateway settings](settings.md) yet, such as `KEERA_CHAT_URL`,
-`KEERA_AGENTS_URL`, `KEERA_AGENTS_SERVICE_KEY`, `KEERA_REDIS_URL` or a
-provider's key.
-
-So with several replicas, each counts rate limits on its own; see
-[Traffic](settings.md#traffic).
+With several replicas, set `KEERA_REDIS_URL` through `gateway.extraEnvVars`,
+or each counts rate limits on its own; see [Traffic](settings.md#traffic).
 
 Charts after 0.1.3 name the chart's database `keera_gateway`, where it was
 `keera`. Postgres creates it only on first start, so an older install keeps
@@ -115,10 +113,26 @@ kubectl create secret generic keera-agents-credentials \
   --from-literal=password="$(openssl rand -hex 32)"
 ```
 
-**2. Tell the gateway.** It needs `KEERA_AGENTS_URL` and
-`KEERA_AGENTS_SERVICE_KEY`, with the same value as in the Secret; see
-[Connect it to the gateway](agents.md#connect-it-to-the-gateway). The gateway
-chart cannot set them yet; see [Gateway values](#gateway-values).
+**2. Tell the gateway.** Copy the service key to the gateway's Secret:
+
+```sh
+service_key="$(kubectl --namespace keera-agents get secret keera-agents-credentials \
+  -o jsonpath='{.data.KEERA_AGENTS_SERVICE_KEY}')"
+kubectl --namespace keera-gateway patch secret keera-gateway-credentials \
+  --type merge -p "{\"data\":{\"KEERA_AGENTS_SERVICE_KEY\":\"$service_key\"}}"
+```
+
+Add to `gateway.yaml`, then install the gateway again:
+
+```yaml title="gateway.yaml"
+agentsUrl: https://agents.example.ch
+
+credentials:
+  existingSecret:
+    agentsServiceSecretKey: KEERA_AGENTS_SERVICE_KEY
+```
+
+See [Connect it to the gateway](agents.md#connect-it-to-the-gateway).
 
 **3. Write the values:**
 
@@ -198,3 +212,65 @@ up the node's processes.
 
 For what to back up, see
 [Back up and upgrade](agents.md#back-up-and-upgrade).
+
+## Keera Chat
+
+Install the gateway first.
+
+**1. Create the secret:**
+
+```sh
+kubectl create namespace keera-chat
+kubectl create secret generic keera-chat-credentials \
+  --namespace keera-chat \
+  --from-literal=KEERA_CHAT_SECRET_KEY="$(openssl rand -hex 32)"
+```
+
+**2. Tell the gateway.** Add `chatUrl: https://chat.example.ch` to
+`gateway.yaml`, then install the gateway again.
+
+**3. Write the values:**
+
+```yaml title="chat.yaml"
+publicUrl: https://chat.example.ch
+gateway:
+  url: https://keera.example.ch
+  internalUrl: http://keera-gateway.keera-gateway.svc
+
+credentials:
+  existingSecret:
+    name: keera-chat-credentials
+
+ingress:
+  enabled: true
+  ingressClassName: nginx
+  hostname: chat.example.ch
+  tls: true
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-buffering: "off"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "600"
+    nginx.ingress.kubernetes.io/proxy-body-size: 32m
+```
+
+`httpRoute` replaces the Ingress with a Gateway API route.
+
+**4. Install it:**
+
+```sh
+helm upgrade --install keera-chat \
+  oci://ghcr.io/bespinian/keera-helm-charts/keera-chat \
+  --namespace keera-chat --values chat.yaml
+kubectl --namespace keera-chat rollout status deployment/keera-chat
+```
+
+### Chat values
+
+| Value                                | Setting                                                     |
+| ------------------------------------ | ----------------------------------------------------------- |
+| `publicUrl`                          | `KEERA_CHAT_PUBLIC_URL`                                     |
+| `gateway.url`, `gateway.internalUrl` | `KEERA_CHAT_GATEWAY_URL`, `KEERA_CHAT_GATEWAY_INTERNAL_URL` |
+| `agents.internalUrl`                 | `KEERA_CHAT_AGENTS_INTERNAL_URL`                            |
+| `secureCookies`, `maxBodyBytes`      | `KEERA_CHAT_SECURE_COOKIES`, `KEERA_CHAT_MAX_BODY_BYTES`    |
+| `logLevel`, `logFormat`              | `KEERA_CHAT_LOG_LEVEL`, `KEERA_CHAT_LOG_FORMAT`             |
+| `replicaCount`, `autoscaling`        | how many replicas run                                       |
+| `extraEnvVars`                       | any other setting in [Run Keera Chat](chat.md#settings)     |
