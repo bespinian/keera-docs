@@ -13,6 +13,9 @@ for each one:
 Below the keys, it lists the requests that were refused or failed in the last
 7 days, with the reason.
 
+The keys of your [agents](agents.md) do not show here, nor in Keera Chat:
+they are your agents', not yours to use.
+
 **Connect client** shows how to set up a tool with one of your keys; see
 [Connect your tools](connect.md). **Open Chat** opens
 [Keera Chat](chat.md).
