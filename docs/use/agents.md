@@ -170,15 +170,11 @@ Under **Other models**, an agent can use more models of its project as tools:
 - **Models it may ask**: it sends another model one question and gets one
   answer. That model sees only the question.
 
-## Skills
+## Skills and connectors
 
 Its owner or an administrator gives it [skills](skills.md) on its **Skills**
-tab.
-
-## Connect it to a service
-
-Its owner or an administrator connects it to chats, folders, repositories and
-other services on its **Connectors** tab. See
+tab. On its **Connectors** tab, they connect it to chats, folders,
+repositories and other services; see
 [Connectors](../manage/connectors.md#connect-an-agent).
 
 ## Stop an agent

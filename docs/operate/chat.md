@@ -3,6 +3,8 @@
 [Keera Chat](../use/chat.md) is a separate, stateless service. It needs no
 database or volume and can run as several replicas. It runs as `nobody`.
 
+On Kubernetes, install it with the [Helm chart](kubernetes.md#keera-chat).
+
 On the gateway, set `KEERA_CHAT_URL` so people can sign in to Keera Chat:
 
 ```sh
@@ -48,11 +50,6 @@ podman run -d --name keera-chat --network keera_default \
 
 Open <http://localhost:8090>. Use `localhost` everywhere, not `127.0.0.1`: the
 browser keeps the sign-in apart by host name.
-
-## On Kubernetes
-
-Install it with the `keera-chat` Helm chart; see
-[Kubernetes](kubernetes.md#keera-chat).
 
 ## Settings
 

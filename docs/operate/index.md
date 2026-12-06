@@ -36,7 +36,7 @@ its database tables itself.
 | ------------- | ------------------------------------------- | ------------------------------------- |
 | For           | a laptop, a demo, one host                  | a team, production                    |
 | Keera Gateway | with Postgres and a model                   | chart `keera-gateway`                 |
-| Keera Chat    | one more container                          | a Deployment of your own              |
+| Keera Chat    | one more container                          | chart `keera-chat`                    |
 | Keera Agents  | [from source](agents.md#on-one-host)        | chart `keera-agents`                  |
 
 ## Set it up

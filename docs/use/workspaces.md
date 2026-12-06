@@ -55,18 +55,16 @@ pi session the browser shows.
 Your home folder is in the workspace's disk, so tools you install with
 `npm install -g` or `pip` stay. VS Code opens `~/Projects`.
 
-## Connect it to a service
+## Skills and connectors
 
-On the workspace's **Connectors** tab, add a folder, repository or service, as
+Give its coding agent [skills](skills.md#give-it-to-an-agent) on the workspace's
+**Skills** tab.
+
+On its **Connectors** tab, add a folder, repository or service, as
 for an [agent](../manage/connectors.md#connect-an-agent). Its tools act for
 you. Git pushes through a connector only to
 [`keera/` branches](../manage/connectors.md#code).
 To push in your own name, add your own credentials in the workspace.
-
-## Skills
-
-Give its coding agent [skills](skills.md#give-it-to-an-agent) on the workspace's
-**Skills** tab.
 
 ## MCP servers
 
