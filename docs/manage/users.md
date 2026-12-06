@@ -2,10 +2,10 @@
 
 ## Roles
 
-| Role              | What they can do                                                                                                                                                                                                                          |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Member**        | Use, rotate and revoke their own keys. See the organisation's usage, and their own sessions and requests. Read the organisation's models, filters, routers and MCP servers. Create their own agents and workspaces, and work with squads. |
-| **Administrator** | Everything in the organisation: people, projects, keys, models, guardrails, filters, routers, MCP servers, connectors and billing. Change every agent, and see every workspace.                                                           |
+| Role              | What they can do                                                                                                                                                                                                                                    |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Member**        | Use, rotate and revoke their own keys. See the organisation's usage, and their own sessions, requests and live map. Read the organisation's models, filters, routers and MCP servers. Create their own agents and workspaces, and work with squads. |
+| **Administrator** | Everything in the organisation: people, projects, keys, models, guardrails, filters, routers, MCP servers, connectors and billing. Change every agent, and see every workspace.                                                                     |
 
 ## Add a person
 

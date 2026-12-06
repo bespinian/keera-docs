@@ -20,11 +20,11 @@ flowchart LR
   agents --- db2[("Postgres")]
 ```
 
-| App                                  | Image                             | Port   | Needs                                 |
-| ------------------------------------ | --------------------------------- | ------ | ------------------------------------- |
-| [Keera Gateway](install.md)          | `ghcr.io/bespinian/keera-gateway` | `8080` | Postgres 14 or later                  |
-| [Keera Chat](chat.md) (optional)     | `ghcr.io/bespinian/keera-chat`    | `8090` | the gateway; it keeps no state        |
-| [Keera Agents](agents.md) (optional) | `ghcr.io/bespinian/keera-agents`  | `8070` | the gateway, Postgres, and Kubernetes |
+| App                                  | Image                             | Port   | Needs                                           |
+| ------------------------------------ | --------------------------------- | ------ | ----------------------------------------------- |
+| [Keera Gateway](install.md)          | `ghcr.io/bespinian/keera-gateway` | `8080` | Postgres 14 or later                            |
+| [Keera Chat](chat.md) (optional)     | `ghcr.io/bespinian/keera-chat`    | `8090` | the gateway; it keeps no state                  |
+| [Keera Agents](agents.md) (optional) | `ghcr.io/bespinian/keera-agents`  | `8070` | the gateway, Postgres, and Kubernetes or podman |
 
 Each app is one static program in a `FROM scratch` image, for `linux/amd64`.
 Each reads its settings from environment variables, and creates and updates

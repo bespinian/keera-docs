@@ -146,7 +146,7 @@ Back up three things on the same schedule:
 
 - **The database**, with `pg_dump`.
 - **`KEERA_AGENTS_SECRET_KEY`**, apart from it, in your secret store.
-- **The workspaces' volumes**: on Kubernetes, the PVCs labelled
+- **The machines' volumes**: on Kubernetes, the PVCs labelled
   `app.kubernetes.io/managed-by=keera-agents`; on podman, the volumes named
   `keera-agent-…-workspace`. They hold agents' memory, chats and unpushed work.
 

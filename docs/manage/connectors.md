@@ -106,7 +106,7 @@ replies as the page, and shows its followers and reach. It needs LinkedIn's
 it. Connect it to one page. To post and comment, the person signed in must be
 a super admin or content admin of that page.
 
-Both post text with a link, or with an image the agent made in its workspace.
+Both post text with a link, or with an image the agent made on its machine.
 
 A LinkedIn token lasts 60 days. Without the Community Management API, it
 cannot be renewed: connect again, or paste a new token.

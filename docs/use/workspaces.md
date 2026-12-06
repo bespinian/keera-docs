@@ -17,7 +17,8 @@ it opens in:
 - **VS Code**: VS Code in your browser, with the Cline coding agent.
 
 Then give it a name, the model the coding agent starts with, and its machine.
-Only models with [Tool calling](../manage/models.md#capabilities) work. Both
+Only models with [Tool calling](../manage/models.md#capabilities) work. Only
+administrators choose its project; otherwise it is the first project. Both
 coding agents come set up with that model. You can switch between
 **Terminal** and **VS Code** later; your files stay.
 
@@ -68,7 +69,7 @@ To push in your own name, add your own credentials in the workspace.
 
 ## MCP servers
 
-The coding agent has the [MCP servers](../manage/mcp.md) your project allows.
+The coding agent has the [MCP servers](../manage/mcp.md) its project allows.
 Each is a server of its own, named `keera-` and its alias, beside `keera` with
 the tools of the workspace's connectors. Turn off those you do not need in
 Cline's MCP servers view; they stay off.

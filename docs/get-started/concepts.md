@@ -91,4 +91,4 @@ sends for one task, are grouped into a **session**.
 **Keera never stores prompts or answers.** Only counts, costs and outcomes are
 kept.
 
-Every change an administrator makes is written to the **audit log**.
+Every change to the organisation is written to the **audit log**.

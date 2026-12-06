@@ -25,6 +25,7 @@ Open **Agents** and click **New agent**:
 | Field                    | What it means                                                                                                                       |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
 | **Name**                 | Unique in the organisation. People use it to address the agent in a shared chat.                                                    |
+| **Description**          | One line on what it is for. A [squad's](#squads) lead reads it to hand out work.                                                    |
 | **Project**              | The gateway project whose models and budget it uses. Only administrators choose it; otherwise it is the first project.              |
 | **Owner**                | Whom it works for and spends as. Only administrators choose it, such as a new colleague; otherwise it is you.                       |
 | **Model**                | The model or [router](../manage/routers.md) it thinks with. Only models with [Tool calling](../manage/models.md#capabilities) work. |
@@ -66,7 +67,7 @@ keera agent create scout --model keera-speed --instructions @scout.md
 | **The panel**    | Click **Give a task** on the agent's page.                                                                                                     |
 | **A squad**      | Assign a card to it on a [squad's](#squads) board.                                                                                             |
 | **A schedule**   | Under **Schedules**, give it the same task at set times, such as every weekday at 08:00, or by a cron expression. The result can go to a chat. |
-| **A folder**     | A new file in a watched Google Drive, OneDrive or S3 folder starts a task. Later changes to it do not.                                         |
+| **A folder**     | A new file in a watched Google Drive, OneDrive, SharePoint or S3 folder starts a task. Later changes to it do not.                             |
 | **The terminal** | `keera agent ask scout "…" --wait`                                                                                                             |
 
 When several agents share one bot, start the message with the agent's name,
@@ -110,7 +111,7 @@ dates as dates, but not the formulas. They cannot read a scanned PDF, a file
 that needs a password, or an old `.xls` workbook or `.ppt` presentation.
 
 Agents write files into a folder, or attach them to an email in Gmail or
-Outlook. Files they made in their workspace, such as a PDF or a spreadsheet,
+Outlook. Files they made on their machine, such as a PDF or a spreadsheet,
 go up to 3 MiB at once. In a folder, they also make folders, and move, rename
 and delete files.
 

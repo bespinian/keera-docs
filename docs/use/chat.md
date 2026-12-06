@@ -102,6 +102,7 @@ copy of it. It takes the file's custom instructions only if you have none yet.
 ## Give someone access
 
 _For administrators._ To let someone chat, issue a key in their name that
-allows at least one chat model. See
+allows at least one chat model. It shows in Keera Chat once they
+[activate it](my-access.md#activate-a-key). See
 [Projects and keys](../manage/projects-and-keys.md). Keera Chat creates no keys
 itself.
