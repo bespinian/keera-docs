@@ -49,12 +49,12 @@ nav = [
   { "Self-host" = [
     "operate/index.md",
     "operate/install.md",
+    "operate/settings.md",
     "operate/kubernetes.md",
     "operate/sign-on.md",
     "operate/chat.md",
     "operate/agents.md",
     "operate/claude-plans.md",
-    "operate/settings.md",
     "operate/troubleshooting.md",
   ] },
   { "Reference" = [
@@ -200,11 +200,11 @@ full_output = "llms-full.txt"
 "Optional" = [
   "operate/index.md",
   "operate/install.md",
+  "operate/settings.md",
   "operate/kubernetes.md",
   "operate/sign-on.md",
   "operate/chat.md",
   "operate/agents.md",
   "operate/claude-plans.md",
-  "operate/settings.md",
   "operate/troubleshooting.md",
 ]

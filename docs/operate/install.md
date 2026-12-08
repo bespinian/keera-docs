@@ -1,4 +1,4 @@
-# Install the gateway
+# Run Keera Gateway
 
 ## What you need
 

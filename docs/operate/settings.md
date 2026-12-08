@@ -24,15 +24,15 @@ every replica runs with it, restart once more, then remove
 
 ## Recommended
 
-| Variable                 | Default                              | What it is                                                                                                       |
-| ------------------------ | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| `KEERA_PUBLIC_URL`       | the request's host                   | The address people open, such as `https://keera.example.ch`. Required for single sign-on, passkeys and payments. |
-| `KEERA_MODELS_FILE`      | none                                 | The models each new organisation starts with. See [Install](install.md#models-every-organisation-starts-with).   |
-| `KEERA_METRICS_TOKEN`    | none                                 | A token that may read `/metrics` and nothing else. 16+ characters, and not the operator key.                     |
-| `KEERA_USAGE_RETENTION`  | for ever                             | How long the request log and ended keys are kept. See [Retention](#retention).                                   |
-| `KEERA_AUDIT_RETENTION`  | for ever                             | How long the audit log is kept.                                                                                  |
-| `KEERA_UPSTREAM_PRIVATE` | `all`                                | The host names inside your network that organisations may reach, such as `keera-engine,keera-decider`.           |
-| `KEERA_UPSTREAM_DENY`    | loopback, link-local, cloud metadata | Addresses no model or MCP server may use. A backend on `127.0.0.1` needs `none` or a shorter list.               |
+| Variable                 | Default                              | What it is                                                                                                               |
+| ------------------------ | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `KEERA_PUBLIC_URL`       | the request's host                   | The address people open, such as `https://keera.example.ch`. Required for single sign-on, passkeys and payments.         |
+| `KEERA_MODELS_FILE`      | none                                 | The models each new organisation starts with. See [Run Keera Gateway](install.md#models-every-organisation-starts-with). |
+| `KEERA_METRICS_TOKEN`    | none                                 | A token that may read `/metrics` and nothing else. 16+ characters, and not the operator key.                             |
+| `KEERA_USAGE_RETENTION`  | for ever                             | How long the request log and ended keys are kept. See [Retention](#retention).                                           |
+| `KEERA_AUDIT_RETENTION`  | for ever                             | How long the audit log is kept.                                                                                          |
+| `KEERA_UPSTREAM_PRIVATE` | `all`                                | The host names inside your network that organisations may reach, such as `keera-engine,keera-decider`.                   |
+| `KEERA_UPSTREAM_DENY`    | loopback, link-local, cloud metadata | Addresses no model or MCP server may use. A backend on `127.0.0.1` needs `none` or a shorter list.                       |
 
 A model on a private address or an internal host name, such as
 `keera-engine`, runs inside the gateway's private network.
