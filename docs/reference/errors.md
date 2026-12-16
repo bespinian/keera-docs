@@ -39,3 +39,8 @@ unchanged, except a conversation that is too long.
 | 503    | `router_destination_unavailable`                         | None of the router's models can take the request.                                                                  |
 | 503    | `router_unavailable`                                     | A router names something it can no longer use. An administrator fixes it.                                          |
 | 503    | `control_plane_unavailable`                              | The gateway lost its database for longer than its cache lasts.                                                     |
+
+A streamed answer has already sent its `200` when something goes wrong. If the
+model's answer breaks off, the stream ends with an error event instead of
+stopping silently, so a client can tell it from a finished answer. On the chat
+and completions APIs it is `upstream_error`, which the OpenAI SDKs raise.
