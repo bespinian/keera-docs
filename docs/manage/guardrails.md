@@ -58,9 +58,10 @@ for everything else that reads your prompts:
 
 ## Set a guardrail in the panel
 
-On **Projects**, click **Guardrails** on a project, or **Organisation
-guardrails** at the top. On **API keys**, click **Guardrails** on a key. Each
-part is a block in the dialog: add the ones you need.
+For the whole organisation, open **Settings** and click **Edit** beside
+**Guardrails**. For a project, click **Guardrails** on it under **Projects**.
+For a key, click **Guardrails** on it under **API keys**. Each part is a block
+in the dialog: add the ones you need.
 
 ![The guardrails dialog](../assets/images/guardrails.webp){ .screenshot }
 
