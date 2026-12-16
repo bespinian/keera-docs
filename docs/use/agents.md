@@ -18,9 +18,9 @@ For a machine of your own with a coding agent, see
 
 ## Create an agent
 
-Open **Agents** and click **New agent**:
+Open **Agents** and click **Create agent**:
 
-![The New agent form, with the project, owner and model it uses](../assets/images/new-agent.webp){ .screenshot }
+![The Create agent form, with the project, owner and model it uses](../assets/images/new-agent.webp){ .screenshot }
 
 | Field                    | What it means                                                                                                                       |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
@@ -31,9 +31,6 @@ Open **Agents** and click **New agent**:
 | **Model**                | The model or [router](../manage/routers.md) it thinks with. Only models with [Tool calling](../manage/models.md#capabilities) work. |
 | **Instructions**         | What the agent does and how. It reads them before every task.                                                                       |
 | **Who may give it work** | **Only its owner** (the default), **Everyone in the organisation**, or **Only the people listed**.                                  |
-| **Tools**                | **Memory**, **Files**, **Shell** and **Web**.                                                                                       |
-| **MCP servers**          | The [MCP servers](../manage/mcp.md) it may call: all its project allows, or only those you tick. The gateway enforces it.           |
-| **Other models**         | Models it may use as tools; see [Other models](#other-models).                                                                      |
 | **Machine**              | How isolated it runs (**Standard**, **Isolated** or **VM**), and its CPU, memory and disk. The disk is fixed once the agent exists. |
 
 Under **Advanced**:
@@ -44,6 +41,9 @@ Under **Advanced**:
 | **Max steps per task**    | Each reply and tool call is a step. A task that reaches this stops. Empty means no limit.             |
 
 Its machine's size sets [what it costs](../manage/billing.md#agents-and-workspaces).
+
+A new agent can remember notes and keep files. Give it more on its
+[**Tools**](#tools) tab, and say where it takes work on its **Triggers** tab.
 
 A new size or isolation restarts its machine at once, and a task under way
 starts over. Other changes apply from its next task.
@@ -59,16 +59,20 @@ keera agent create scout --model keera-speed --instructions @scout.md
 
 ## Give it work
 
-| Where            | How                                                                                                                                            |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| **A chat**       | Write to it in Microsoft Teams, Google Chat or Slack. In a channel, mention the bot. It answers in the thread.                                 |
-| **Keera Chat**   | Pick the agent in the model menu of a new chat, or click **Chat** on the agent's page. See [Keera Chat](chat.md#chat-with-an-agent).           |
-| **Open WebUI**   | Pick the agent as a model, once it is connected in the mode **Chat**. See [Open WebUI](#open-webui).                                           |
-| **The panel**    | Click **Give a task** on the agent's page.                                                                                                     |
-| **A squad**      | Assign a card to it on a [squad's](#squads) board.                                                                                             |
-| **A schedule**   | Under **Schedules**, give it the same task at set times, such as every weekday at 08:00, or by a cron expression. The result can go to a chat. |
-| **A folder**     | A new file in a watched Google Drive, OneDrive, SharePoint or S3 folder starts a task. Later changes to it do not.                             |
-| **The terminal** | `keera agent ask scout "…" --wait`                                                                                                             |
+An agent's **Triggers** tab lists where it takes work. The **Triggers** page
+lists them for every agent.
+
+| Where            | How                                                                                                                                                |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **A chat**       | Write to it in Microsoft Teams, Google Chat or Slack. In a channel, mention the bot. It answers in the thread.                                     |
+| **Keera Chat**   | Pick the agent in the model menu of a new chat, or click **Chat** on the agent's page. See [Keera Chat](chat.md#chat-with-an-agent).               |
+| **Open WebUI**   | Pick the agent as a model, once it is connected in the mode **Chat**. See [Open WebUI](#open-webui).                                               |
+| **The panel**    | Click **Give a task** on the agent's page.                                                                                                         |
+| **A squad**      | Assign a card to it on a [squad's](#squads) board.                                                                                                 |
+| **A schedule**   | On its **Triggers** tab, give it the same task at set times, such as every weekday at 08:00, or by a cron expression. The result can go to a chat. |
+| **A folder**     | A new file in a watched Google Drive, OneDrive, SharePoint or S3 folder starts a task. Later changes to it do not.                                 |
+| **A mailbox**    | A new email in a watched Outlook or Gmail inbox starts a task. See [New mail](../manage/connectors.md#connect-an-agent).                           |
+| **The terminal** | `keera agent ask scout "…" --wait`                                                                                                                 |
 
 When several agents share one bot, start the message with the agent's name,
 such as `Scout: …` or `@Scout`. If the answer takes more than 10 seconds, the
@@ -135,7 +139,7 @@ cancels the task.
 ## Squads
 
 A **squad** is a group of agents that share a board. Open **Squads** and
-click **New squad**. Give it:
+click **Create squad**. Give it:
 
 - **A goal**: what the squad is for. Every member reads it with each card.
 - **Members**: the agents that may take its cards. An agent can be in several
@@ -162,21 +166,17 @@ most 20 cards from one card.
 Everyone in the organisation sees and changes squads. Whoever assigns a card
 must be allowed to give its agent work, and the task runs for them.
 
-## Other models
+## Tools
 
-Under **Other models**, an agent can use more models of its project as tools:
+An agent's **Tools** tab lists all it may use. Its owner or an administrator
+changes it there.
 
-- **Transcription**: turns a recording in a connected folder into text, such
-  as for meeting minutes. Up to 25 MiB of audio or video.
-- **Models it may ask**: it sends another model one question and gets one
-  answer. That model sees only the question.
-
-## Skills and connectors
-
-Its owner or an administrator gives it [skills](skills.md) on its **Skills**
-tab. On its **Connectors** tab, they connect it to chats, folders,
-repositories and other services; see
-[Connectors](../manage/connectors.md#connect-an-agent).
+| Part               | What it holds                                                                                                                                                                                                                                                                                                                        |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Built-in tools** | **Memory**, **Files**, **Shell** and **Web**.                                                                                                                                                                                                                                                                                        |
+| **Services**       | Folders, repositories and services it reaches through [connectors](../manage/connectors.md#connect-an-agent), and the [MCP servers](../manage/mcp.md) it may call. Add them one by one from those its project allows, or choose all of them, also those added later. The gateway enforces it.                                        |
+| **Skills**         | The [skills](skills.md) it reads when a task needs them.                                                                                                                                                                                                                                                                             |
+| **Other models**   | Models of its project it may use as tools. It asks a chat model or router one question and gets one answer; the model sees only the question, and pictures from its folders if it sees images. A transcription model turns a recording in a connected folder into text, such as for meeting minutes. Up to 25 MiB of audio or video. |
 
 ## Stop an agent
 

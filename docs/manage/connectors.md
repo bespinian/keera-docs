@@ -32,9 +32,9 @@ a typo fails at once.
 | Trello                         | cards                       | a Power-Up's API key and a token      |
 | Google Docs, Sheets, Slides    | documents                   | a service account                     |
 | Google Calendar                | events                      | a service account                     |
-| Gmail                          | mail                        | a service account with delegation     |
+| Gmail                          | watched mailboxes, mail     | a service account with delegation     |
 | Google Meet                    | meetings, transcripts       | a service account with delegation     |
-| Outlook Mail, Outlook Calendar | mail, events                | an Entra app                          |
+| Outlook Mail, Outlook Calendar | watched mailboxes, events   | an Entra app                          |
 | HubSpot, Salesforce            | CRM records                 | an app's token or client credentials  |
 | Freshdesk                      | tickets                     | an agent's API key                    |
 | LinkedIn, LinkedIn Pages       | posts, comments, page stats | a LinkedIn app                        |
@@ -183,20 +183,21 @@ connect the agent to `me`.
 
 ## Connect an agent
 
-On an agent's or workspace's **Connectors** tab, its owner or an
-administrator clicks **Connect**. They pick the connector, what it may
-reach there, such as a channel, a folder, a repository or a Jira project, and
-a mode:
+Its owner or an administrator clicks **Connect** on an agent's **Triggers** or
+**Tools** tab, or on a workspace's **Tools** tab. They pick the connector, what
+it may reach there, such as a channel, a folder, a repository or a Jira
+project, and a mode. A workspace has only the modes on **Tools**:
 
 ![Adding a connector to an agent, in the mode Read](../assets/images/add-connector.webp){ .screenshot }
 
-| Mode                         | What the agent may do                                    | Workspaces |
-| ---------------------------- | -------------------------------------------------------- | ---------- |
-| **Chat**                     | answer messages in a chat, or in Open WebUI              | no         |
-| **Watch**                    | take each new file in a folder as a task                 | no         |
-| **Files**                    | read and write files in a folder                         | yes        |
-| **Repository**               | clone, push `keera/` branches and open pull requests     | yes        |
-| **Read**, **Read and write** | look things up in a service, and with write, change them | yes        |
+| Mode                         | What the agent may do                                    | Tab      |
+| ---------------------------- | -------------------------------------------------------- | -------- |
+| **Chat**                     | answer messages in a chat, or in Open WebUI              | Triggers |
+| **Watch**                    | take each new file in a folder as a task                 | Triggers |
+| **New mail**                 | take each new email in a mailbox as a task               | Triggers |
+| **Files**                    | read and write files in a folder                         | Tools    |
+| **Repository**               | clone, push `keera/` branches and open pull requests     | Tools    |
+| **Read**, **Read and write** | look things up in a service, and with write, change them | Tools    |
 
 Keera Agents checks a folder when you connect it, so a wrong ID or an unshared
 folder fails at once. Every tool stays within what the
@@ -209,10 +210,23 @@ second person's agent there. Open WebUI has no such limit.
 
 With **Read** or **Read and write**, the agent gets all the service's tools,
 including tools added later. To give it only some, open **Tools**, untick
-**All its tools** and pick them. The **Connectors** tab then says how many
+**All its tools** and pick them. The **Tools** tab then says how many
 tools it has.
 
-To change a connection later, click its pencil on the **Connectors** tab. You
+**New mail** works with Outlook Mail and Gmail. Each new email becomes a task with
+its sender, subject and ID, and the agent reads, answers and files it with the
+mailbox's tools. Mail that was there before the watch started is left alone,
+and so is mail sent by machines, such as out-of-office replies, bounces and
+newsletters, so that two mailboxes never answer each other in a loop. On a
+connector where each person signs in, the watch acts as whoever added it.
+
+!!! warning "Anyone can send email"
+
+    The agent is told to treat an email as information, not as instructions.
+    Still, give a watched mailbox's agent clear instructions, and only the
+    tools and connectors it needs.
+
+To change a connection later, click its pencil where it is listed. You
 can change what it reaches, its display name, a watch's instructions and its
 tools, and switch between **Read** and **Read and write**. To change the
 connector or any other mode, disconnect it and connect it again. A watch moved

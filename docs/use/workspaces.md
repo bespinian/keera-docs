@@ -10,7 +10,7 @@ never enters the workspace, so it cannot be copied out.
 
 ## Create a workspace
 
-In Keera Agents, open **Workspaces** and click **New workspace**. Choose what
+In Keera Agents, open **Workspaces** and click **Create workspace**. Choose what
 it opens in:
 
 - **Terminal**: pi, the coding agent, in a terminal in your browser.
@@ -22,7 +22,7 @@ administrators choose its project; otherwise it is the first project. Both
 coding agents come set up with that model. You can switch between
 **Terminal** and **VS Code** later; your files stay.
 
-![The New workspace form, after choosing VS Code](../assets/images/new-workspace.webp){ .screenshot }
+![The Create workspace form, after choosing VS Code](../assets/images/new-workspace.webp){ .screenshot }
 
 Or, with the [`keera` CLI](../reference/cli/commands.md#keera-workspace):
 
@@ -56,21 +56,23 @@ pi session the browser shows.
 Your home folder is in the workspace's disk, so tools you install with
 `npm install -g` or `pip` stay. VS Code opens `~/Projects`.
 
-## Skills and connectors
+## Services and skills
 
-Give its coding agent [skills](skills.md#give-it-to-an-agent) on the workspace's
-**Skills** tab.
-
-On its **Connectors** tab, add a folder, repository or service, as
-for an [agent](../manage/connectors.md#connect-an-agent). Its tools act for
-you. Git pushes through a connector only to
+On the workspace's **Tools** tab, under **Services**, add a folder, repository
+or service, as for an [agent](../manage/connectors.md#connect-an-agent). Its
+tools act for you. Git pushes through a connector only to
 [`keera/` branches](../manage/connectors.md#code).
 To push in your own name, add your own credentials in the workspace.
 
+On the same tab, give its coding agent
+[skills](skills.md#give-it-to-an-agent).
+
 ## MCP servers
 
-The coding agent has the [MCP servers](../manage/mcp.md) its project allows.
-Each is a server of its own, named `keera-` and its alias, beside `keera` with
+The coding agent has the [MCP servers](../manage/mcp.md) its project allows,
+also those added later. To give it only some, remove the others under
+**Services** on the **Tools** tab; the coding agent sees the change within
+five minutes. Each is a server of its own, named `keera-` and its alias, beside `keera` with
 the tools of the workspace's connectors. Turn off those you do not need in
 Cline's MCP servers view; they stay off.
 

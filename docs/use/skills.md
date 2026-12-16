@@ -9,7 +9,7 @@ creator and administrators change or delete it.
 
 ## Create a skill
 
-In Keera Agents, open **Skills** and click **New skill**:
+In Keera Agents, open **Skills** and click **Create skill**:
 
 | Field            | What it means                                                                                    |
 | ---------------- | ------------------------------------------------------------------------------------------------ |
@@ -31,8 +31,8 @@ and files.
 
 ## Give it to an agent
 
-On an agent's or workspace's **Skills** tab, its owner or an administrator
-clicks **Choose skills**. An agent takes up to 50.
+On an agent's or workspace's **Tools** tab, its owner or an administrator
+clicks **Choose** beside **Skills**. An agent takes up to 50.
 
 A changed skill reaches an agent at its next task. A workspace's coding agent
 finds its skills in `~/.agents/skills`, within a few minutes of a change.
