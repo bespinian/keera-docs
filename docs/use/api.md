@@ -12,6 +12,7 @@ the same request log.
 | Rerank                  | `POST /api/v1/rerank`                | search and retrieval           |
 | Cohere Rerank           | `POST /api/v2/rerank`                | the Cohere SDK                 |
 | Transcription           | `POST /api/v1/audio/transcriptions`  | speech to text                 |
+| OpenAI Decisions        | `POST /api/v1/decisions`             | classifying and scoring        |
 | Anthropic Messages      | `POST /api/v1/messages`              | Claude Code, the Anthropic SDK |
 | Anthropic token count   | `POST /api/v1/messages/count_tokens` | Claude Code                    |
 | OpenAI Responses        | `POST /api/v1/responses`             | Codex                          |
@@ -21,8 +22,7 @@ the same request log.
 
 Put the name of a model or router in the `model` field. A chat model works
 with Chat Completions, Messages and Responses: the gateway translates between
-them. Every other kind works only with its own endpoint, and a
-[decision model](../manage/models.md#model-kinds) cannot be called at all.
+them. Every other kind works only with its own endpoint.
 
 A transcription request is a form with the audio in `file`, as with OpenAI.
 Filters read its `prompt`. It cannot stream.
@@ -31,6 +31,25 @@ Filters read its `prompt`. It cannot stream.
 curl https://gateway.keera.ch/api/v1/audio/transcriptions \
   -H "Authorization: Bearer $KEERA_API_KEY" \
   -F model=keera-whisper -F file=@meeting.mp3
+```
+
+A [decision model](../manage/models.md#model-kinds) takes OpenAI's Decisions
+API, whatever its backend. Images must be data URLs, and only `input` may
+hold them. A decision cannot stream.
+
+```sh
+curl https://gateway.keera.ch/api/v1/decisions \
+  -H "Authorization: Bearer $KEERA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "keera-decider",
+    "input": "I was charged twice for my order.",
+    "questions": [{
+      "type": "choice", "name": "team",
+      "instructions": "Which team should handle this?",
+      "choices": [{"value": "billing"}, {"value": "technical"}]
+    }]
+  }'
 ```
 
 Every endpoint and field is in the [API reference](../reference/api/index.md),

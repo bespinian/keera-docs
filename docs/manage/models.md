@@ -73,14 +73,14 @@ keera model add my-coder --backend https://llm.example.ch/v1 \
 
 ## Model kinds
 
-| Kind              | What it does                                                                                                                                                |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Chat**          | Answers messages. The default.                                                                                                                              |
-| **Completion**    | Continues a text, for code completion.                                                                                                                      |
-| **Embedding**     | Turns text into vectors, for search.                                                                                                                        |
-| **Rerank**        | Ranks documents against a query.                                                                                                                            |
-| **Transcription** | Turns audio into text. A hosted one may be priced per minute of audio.                                                                                      |
-| **Decision**      | Decides, but writes no text, such as Keera Decider. Only [gate filters](filters.md) and instruction [route steps](routers.md) use it. Tools cannot call it. |
+| Kind              | What it does                                                                                                                                                                                    |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Chat**          | Answers messages. The default.                                                                                                                                                                  |
+| **Completion**    | Continues a text, for code completion.                                                                                                                                                          |
+| **Embedding**     | Turns text into vectors, for search.                                                                                                                                                            |
+| **Rerank**        | Ranks documents against a query.                                                                                                                                                                |
+| **Transcription** | Turns audio into text. A hosted one may be priced per minute of audio.                                                                                                                          |
+| **Decision**      | Decides, but writes no text, such as Keera Decider. Clients call it on [the Decisions API](../use/api.md); [gate filters](filters.md) and instruction [route steps](routers.md) decide with it. |
 
 [The API](../use/api.md) says which endpoint takes which kind.
 
