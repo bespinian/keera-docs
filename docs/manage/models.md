@@ -27,8 +27,9 @@ list prices. Narrow it by location first: that is where prompts go.
 2. Enter the alias.
 3. Click **Add model**.
 
-The catalogue also has embedding, rerank and transcription models; filter by
-**Kinds**.
+The catalogue also has embedding, rerank, transcription and decision models;
+filter by **Kinds**. OpenAI's GPT-6 Luna is in it twice: as a chat model and
+as a decision model.
 
 The model uses the gateway's keys; see [Billing](billing.md).
 
@@ -37,6 +38,13 @@ offer, and this adds one:
 
 ```sh
 keera model add keera-frontier --provider anthropic --backend-model claude-opus-5-5
+```
+
+For a model the catalogue lists under two kinds, the command adds the first
+one listed. Add `--kind` for the other:
+
+```sh
+keera model add keera-luna-decides --provider openai --backend-model gpt-6-luna --kind decision
 ```
 
 !!! warning "Prompts to a hosted model leave the gateway's private network"

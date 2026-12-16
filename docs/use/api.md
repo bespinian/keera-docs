@@ -34,8 +34,9 @@ curl https://gateway.keera.ch/api/v1/audio/transcriptions \
 ```
 
 A [decision model](../manage/models.md#model-kinds) takes OpenAI's Decisions
-API, whatever its backend. Images must be data URLs, and only `input` may
-hold them. A decision cannot stream.
+API, whatever its backend. OpenAI's own decision models get the request
+unchanged. For every other model, images must be data URLs, and only `input`
+may hold them. A decision cannot stream.
 
 ```sh
 curl https://gateway.keera.ch/api/v1/decisions \
