@@ -31,8 +31,8 @@ and files.
 
 ## Give it to an agent
 
-On an agent's or workspace's **Tools** tab, its owner or an administrator
-clicks **Choose** beside **Skills**. An agent takes up to 50.
+On an agent's or workspace's **Tools** tab, click **Choose** beside
+**Skills**. An agent takes up to 50.
 
 A changed skill reaches an agent at its next task. A workspace's coding agent
 finds its skills in `~/.agents/skills`, within a few minutes of a change.

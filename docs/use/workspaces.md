@@ -72,9 +72,11 @@ On the same tab, give its coding agent
 The coding agent has the [MCP servers](../manage/mcp.md) its project allows,
 also those added later. To give it only some, remove the others under
 **Services** on the **Tools** tab; the coding agent sees the change within
-five minutes. Each is a server of its own, named `keera-` and its alias, beside `keera` with
-the tools of the workspace's connectors. Turn off those you do not need in
-Cline's MCP servers view; they stay off.
+five minutes.
+
+Each MCP server shows as a server of its own, named `keera-<alias>`. A server
+called `keera` holds the tools of the workspace's connectors. Turn off those
+you do not need in Cline's MCP servers view; they stay off.
 
 ## Sleep, stop and delete
 
@@ -86,8 +88,8 @@ Cline's MCP servers view; they stay off.
 - **Delete workspace**, in **Settings**, deletes its machine and every file in
   it, and revokes its key.
 
-Its disk [costs](../manage/billing.md#agents-and-workspaces) while it exists,
-stopped too. `keera workspace cost api` shows what it cost this month.
+`keera workspace cost api` shows what it cost this month; see
+[Billing](../manage/billing.md#agents-and-workspaces).
 
-Administrators see, stop and delete every workspace in the organisation, but
-cannot get in. Other members do not see them.
+Administrators see, stop and delete every workspace in the organisation, and
+change its **Tools** tab, but cannot get in. Other members do not see them.

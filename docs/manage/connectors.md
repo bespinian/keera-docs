@@ -133,8 +133,8 @@ Graph permission `Files.Read.All` or `Sites.Read.All`, and does not work with
 
 A file an agent deletes goes to the bin on Google Drive, OneDrive and
 SharePoint, where a person can restore it. On S3, it is gone, unless the
-bucket keeps versions. In a Google shared drive, deleting takes the role **Content
-manager**.
+bucket keeps versions. In a Google shared drive, deleting takes the role
+**Content manager**.
 
 **S3 storage** works with any S3-compatible store, such as MinIO, Cloudflare
 R2 or Amazon S3. A folder is a bucket and a path in it, such as
@@ -183,10 +183,10 @@ connect the agent to `me`.
 
 ## Connect an agent
 
-Its owner or an administrator clicks **Connect** on an agent's **Triggers** or
-**Tools** tab, or on a workspace's **Tools** tab. They pick the connector, what
-it may reach there, such as a channel, a folder, a repository or a Jira
-project, and a mode. A workspace has only the modes on **Tools**:
+Click **Connect** on an agent's **Triggers** or **Tools** tab, or on a
+workspace's **Tools** tab. Pick the connector, what it may reach there, such
+as a channel, a folder, a repository or a Jira project, and a mode. A
+workspace has only the modes on **Tools**:
 
 ![Adding a connector to an agent, in the mode Read](../assets/images/add-connector.webp){ .screenshot }
 
@@ -200,8 +200,8 @@ project, and a mode. A workspace has only the modes on **Tools**:
 | **Read**, **Read and write** | look things up in a service, and with write, change them | Tools    |
 
 Keera Agents checks a folder when you connect it, so a wrong ID or an unshared
-folder fails at once. Every tool stays within what the
-connection names. A connector's page shows which agents use it.
+folder fails at once. Every tool stays within what the connection names. A
+connector's page shows which agents use it.
 
 All agents in a chat answer through the same bot, so people cannot tell whose
 agent picks up a message. A member may therefore connect their agent only to a
@@ -210,14 +210,14 @@ second person's agent there. Open WebUI has no such limit.
 
 With **Read** or **Read and write**, the agent gets all the service's tools,
 including tools added later. To give it only some, open **Tools**, untick
-**All its tools** and pick them. The **Tools** tab then says how many
-tools it has.
+**All its tools** and pick them. The **Tools** tab then says how many tools
+it has.
 
-**New mail** works with Outlook Mail and Gmail. Each new email becomes a task with
-its sender, subject and ID, and the agent reads, answers and files it with the
-mailbox's tools. Mail that was there before the watch started is left alone,
-and so is mail sent by machines, such as out-of-office replies, bounces and
-newsletters, so that two mailboxes never answer each other in a loop. On a
+**New mail** works with Outlook Mail and Gmail. Each new email becomes a task
+with its sender, subject and ID, and the agent reads, answers and files it with
+the mailbox's tools. Mail that was there before the watch started is left
+alone, and so is mail sent by machines, such as out-of-office replies, bounces
+and newsletters, so that two mailboxes never answer each other in a loop. On a
 connector where each person signs in, the watch acts as whoever added it.
 
 !!! warning "Anyone can send email"

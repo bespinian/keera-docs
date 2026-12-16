@@ -7,11 +7,11 @@ of models, such as `keera-speed`.
 
 ## The alias
 
-Tools call a model by its [alias](../get-started/concepts.md#models-and-aliases),
-such as `keera-speed`. An alias uses lowercase letters, digits and hyphens,
-up to 64 characters. It may also hold a slash, as in
-`anthropic/claude-sonnet`. A hyphen cannot start or end the alias, or a part
-between slashes.
+Tools call a model by its
+[alias](../get-started/concepts.md#models-and-aliases), such as
+`keera-speed`. An alias uses lowercase letters, digits and hyphens, up to 64
+characters. It may also hold a slash, as in `anthropic/claude-sonnet`. A
+hyphen cannot start or end the alias, or a part between slashes.
 
 ## Add a hosted model
 

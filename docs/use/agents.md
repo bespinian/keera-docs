@@ -6,7 +6,8 @@ chat, on a squad's board or on a schedule, and it answers where the work came
 from.
 
 Every model call an agent makes goes through Keera Gateway with a key in its
-owner's name, under [their guardrails](../get-started/concepts.md#chat-and-agents).
+owner's name, under
+[their guardrails](../get-started/concepts.md#chat-and-agents).
 
 Open it with **Keera Agents** in the panel's account menu. It uses the
 [panel's sign-in](sign-in.md#in-the-browser).
@@ -40,7 +41,8 @@ Under **Advanced**:
 | **Monthly budget in CHF** | The most its model calls may cost per month. Once spent, it takes no more tasks until the next month. |
 | **Max steps per task**    | Each reply and tool call is a step. A task that reaches this stops. Empty means no limit.             |
 
-Its machine's size sets [what it costs](../manage/billing.md#agents-and-workspaces).
+Its machine's size sets
+[what it costs](../manage/billing.md#agents-and-workspaces).
 
 A new agent can remember notes and keep files. Give it more on its
 [**Tools**](#tools) tab, and say where it takes work on its **Triggers** tab.
@@ -96,11 +98,13 @@ takes a little longer to start.
 The **Tasks** tab shows what it did for each task: its messages, the tools it
 used and their results. You see the tasks you asked for and the tasks of your
 own agents. Administrators see all. Tasks are deleted after 90 days. On the
-gateway, each task is one [session](../monitor/requests-and-sessions.md#sessions).
+gateway, each task is one
+[session](../monitor/requests-and-sessions.md#sessions).
 
-The agent's owner and administrators can follow it to the gateway. **Model calls**
-on a task opens its session there, or its sessions if it paused. **API key** on
-the agent's **Overview** opens its key, with its requests, usage and spend.
+The agent's owner and administrators can follow it to the gateway. **Model
+calls** on a task opens its session there, or its sessions if it paused. **API
+key** on the agent's **Overview** opens its key, with its requests, usage and
+spend.
 
 ![A task: the prompt, the result, and the steps, such as a query to a database](../assets/images/agent-task.webp){ .screenshot }
 
@@ -168,15 +172,20 @@ must be allowed to give its agent work, and the task runs for them.
 
 ## Tools
 
-An agent's **Tools** tab lists all it may use. Its owner or an administrator
-changes it there.
+An agent's **Tools** tab lists all it may use:
 
-| Part               | What it holds                                                                                                                                                                                                                                                                                                                        |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Built-in tools** | **Memory**, **Files**, **Shell** and **Web**.                                                                                                                                                                                                                                                                                        |
-| **Services**       | Folders, repositories and services it reaches through [connectors](../manage/connectors.md#connect-an-agent), and the [MCP servers](../manage/mcp.md) it may call. Add them one by one from those its project allows, or choose all of them, also those added later. The gateway enforces it.                                        |
-| **Skills**         | The [skills](skills.md) it reads when a task needs them.                                                                                                                                                                                                                                                                             |
-| **Other models**   | Models of its project it may use as tools. It asks a chat model or router one question and gets one answer; the model sees only the question, and pictures from its folders if it sees images. A transcription model turns a recording in a connected folder into text, such as for meeting minutes. Up to 25 MiB of audio or video. |
+- **Built-in tools**: **Memory**, **Files**, **Shell** and **Web**.
+- **Services**: folders, repositories and services it reaches through
+  [connectors](../manage/connectors.md#connect-an-agent), and the
+  [MCP servers](../manage/mcp.md) it may call. Add them one by one from those
+  its project allows, or choose all of them, also those added later. The
+  gateway enforces it.
+- **Skills**: the [skills](skills.md) it reads when a task needs them.
+- **Other models**: models of its project it may use as tools. It asks a chat
+  model or router one question and gets one answer. That model sees only the
+  question, and pictures from its folders if it sees images. A transcription
+  model turns a recording in a connected folder into text, such as for meeting
+  minutes, up to 25 MiB of audio or video.
 
 ## Stop an agent
 
