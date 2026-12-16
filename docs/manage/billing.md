@@ -49,7 +49,7 @@ costs.
 
 **Usage** in Keera Agents shows tasks and machine cost by project, agent, owner
 or day, for up to 90 days. A machine counts under its project and owner as
-they are now. Administrators see it.
+they are now. Everyone in the organisation sees it.
 
 ## Pay in advance
 
