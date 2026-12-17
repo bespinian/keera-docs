@@ -79,6 +79,22 @@ keera model add my-coder --backend https://llm.example.ch/v1 \
   --backend-model qwen2.5-coder --max-context-tokens 32768 --location ch
 ```
 
+### Requests at once
+
+A server of your own slows down for everyone when it gets too many requests.
+Set **Requests at once**, or `--max-in-flight`, to the most it should work on.
+A request over that goes to the next model of a
+[router's route step](routers.md#when-a-model-fails). Called directly, or when
+no other model can take it, it is refused with `503` and `model_busy`, and
+the client may retry after a second.
+
+Each gateway replica counts on its own. With three replicas and a cap of 8,
+the server can get up to 24 requests at once. 0 is no cap.
+
+```sh
+keera model set my-coder --max-in-flight 8
+```
+
 ## Model kinds
 
 | Kind              | What it does                                                                                                                                                                                    |
@@ -161,6 +177,7 @@ models:
     backends: [https://llm.example.ch/v1]
     backend_model: qwen2.5-coder
     max_context_tokens: 32768
+    max_in_flight: 8
     location: ch
     description: Short, simple requests, such as renames and one-line edits.
 

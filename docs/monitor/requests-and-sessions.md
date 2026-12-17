@@ -8,6 +8,12 @@ Click a column such as **Cost (CHF)** or **Tokens** to rank the whole time
 window by it.
 **Live** shows new requests as they arrive, and **CSV** downloads them.
 
+A copy that a router's [mirror step](../manage/routers.md#mirror-a-model) sent
+is marked **Mirror**, and the client never saw its answer. Copies count in
+the totals, as they are paid for. When a router mirrors, a filter appears:
+pick **Sent by clients** to leave copies out, or **Mirror copies** to see
+only them.
+
 ![The request log](../assets/images/requests.webp){ .screenshot }
 
 Click a request to open it. It shows who sent it, which model answered,
@@ -30,6 +36,8 @@ keera failures --kind refused    # refused by the gateway
 keera failures --kind all        # also refused and interrupted ones
 keera failures --status 502      # one status, or a class such as 4xx
 ```
+
+A failed copy from a mirror step shows `(mirror)` after its model.
 
 ## Sessions
 
