@@ -13,7 +13,7 @@ To create one, open **Projects** and click **Create project**, or run:
 keera project create "Payments Platform" --description "Card and account services"
 ```
 
-A new organisation starts with a project called `default`. You can rename it.
+A new organisation starts with a project called `Default`. You can rename it.
 A project can only be deleted once all its keys are revoked, expired ones
 too.
 

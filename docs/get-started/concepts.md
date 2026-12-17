@@ -16,7 +16,7 @@ flowchart TB
 - An **organisation** is one company or customer. It has its own people,
   models, keys and settings. Nothing is shared between organisations.
 - A **project** groups keys, usually by team or product. A new organisation
-  starts with a project called `default`.
+  starts with a project called `Default`.
 - An **API key** is what a tool sends with each request. Every key belongs to
   one project, and usually to one person.
 
